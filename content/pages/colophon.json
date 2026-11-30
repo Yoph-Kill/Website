@@ -1,0 +1,165 @@
+{
+  "slug": "colophon",
+  "title": "Colophon",
+  "short": "Colophon",
+  "kicker": "credits",
+  "lede": "Every image in the building, what it is, and where it appears. A colophon is a list of things a book is made of, printed at the back where nobody looks until something is missing.",
+  "description": "The Yoph colophon: an inventory of every image in assets/, where each one is used, and how the pages are generated.",
+  "layout": "dossier",
+  "wing": "thresholds",
+  "tone": "zigzag",
+  "order": 100,
+  "accent": {
+    "glow": "#9fb8ff",
+    "hot": "#ff9b8a",
+    "acid": "#d9ffa8"
+  },
+  "tags": [
+    "colophon",
+    "credits",
+    "assets",
+    "inventory",
+    "images"
+  ],
+  "actions": [
+    {
+      "label": "Open the press kit",
+      "page": "press-kit"
+    },
+    {
+      "label": "Read the architecture notes",
+      "href": "../docs/ARCHITECTURE.md",
+      "primary": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "the list",
+      "heading": "Nothing here was licensed, and nothing here was free.",
+      "body": [
+        "Every image in this building was either drawn for it, rendered for it or composited for it. None of them came from a stock library, which is why the same face appears in nine places and why the sky behind the YouTube banner has eleven aircraft in it and no photographer.",
+        "The list below is the complete inventory. If an image is missing from it, the image is missing from the site; there is no orphan folder and no unused upload. That is not discipline, it is a build that fails when a reference breaks.",
+        "The pages themselves are generated from JSON by one Python file. The images are the only binaries in the repository, which is why the whole site clones in a few seconds and deploys by copying a folder."
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "inventory",
+      "heading": "Every asset and where it lives",
+      "columns": [
+        "File",
+        "What it is",
+        "Appears on"
+      ],
+      "rows": [
+        [
+          "profile-hero.png",
+          "The face, photographed",
+          "index, gallery, press kit"
+        ],
+        [
+          "ai-profile-hero-1.png",
+          "The face, flat light",
+          "yoph-ai, press kit"
+        ],
+        [
+          "ai-profile-hero-2.png",
+          "The face, painted",
+          "index, youtube, press kit"
+        ],
+        [
+          "yoph-iconic-outline.png",
+          "The head in one ink",
+          "marks, press kit"
+        ],
+        [
+          "yoph-suite-icons.png",
+          "Two colourways of the tile mark",
+          "suite, marks"
+        ],
+        [
+          "badge.png",
+          "Yoph Shop, 100% real",
+          "store, index, press kit"
+        ],
+        [
+          "yoph-office.png",
+          "The suite leaving a burning building",
+          "office, gallery, press kit"
+        ],
+        [
+          "yoph-phone.png",
+          "The phone, rendered",
+          "phone, gallery"
+        ],
+        [
+          "planes.jpg",
+          "The composite stock sky",
+          "planes, banners"
+        ],
+        [
+          "youtube-banner.png",
+          "WE SEND EMAILS",
+          "youtube, banners, gallery"
+        ],
+        [
+          "linkedin-banner.png",
+          "Yoph Brings Growth",
+          "linkedin, banners"
+        ],
+        [
+          "yoph-google-bus.png",
+          "The transit object",
+          "hub, store, youtube"
+        ],
+        [
+          "yoph-ai-preview-image.gif",
+          "The moving study",
+          "yoph-ai, paint, gallery"
+        ]
+      ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the type",
+      "heading": "Three typefaces, one of them borrowed.",
+      "body": [
+        "The display face is a grotesque with tight spacing and a bad attitude at large sizes. The serif is used only for editorial heroes and the occasional drop cap, because a serif in a paragraph is a costume and a serif in a headline is a decision.",
+        "The third is the system monospace, borrowed from the reader's own machine. It is used for eyebrows, captions, readouts and anything that needs to look like it was measured rather than designed."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "credits",
+      "heading": "Who made what",
+      "items": [
+        {
+          "title": "The words.",
+          "text": "Written for this building, page by page, in the voice of whoever was standing in the room at the time."
+        },
+        {
+          "title": "The images.",
+          "text": "Drawn, rendered and composited for the building. The composites are composites; the faces are the same face."
+        },
+        {
+          "title": "The code.",
+          "text": "One Python file, one stylesheet, one script. No framework, no dependencies, no build step beyond running it."
+        },
+        {
+          "title": "The audio.",
+          "text": "Three short pieces used by the games, stored as MP3 and played only when you press a button that says so."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "eyebrow": "corrections",
+      "text": "If an image is used somewhere it should not be, or a credit is missing, the contact page reaches a person faster than the repository does.",
+      "link": {
+        "label": "Open the contact page",
+        "page": "contact"
+      }
+    }
+  ]
+}

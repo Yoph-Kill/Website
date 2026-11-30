@@ -39,7 +39,7 @@
       "heading": "A press kit is an argument you are not present for.",
       "body": [
         "Someone is going to describe this building without asking. They will need a name spelled correctly, an image at the right size and a sentence short enough to fit under a photograph. The press kit exists so that those three things are the same everywhere, and so that nobody has to crop a screenshot.",
-        "The description to use is this: Yoph is a static website built like a building, with eight wings, sixty-six rooms and a single generator. Everything else is optional.",
+        "The description to use is this: Yoph is a static website built like a building, with eight wings, sixty-seven rooms and a single generator. Everything else is optional.",
         "There is no logo lockup, no approved gradient and no minimum clear space. There is a palette, a face and a habit of leaving room around things, which is enough for anyone who is paying attention and useless to anyone who is not."
       ]
     },
@@ -141,7 +141,7 @@
       "eyebrow": "the one sentence",
       "heading": "Use this, or write your own better one.",
       "body": [
-        "Short: a static site built like a building. Long: Yoph is a hand-written static website organised into eight wings, sixty-six rooms and a handful of instruments, generated from JSON by a single Python file with no framework, no accounts and no tracking.",
+        "Short: a static site built like a building. Long: Yoph is a hand-written static website organised into eight wings, sixty-seven rooms and a handful of instruments, generated from JSON by a single Python file with no framework, no accounts and no tracking.",
         "If you need a pull quote, take any sentence from the manifesto. They were written to be quoted and none of them are longer than a breath."
       ]
     },
