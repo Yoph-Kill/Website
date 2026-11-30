@@ -1,0 +1,158 @@
+{
+  "slug": "press-kit",
+  "title": "Press Kit",
+  "short": "Press kit",
+  "kicker": "assets",
+  "lede": "Everything a stranger needs to describe this building accurately, in one place, with the licence spelled out in the same size type as everything else.",
+  "description": "The Yoph press kit: badge, portraits, banners and marks at full resolution, what may be used and how, and the one-sentence description.",
+  "layout": "dossier",
+  "wing": "thresholds",
+  "tone": "tape",
+  "order": 90,
+  "accent": {
+    "glow": "#a9b6ff",
+    "hot": "#ff9f7a",
+    "acid": "#d8ff9a"
+  },
+  "tags": [
+    "press",
+    "assets",
+    "media",
+    "brand",
+    "download"
+  ],
+  "actions": [
+    {
+      "label": "See the gallery",
+      "page": "gallery"
+    },
+    {
+      "label": "Write to the office",
+      "page": "contact",
+      "primary": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "the kit",
+      "heading": "A press kit is an argument you are not present for.",
+      "body": [
+        "Someone is going to describe this building without asking. They will need a name spelled correctly, an image at the right size and a sentence short enough to fit under a photograph. The press kit exists so that those three things are the same everywhere, and so that nobody has to crop a screenshot.",
+        "The description to use is this: Yoph is a static website built like a building, with eight wings, sixty-six rooms and a single generator. Everything else is optional.",
+        "There is no logo lockup, no approved gradient and no minimum clear space. There is a palette, a face and a habit of leaving room around things, which is enough for anyone who is paying attention and useless to anyone who is not."
+      ]
+    },
+    {
+      "type": "tiles",
+      "eyebrow": "downloads",
+      "heading": "The images that matter",
+      "items": [
+        {
+          "title": "The badge",
+          "text": "Yoph Shop, 100% real badge. Circle-safe at 40 pixels.",
+          "image": "assets/badge.png"
+        },
+        {
+          "title": "The face",
+          "text": "The building's only portrait, in its usual expression.",
+          "image": "assets/profile-hero.png"
+        },
+        {
+          "title": "The face, drawn",
+          "text": "Same subject, flatter light, used when the first is too warm.",
+          "image": "assets/ai-profile-hero-1.png"
+        },
+        {
+          "title": "The face, again",
+          "text": "The version that looks like it was painted rather than photographed.",
+          "image": "assets/ai-profile-hero-2.png"
+        },
+        {
+          "title": "The evacuation",
+          "text": "The Office Suite leaving a building that is not ours.",
+          "image": "assets/yoph-office.png",
+          "wide": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "permissions",
+      "heading": "What you may do without asking",
+      "items": [
+        {
+          "title": "Use any image here.",
+          "text": "In an article, a talk, a newsletter or a slide. No credit required, though the URL is appreciated."
+        },
+        {
+          "title": "Crop, recolour and composite.",
+          "text": "The images are not precious. If a crop makes the point better, crop it."
+        },
+        {
+          "title": "Quote any page.",
+          "text": "Up to a paragraph, with a link. The building writes in sentences that survive being lifted."
+        },
+        {
+          "title": "Call it a website.",
+          "text": "It is one. Calling it an experience, a platform or a universe will be corrected politely and in public."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "specifications",
+      "heading": "Files and formats",
+      "columns": [
+        "Asset",
+        "Format",
+        "Size"
+      ],
+      "rows": [
+        [
+          "Badge",
+          "PNG, transparent",
+          "400 × 400"
+        ],
+        [
+          "Face",
+          "PNG",
+          "1600 × 900"
+        ],
+        [
+          "Banners",
+          "PNG",
+          "2560 × 1440 / 1584 × 396"
+        ],
+        [
+          "Marks",
+          "PNG, one ink and colour",
+          "1024 × 1024"
+        ],
+        [
+          "Stock sky",
+          "JPG",
+          "2048 × 864"
+        ]
+      ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the one sentence",
+      "heading": "Use this, or write your own better one.",
+      "body": [
+        "Short: a static site built like a building. Long: Yoph is a hand-written static website organised into eight wings, sixty-six rooms and a handful of instruments, generated from JSON by a single Python file with no framework, no accounts and no tracking.",
+        "If you need a pull quote, take any sentence from the manifesto. They were written to be quoted and none of them are longer than a breath."
+      ]
+    },
+    {
+      "type": "callout",
+      "eyebrow": "corrections",
+      "text": "If something here is wrong, or an image is missing, the office would like to know before the article goes out.",
+      "link": {
+        "label": "Open the contact page",
+        "page": "contact"
+      }
+    }
+  ]
+}

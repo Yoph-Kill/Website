@@ -1,0 +1,125 @@
+{
+  "slug": "icon-set",
+  "title": "The Marks",
+  "short": "Marks",
+  "kicker": "marks",
+  "lede": "Two colourways, four overlapping tiles and a letter painted with a brush. The marks are the only part of the building that has to work at forty pixels.",
+  "description": "The Yoph marks: the overlapping tile logo in two colourways, the brush letter, the head outline, and the rules that keep them consistent.",
+  "layout": "dossier",
+  "wing": "language",
+  "tone": "sticker",
+  "order": 80,
+  "accent": {
+    "glow": "#7fe3c4",
+    "hot": "#ff8fb1",
+    "acid": "#eaff9a"
+  },
+  "tags": [
+    "marks",
+    "logo",
+    "tiles",
+    "icons",
+    "brand"
+  ],
+  "actions": [
+    {
+      "label": "See the suite",
+      "page": "suite"
+    },
+    {
+      "label": "Open the press kit",
+      "page": "press-kit",
+      "primary": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "the tiles",
+      "heading": "A logo made of four rectangles that cannot agree on an order.",
+      "body": [
+        "The mark is four rounded rectangles overlapping in a stack, the way a suite of applications is four windows overlapping on a desktop. The top-left tile is the darkest; the rest step down through tints of the same hue until the bottom one is almost the colour of the page.",
+        "The letter sits in the last tile, painted rather than set. It is the only element in the mark that was made by a hand, and it is deliberately the least polished part: a brush Y with a broken stroke and a tail that does not quite finish. Every other corner in the mark is mathematically round. That contrast is the whole identity.",
+        "There are two colourways. Red for the suite as it is sold, green for the version that ships when somebody asks for a lighter option and then never uses it."
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "assets/yoph-suite-icons.png",
+      "alt": "Two versions of the Yoph suite mark, one red and one green, made of overlapping rounded tiles",
+      "caption": "The two colourways, side by side. Same construction, same letter, different argument about temperature."
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the head",
+      "heading": "The second mark is a person, and it is only an outline.",
+      "body": [
+        "The head is drawn as a single continuous stroke: a wide dome, a jaw that steps in, a chin that comes to a soft point. It is filled with nothing. At small sizes it reads as a circle; at large sizes it reads as somebody listening, which is the only expression the building has ever needed.",
+        "Inside the outline the face is drawn with the minimum number of marks that still count as a face: two curved brows, two closed eyes, a nose, an open mouth. Nothing is shaded. The blush, when it appears, is applied as two flat discs and is the only decoration permitted anywhere in the identity."
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "assets/yoph-iconic-outline.png",
+      "alt": "The Yoph head drawn as a single black outline",
+      "caption": "The head, in one ink. It survives fax machines, favicons and the one page that has to print."
+    },
+    {
+      "type": "list",
+      "eyebrow": "rules",
+      "heading": "Five that are never broken",
+      "items": [
+        {
+          "title": "One ink minimum.",
+          "text": "Both marks must survive being printed in a single colour. If a version needs two inks to be recognisable, it is not the mark."
+        },
+        {
+          "title": "No gradients inside the tiles.",
+          "text": "The tints are flat. A gradient in a logo is a photograph of a decision, not a decision."
+        },
+        {
+          "title": "The letter is never set in a font.",
+          "text": "It is a painting. Retyping it in anything, however similar, is the fastest way to make the mark look counterfeit."
+        },
+        {
+          "title": "No clear-space diagram.",
+          "text": "Leave room around it. If you need a diagram to know how much room, leave more."
+        },
+        {
+          "title": "Never rotate the head.",
+          "text": "The jaw only works upright. Tilted, it becomes a rock."
+        }
+      ]
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "value": "4",
+          "label": "tiles"
+        },
+        {
+          "value": "2",
+          "label": "colourways"
+        },
+        {
+          "value": "1",
+          "label": "brush letter"
+        },
+        {
+          "value": "40",
+          "label": "px, minimum"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "eyebrow": "using them",
+      "text": "Both marks ship in the press kit at full resolution, in one ink and in colour, with no licence to negotiate.",
+      "link": {
+        "label": "Open the press kit",
+        "page": "press-kit"
+      }
+    }
+  ]
+}

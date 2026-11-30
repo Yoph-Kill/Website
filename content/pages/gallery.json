@@ -9,14 +9,30 @@
   "wing": "thresholds",
   "tone": "zigzag",
   "order": 80,
-  "accent": { "glow": "#e581ff", "hot": "#6bcdff", "acid": "#e4ff91" },
-  "tags": ["gallery", "images", "portraits", "exhibit"],
+  "accent": {
+    "glow": "#e581ff",
+    "hot": "#6bcdff",
+    "acid": "#e4ff91"
+  },
+  "tags": [
+    "gallery",
+    "images",
+    "portraits",
+    "exhibit"
+  ],
   "actions": [
-    { "label": "Meet the afterimage", "page": "afterimage", "primary": true },
-    { "label": "Paint your own", "page": "paint" }
+    {
+      "label": "Meet the afterimage",
+      "page": "afterimage",
+      "primary": true
+    },
+    {
+      "label": "Paint your own",
+      "page": "paint"
+    }
   ],
   "feature": {
-    "src": "assets/Profile-Hero.png",
+    "src": "assets/profile-hero.png",
     "caption": "portrait / found surface",
     "eyebrow": "the resident portrait",
     "title": "A face for the unfinished light",
@@ -38,17 +54,66 @@
       "eyebrow": "the wall",
       "heading": "Four windows, one of them breathing",
       "items": [
-        { "title": "portrait / found surface", "text": "The resident image. Arrived before the wall.", "image": "assets/Profile-Hero.png" },
-        { "title": "afterimage / retained signal", "text": "What the first remembers after the colour changes.", "image": "assets/Ai-Profile-Hero2.png" },
-        { "title": "synthetic portrait / 01", "text": "The lantern, wearing a face for the day.", "image": "assets/Ai-Profile-Hero1.png" },
-        { "title": "moving study / colour behaving", "text": "A loop of a decision being made and regretted.", "image": "assets/yoph-ai-preview-image.gif" },
-        { "title": "official-ish mark / inventory", "text": "Not an artwork. Included because it insisted.", "image": "assets/Badge.png", "wide": true }
+        {
+          "title": "portrait / found surface",
+          "text": "The resident image. Arrived before the wall.",
+          "image": "assets/profile-hero.png"
+        },
+        {
+          "title": "afterimage / retained signal",
+          "text": "What the first remembers after the colour changes.",
+          "image": "assets/ai-profile-hero-2.png"
+        },
+        {
+          "title": "synthetic portrait / 01",
+          "text": "The lantern, wearing a face for the day.",
+          "image": "assets/ai-profile-hero-1.png"
+        },
+        {
+          "title": "moving study / colour behaving",
+          "text": "A loop of a decision being made and regretted.",
+          "image": "assets/yoph-ai-preview-image.gif"
+        },
+        {
+          "title": "official-ish mark / inventory",
+          "text": "Not an artwork. Included because it insisted.",
+          "image": "assets/badge.png",
+          "wide": true
+        }
       ]
     },
     {
       "type": "quote",
       "text": "Every image is a window that forgot its subject.",
       "cite": "gallery, wall text"
+    },
+    {
+      "type": "tiles",
+      "eyebrow": "recent additions",
+      "heading": "Four more rooms, photographed",
+      "items": [
+        {
+          "title": "The office",
+          "text": "The only room with a lease, from the doorway.",
+          "image": "assets/yoph-office.png",
+          "wide": true
+        },
+        {
+          "title": "The phone",
+          "text": "The building folded to fit a pocket.",
+          "image": "assets/yoph-phone.png"
+        },
+        {
+          "title": "Altitude",
+          "text": "The ten minutes when the ground becomes a pattern.",
+          "image": "assets/planes.jpg"
+        },
+        {
+          "title": "The banner",
+          "text": "A poster that agreed to be cropped by strangers.",
+          "image": "assets/youtube-banner.png"
+        }
+      ]
     },
     {
       "type": "callout",
@@ -58,5 +123,9 @@
       ]
     }
   ],
-  "related": ["afterimage", "paint", "store"]
+  "related": [
+    "press-kit",
+    "office",
+    "planes"
+  ]
 }

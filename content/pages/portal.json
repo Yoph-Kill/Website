@@ -9,11 +9,27 @@
   "wing": "thresholds",
   "tone": "orbit",
   "order": 10,
-  "accent": { "glow": "#8474ff", "hot": "#ff6ba6", "acid": "#b6ff78" },
-  "tags": ["door", "maps", "threshold", "navigation"],
+  "accent": {
+    "glow": "#8474ff",
+    "hot": "#ff6ba6",
+    "acid": "#b6ff78"
+  },
+  "tags": [
+    "door",
+    "maps",
+    "threshold",
+    "navigation"
+  ],
   "actions": [
-    { "label": "Walk through anyway", "page": "hub", "primary": true },
-    { "label": "Read the door’s terms", "page": "manual" }
+    {
+      "label": "Walk through anyway",
+      "page": "hub",
+      "primary": true
+    },
+    {
+      "label": "Read the door’s terms",
+      "page": "manual"
+    }
   ],
   "blocks": [
     {
@@ -35,25 +51,37 @@
           "eyebrow": "01 / interior",
           "title": "The handmade rooms",
           "text": "Six interiors with one idea each. Enter without solving anything. The chair has already made arrangements for your uncertainty.",
-          "link": { "page": "room-00", "label": "knock →" }
+          "link": {
+            "page": "room-00",
+            "label": "knock →"
+          }
         },
         {
           "eyebrow": "02 / index",
           "title": "The library",
           "text": "Every page in the building, listed without ranking. It is the most honest door because it admits to being a list.",
-          "link": { "page": "library", "label": "browse →" }
+          "link": {
+            "page": "library",
+            "label": "browse →"
+          }
         },
         {
           "eyebrow": "03 / loop",
           "title": "The endless page",
           "text": "A corridor that continues as long as you keep reading. It has no exit, only a decreasing interest in arriving.",
-          "link": { "page": "endless", "label": "continue →" }
+          "link": {
+            "page": "endless",
+            "label": "continue →"
+          }
         },
         {
           "eyebrow": "04 / after hours",
           "title": "The night shift",
           "text": "The building after the ordinary lights have finished their argument. Quieter, greener, slightly more honest.",
-          "link": { "page": "night-shift", "label": "clock in →" }
+          "link": {
+            "page": "night-shift",
+            "label": "clock in →"
+          }
         }
       ]
     },
@@ -67,9 +95,18 @@
       "eyebrow": "procedure",
       "heading": "How to use a door that does not want to be used",
       "items": [
-        { "title": "Approach without a question.", "text": "Questions are processed at the reception desk, which is somewhere else. Bring a mood instead. Any mood will do; the door is not fussy, only proud." },
-        { "title": "Do not look for the handle.", "text": "There is a handle. It is decorative. The door opens when you stop checking whether it is locked, which is a metaphor, and also the actual mechanism." },
-        { "title": "Leave the map at the threshold.", "text": "Maps make the building nervous. Set yours down beside the umbrella stand, where the other maps are, and pick up whichever one you like on the way out." }
+        {
+          "title": "Approach without a question.",
+          "text": "Questions are processed at the reception desk, which is somewhere else. Bring a mood instead. Any mood will do; the door is not fussy, only proud."
+        },
+        {
+          "title": "Do not look for the handle.",
+          "text": "There is a handle. It is decorative. The door opens when you stop checking whether it is locked, which is a metaphor, and also the actual mechanism."
+        },
+        {
+          "title": "Leave the map at the threshold.",
+          "text": "Maps make the building nervous. Set yours down beside the umbrella stand, where the other maps are, and pick up whichever one you like on the way out."
+        }
       ]
     },
     {
@@ -83,12 +120,49 @@
       "type": "links",
       "eyebrow": "adjacent thresholds",
       "items": [
-        { "page": "hub", "label": "The hub", "note": "not central, merely well lit" },
-        { "page": "map", "label": "The map", "note": "an atlas that admits its own inaccuracy" },
-        { "page": "index-of-elsewhere", "label": "Index of elsewhere", "note": "a list that points at its own margins" },
-        { "page": "contact", "label": "Contact", "note": "for people who prefer doors with addresses" }
+        {
+          "page": "hub",
+          "label": "The hub",
+          "note": "not central, merely well lit"
+        },
+        {
+          "page": "map",
+          "label": "The map",
+          "note": "an atlas that admits its own inaccuracy"
+        },
+        {
+          "page": "index-of-elsewhere",
+          "label": "Index of elsewhere",
+          "note": "a list that points at its own margins"
+        },
+        {
+          "page": "contact",
+          "label": "Contact",
+          "note": "for people who prefer doors with addresses"
+        }
+      ]
+    },
+    {
+      "type": "links",
+      "eyebrow": "for visitors with a purpose",
+      "heading": "If you came to write about the building",
+      "items": [
+        {
+          "label": "The press kit",
+          "page": "press-kit",
+          "note": "images, permissions and one honest sentence"
+        },
+        {
+          "label": "The icon set",
+          "page": "icon-set",
+          "note": "forty marks on a twenty-four unit grid"
+        }
       ]
     }
   ],
-  "related": ["hub", "map", "room-00"]
+  "related": [
+    "press-kit",
+    "icon-set",
+    "library"
+  ]
 }

@@ -32,7 +32,7 @@
     }
   ],
   "feature": {
-    "src": "assets/Profile-Hero.png",
+    "src": "assets/profile-hero.png",
     "caption": "profile / found surface",
     "eyebrow": "the resident image",
     "title": "A face that arrived before the room was finished",
@@ -172,17 +172,17 @@
         {
           "title": "the transit object",
           "text": "A bus that goes somewhere adjacent. Route unknown, view guaranteed.",
-          "image": "assets/YophGoogleBusImage.png"
+          "image": "assets/yoph-google-bus.png"
         },
         {
           "title": "the badge",
           "text": "Wear it inwardly. Keep it near a decision.",
-          "image": "assets/Badge.png"
+          "image": "assets/badge.png"
         },
         {
           "title": "the afterimage",
           "text": "What the first portrait remembers after the room changes colour.",
-          "image": "assets/Ai-Profile-Hero2.png",
+          "image": "assets/ai-profile-hero-2.png",
           "wide": true
         }
       ]

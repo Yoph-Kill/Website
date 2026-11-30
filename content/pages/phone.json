@@ -1,0 +1,107 @@
+{
+  "slug": "phone",
+  "title": "The Phone",
+  "short": "Phone",
+  "kicker": "hardware",
+  "lede": "A phone rendered in the building's own colour, with three cameras, no logo on the back and no announcement date.",
+  "description": "The Yoph phone: the render, the three cameras, the terracotta finish, and what it is actually for.",
+  "layout": "split",
+  "wing": "instruments",
+  "tone": "bubble",
+  "order": 80,
+  "accent": {
+    "glow": "#ff9d8a",
+    "hot": "#ff7ab8",
+    "acid": "#b8ff9a"
+  },
+  "tags": [
+    "phone",
+    "hardware",
+    "render",
+    "cameras",
+    "pocket"
+  ],
+  "actions": [
+    {
+      "label": "See the instruments",
+      "page": "suite"
+    },
+    {
+      "label": "Open the manual",
+      "page": "manual",
+      "primary": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "the object",
+      "heading": "A phone is the only product shot the building ever needed.",
+      "body": [
+        "The image below is a render, not a photograph, and there is no device behind it. It exists because every software company eventually produces a picture of a phone lying on a surface, and the building wanted to know what that picture would look like in its own colour: a warm terracotta that photographs badly and renders beautifully.",
+        "Three lenses, arranged the way lenses are arranged when the arrangement is the only thing left to design. No logo on the back, because the back of a phone is the least interesting surface in the world and putting a mark on it is an act of optimism.",
+        "The shadow is doing most of the work. Remove the shadow and it becomes a plastic rectangle; keep it and the object appears to be resting on something, which is all a product photograph ever claims."
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "assets/yoph-phone.png",
+      "alt": "A terracotta phone with three camera lenses, rendered on a warm background",
+      "caption": "The phone, from above and behind. Three lenses, one colour, no announcement date and no plans to have one."
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "value": "3",
+          "label": "cameras"
+        },
+        {
+          "value": "1",
+          "label": "colour"
+        },
+        {
+          "value": "0",
+          "label": "announcements"
+        },
+        {
+          "value": "∞",
+          "label": "rumoured specs"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the point",
+      "heading": "The building was always meant to be carried.",
+      "body": [
+        "The phone matters here for a practical reason: the site is designed to survive a pocket. Margins collapse, the navigation folds into one line, and the palette button moves to where a thumb already is. The device in the render is fictional; the behaviour it implies is not.",
+        "What survives the shrink is the structure — the wings, the search, the way every page opens with a sentence instead of a banner. What does not survive is the margin, which on a small screen becomes a corridor you have to walk down to reach the text. So the phone version keeps the sentence and loses the corridor."
+      ]
+    },
+    {
+      "type": "faq",
+      "eyebrow": "questions about a product that does not exist",
+      "heading": "Two answers",
+      "items": [
+        {
+          "q": "Can I buy the phone?",
+          "a": "No. It is a render. There is no supply chain, no carrier deal and no box. The image is the product, which is true of most products."
+        },
+        {
+          "q": "Does the site work on a real phone?",
+          "a": "Yes, and that is the part that is not fictional. Every page is a static file, the palette works on touch, and the games accept taps."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "eyebrow": "related",
+      "text": "The manual explains the same building in a larger voice, for when you are sitting down.",
+      "link": {
+        "label": "Open the manual",
+        "page": "manual"
+      }
+    }
+  ]
+}

@@ -9,11 +9,27 @@
   "wing": "instruments",
   "tone": "orbit",
   "order": 10,
-  "accent": { "glow": "#a37aff", "hot": "#ff7e74", "acid": "#baff9b" },
-  "tags": ["suite", "tools", "instruments", "workshop"],
+  "accent": {
+    "glow": "#a37aff",
+    "hot": "#ff7e74",
+    "acid": "#baff9b"
+  },
+  "tags": [
+    "suite",
+    "tools",
+    "instruments",
+    "workshop"
+  ],
   "actions": [
-    { "label": "Open the planner", "page": "planner", "primary": true },
-    { "label": "Meet the AI lantern", "page": "yoph-ai" }
+    {
+      "label": "Open the planner",
+      "page": "planner",
+      "primary": true
+    },
+    {
+      "label": "Meet the AI lantern",
+      "page": "yoph-ai"
+    }
   ],
   "blocks": [
     {
@@ -31,12 +47,60 @@
       "eyebrow": "on the bench",
       "heading": "Five instruments and one index",
       "items": [
-        { "eyebrow": "01 / planning", "title": "Planner for unfixed things", "text": "A list that knows the difference between a task and an intention. Saves to this device only.", "link": { "page": "planner", "label": "open →" } },
-        { "eyebrow": "02 / surface", "title": "Paint / surface study", "text": "A canvas, four colours and no undo. The absence of undo is a design decision and a personality.", "link": { "page": "paint", "label": "paint →" } },
-        { "eyebrow": "03 / text", "title": "Yoph Word", "text": "A text editor with a word count and opinions about sentences. It will not autocomplete you.", "link": { "page": "word", "label": "write →" } },
-        { "eyebrow": "04 / synthetic", "title": "Yoph AI", "text": "A lantern that answers in gradients. Almost helpful, occasionally correct, never in a hurry.", "link": { "page": "yoph-ai", "label": "ask →" } },
-        { "eyebrow": "05 / time", "title": "The clock", "text": "A clock, a UTC readout and a note about how time behaves in buildings with corridors.", "link": { "page": "clock", "label": "check →" } },
-        { "eyebrow": "06 / index", "title": "All instruments", "text": "A workbench inventory with notes on which tools are local, which are external and which are theoretical.", "link": { "page": "instruments", "label": "browse →" } }
+        {
+          "eyebrow": "01 / planning",
+          "title": "Planner for unfixed things",
+          "text": "A list that knows the difference between a task and an intention. Saves to this device only.",
+          "link": {
+            "page": "planner",
+            "label": "open →"
+          }
+        },
+        {
+          "eyebrow": "02 / surface",
+          "title": "Paint / surface study",
+          "text": "A canvas, four colours and no undo. The absence of undo is a design decision and a personality.",
+          "link": {
+            "page": "paint",
+            "label": "paint →"
+          }
+        },
+        {
+          "eyebrow": "03 / text",
+          "title": "Yoph Word",
+          "text": "A text editor with a word count and opinions about sentences. It will not autocomplete you.",
+          "link": {
+            "page": "word",
+            "label": "write →"
+          }
+        },
+        {
+          "eyebrow": "04 / synthetic",
+          "title": "Yoph AI",
+          "text": "A lantern that answers in gradients. Almost helpful, occasionally correct, never in a hurry.",
+          "link": {
+            "page": "yoph-ai",
+            "label": "ask →"
+          }
+        },
+        {
+          "eyebrow": "05 / time",
+          "title": "The clock",
+          "text": "A clock, a UTC readout and a note about how time behaves in buildings with corridors.",
+          "link": {
+            "page": "clock",
+            "label": "check →"
+          }
+        },
+        {
+          "eyebrow": "06 / index",
+          "title": "All instruments",
+          "text": "A workbench inventory with notes on which tools are local, which are external and which are theoretical.",
+          "link": {
+            "page": "instruments",
+            "label": "browse →"
+          }
+        }
       ]
     },
     {
@@ -44,17 +108,39 @@
       "eyebrow": "external instruments",
       "heading": "The original Google Sites suite",
       "items": [
-        { "title": "Suite home", "text": "The original home of the Yoph suite, still standing, still useful, slightly older than this workbench." },
-        { "title": "Yoph Word (original)", "text": "The themed text editor that started the suite. This site has a local version, but the original has history." },
-        { "title": "Planner (original)", "text": "The planner that first asked what you meant by “soon.”" },
-        { "title": "Paint (original)", "text": "The surface study, before the surface was restudied." }
+        {
+          "title": "Suite home",
+          "text": "The original home of the Yoph suite, still standing, still useful, slightly older than this workbench."
+        },
+        {
+          "title": "Yoph Word (original)",
+          "text": "The themed text editor that started the suite. This site has a local version, but the original has history."
+        },
+        {
+          "title": "Planner (original)",
+          "text": "The planner that first asked what you meant by “soon.”"
+        },
+        {
+          "title": "Paint (original)",
+          "text": "The surface study, before the surface was restudied."
+        }
       ]
     },
     {
       "type": "quote",
       "text": "A collection of tools that remember the shape of your hand.",
       "cite": "workbench, painted on the wall"
+    },
+    {
+      "type": "figure",
+      "src": "assets/yoph-suite-icons.png",
+      "alt": "The Yoph suite icon set on its grid",
+      "caption": "The instruments, drawn as marks. Every icon in the building comes from this sheet."
     }
   ],
-  "related": ["planner", "paint", "word", "yoph-ai"]
+  "related": [
+    "phone",
+    "icon-set",
+    "manual"
+  ]
 }

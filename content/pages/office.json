@@ -1,0 +1,126 @@
+{
+  "slug": "office",
+  "title": "The Office Suite",
+  "short": "Office suite",
+  "kicker": "software, allegedly",
+  "lede": "Four applications, one cube and a building that was already on fire when we arrived. The Office Suite is the part of Yoph that pretends to be productivity.",
+  "description": "The Yoph Office Suite: four applications, the cube, the evacuation, and what the software will and will not do.",
+  "layout": "split",
+  "wing": "outside",
+  "tone": "tape",
+  "order": 80,
+  "accent": {
+    "glow": "#ff9a7a",
+    "hot": "#ff6f8f",
+    "acid": "#d9ff8a"
+  },
+  "tags": [
+    "office",
+    "suite",
+    "software",
+    "documents",
+    "spreadsheets"
+  ],
+  "actions": [
+    {
+      "label": "See the marks",
+      "page": "icon-set"
+    },
+    {
+      "label": "Open the press kit",
+      "page": "press-kit",
+      "primary": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "the suite",
+      "heading": "We did not start the fire. We did take the cube.",
+      "body": [
+        "The Office Suite began as an evacuation. Somebody's productivity software was burning — the licence, the updater, the little cloud that had stopped syncing sometime in March — and the only thing worth carrying out was the cube. It is pink, it has a Y on it, and it is now the logo of four applications that nobody asked for.",
+        "The suite is not a competitor to anything. It is a set of four very small programs that do the four things people actually do with an office suite: write a document, count something, make a deck, and read the mail. Everything else — the collaboration, the templates, the assistant that suggests a better word — stayed in the building.",
+        "What you get instead is a set of tools that open instantly, save to your own machine and never once ask you to sign in. That is the whole product. The fire was the marketing budget."
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "assets/yoph-office.png",
+      "alt": "A stick figure carrying a pink Y cube away from a burning Office 365 sign",
+      "caption": "The evacuation, documented. The figure is carrying the cube; the building behind it is not ours and never was."
+    },
+    {
+      "type": "list",
+      "eyebrow": "the four applications",
+      "heading": "What is in the box",
+      "items": [
+        {
+          "title": "Words.",
+          "text": "A page you can type on. It counts words, keeps a draft and refuses to suggest a better adjective. The document equivalent of a room with a chair in it."
+        },
+        {
+          "title": "Sheets.",
+          "text": "Rows, columns and one formula that always works. It will not draw you a chart that argues your case, because a chart that argues is a slide."
+        },
+        {
+          "title": "Decks.",
+          "text": "Slides at the correct aspect ratio, with the correct number of words on them, which is fewer than you think. The deck cannot be presented; it can only be read."
+        },
+        {
+          "title": "Mail.",
+          "text": "A client that sends emails. This is the entire feature list and it is the most honest software in the building."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "specification",
+      "heading": "What each application will not do",
+      "columns": [
+        "Application",
+        "Does",
+        "Refuses"
+      ],
+      "rows": [
+        [
+          "Words",
+          "Types, counts, saves",
+          "Completes your sentences"
+        ],
+        [
+          "Sheets",
+          "Adds, averages, sorts",
+          "Predicts the quarter"
+        ],
+        [
+          "Decks",
+          "Lays out slides",
+          "Adds a stock photo of a handshake"
+        ],
+        [
+          "Mail",
+          "Sends email",
+          "Suggests a reply you did not write"
+        ]
+      ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "compatibility",
+      "heading": "It opens the files. It does not open the argument.",
+      "body": [
+        "Every application in the suite reads the format you already have. That is a courtesy, not a strategy. If a document arrives from the burning building next door, the suite will open it, render it faithfully and then quietly decline to inherit its comment threads.",
+        "Comments are the part of office software that nobody misses until they are gone, and then they are the only thing anybody mentions. The suite's position is that a comment is a conversation, a conversation belongs in a room, and the rooms are elsewhere in this building."
+      ]
+    },
+    {
+      "type": "callout",
+      "eyebrow": "for the record",
+      "text": "The cube is not for sale, the fire was not our fault, and the suite has no roadmap because a roadmap is a promise with a date on it.",
+      "link": {
+        "label": "Open the press kit",
+        "page": "press-kit"
+      }
+    }
+  ]
+}

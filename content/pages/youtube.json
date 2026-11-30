@@ -9,11 +9,27 @@
   "wing": "signals",
   "tone": "sticker",
   "order": 40,
-  "accent": { "glow": "#ff5d70", "hot": "#a67cff", "acid": "#e8ff8a" },
-  "tags": ["youtube", "video", "channel", "moving images"],
+  "accent": {
+    "glow": "#ff5d70",
+    "hot": "#a67cff",
+    "acid": "#e8ff8a"
+  },
+  "tags": [
+    "youtube",
+    "video",
+    "channel",
+    "moving images"
+  ],
   "actions": [
-    { "label": "Open the channel", "href": "https://www.youtube.com/@YophFreeDownload", "primary": true },
-    { "label": "See all signals", "page": "constellation" }
+    {
+      "label": "Open the channel",
+      "href": "https://www.youtube.com/@YophFreeDownload",
+      "primary": true
+    },
+    {
+      "label": "See all signals",
+      "page": "constellation"
+    }
   ],
   "blocks": [
     {
@@ -30,26 +46,62 @@
       "eyebrow": "the wall, current",
       "heading": "What moving looks like here",
       "items": [
-        { "title": "the moving study", "text": "Colour making a decision and regretting it, at speed.", "image": "assets/yoph-ai-preview-image.gif" },
-        { "title": "the transit object", "text": "A bus, going somewhere adjacent, filmed from a window.", "image": "assets/YophGoogleBusImage.png" },
-        { "title": "the portrait, twice", "text": "The first portrait and the second, in sequence.", "image": "assets/Ai-Profile-Hero2.png" },
-        { "title": "the room, empty", "text": "Room 05 with the light moving across the mirror.", "image": "assets/Profile-Hero.png", "wide": true }
+        {
+          "title": "the moving study",
+          "text": "Colour making a decision and regretting it, at speed.",
+          "image": "assets/yoph-ai-preview-image.gif"
+        },
+        {
+          "title": "the transit object",
+          "text": "A bus, going somewhere adjacent, filmed from a window.",
+          "image": "assets/yoph-google-bus.png"
+        },
+        {
+          "title": "the portrait, twice",
+          "text": "The first portrait and the second, in sequence.",
+          "image": "assets/ai-profile-hero-2.png"
+        },
+        {
+          "title": "the room, empty",
+          "text": "Room 05 with the light moving across the mirror.",
+          "image": "assets/profile-hero.png",
+          "wide": true
+        }
       ]
     },
     {
       "type": "list",
       "eyebrow": "pacing rules",
       "items": [
-        { "title": "Nothing is sped up.", "text": "Not the light, not the bus, not the afterimage. Speed is a form of editing and editing is a form of lying." },
-        { "title": "Sound is optional.", "text": "Every video works muted. The hum is a bonus, not a requirement." },
-        { "title": "No thumbnails with faces.", "text": "The portraits are not faces and will not be made to behave like them." }
+        {
+          "title": "Nothing is sped up.",
+          "text": "Not the light, not the bus, not the afterimage. Speed is a form of editing and editing is a form of lying."
+        },
+        {
+          "title": "Sound is optional.",
+          "text": "Every video works muted. The hum is a bonus, not a requirement."
+        },
+        {
+          "title": "No thumbnails with faces.",
+          "text": "The portraits are not faces and will not be made to behave like them."
+        }
       ]
     },
     {
       "type": "quote",
       "text": "Moving images for still questions.",
       "cite": "channel description"
+    },
+    {
+      "type": "figure",
+      "src": "assets/youtube-banner.png",
+      "alt": "The Yoph YouTube channel banner",
+      "caption": "The channel banner. The right third is covered by a play button on most devices, so nothing important lives there."
     }
   ],
-  "related": ["constellation", "suno", "gallery"]
+  "related": [
+    "banners",
+    "linkedin",
+    "suno"
+  ]
 }

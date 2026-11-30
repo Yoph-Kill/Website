@@ -1,0 +1,99 @@
+{
+  "slug": "planes",
+  "title": "Planes",
+  "short": "Planes",
+  "kicker": "the stock sky",
+  "lede": "Eleven aircraft, four ridges and a smoke trail, composited until it looked like a Tuesday. This is the sky the building uses when it needs altitude.",
+  "description": "Planes: the composite sky behind the banners, what is in the frame, and why a stock photograph of flight is a mood rather than a fact.",
+  "layout": "editorial",
+  "wing": "outside",
+  "tone": "orbit",
+  "order": 90,
+  "accent": {
+    "glow": "#8fb6ff",
+    "hot": "#ff8a6b",
+    "acid": "#d9ff8a"
+  },
+  "tags": [
+    "planes",
+    "sky",
+    "composite",
+    "banners",
+    "altitude"
+  ],
+  "actions": [
+    {
+      "label": "See the banners",
+      "page": "banners"
+    },
+    {
+      "label": "Look at the observatory",
+      "page": "observatory",
+      "primary": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "the picture",
+      "heading": "Nothing in this photograph is at the same scale as anything else in it.",
+      "body": [
+        "There are eleven aircraft in the frame and at least three kinds of aircraft among them: modern jets in loose formation, a pair of twin-engine bombers with navy markings, and something with a propeller that has no business at this altitude. They are all roughly the same size, which is impossible, and they are all flying in the same direction, which is unlikely.",
+        "Behind them the ridges stack into haze like a stage set, and the smoke trails run horizontally in a way that smoke does not. The whole image is a composite, assembled from parts that were each convincing on their own and have agreed to be a single sky for the duration of a banner.",
+        "That is what a stock photograph of flight is for. Not to record a flight, but to supply the feeling of one to a page that has no aeroplane in it."
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "assets/planes.jpg",
+      "alt": "A composite sky of many aircraft flying over layered mountain ridges and cloud",
+      "caption": "The stock sky in full. The smoke is going the right way; everything else is negotiable."
+    },
+    {
+      "type": "prose",
+      "eyebrow": "why this sky",
+      "heading": "A banner needs somewhere to be.",
+      "body": [
+        "The YouTube banner is a sentence about email, and a sentence about email needs a background that makes it look like it was said at altitude, by someone with a headset. This sky does that. It is busy enough to be a texture, calm enough not to compete with type, and absurd enough that nobody mistakes it for a photograph of the company.",
+        "The building has no aeroplanes, no hangar and no interest in aviation. What it has is a folder of images that can carry a mood, and this one carries the mood of a company that is definitely going somewhere, probably at speed, possibly in formation."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "in the frame",
+      "heading": "Four things to notice",
+      "items": [
+        {
+          "title": "The bomber on the left.",
+          "text": "Older than everything else in the picture, and the only aircraft that looks like it is doing a job rather than attending an event."
+        },
+        {
+          "title": "The smoke.",
+          "text": "Four trails, all parallel, none of them attached to an engine in a way that would survive a second look."
+        },
+        {
+          "title": "The ridges.",
+          "text": "Five layers, each paler than the last. This is how depth is drawn when there is no depth to draw."
+        },
+        {
+          "title": "The gap in the middle.",
+          "text": "Left empty on purpose. Every banner needs a hole for the words, and this sky was chosen because it already had one."
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A stock sky is a mood with a horizon in it.",
+      "cite": "the outside wing"
+    },
+    {
+      "type": "callout",
+      "eyebrow": "where it is used",
+      "text": "The sky sits behind the YouTube banner, where it is cropped to a strip and covered, in the middle, by a sentence about email.",
+      "link": {
+        "label": "Open the banners page",
+        "page": "banners"
+      }
+    }
+  ]
+}

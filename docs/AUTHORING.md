@@ -186,7 +186,7 @@ Renders as `<details>` elements.
 ### `figure`
 
 ```json
-{ "type": "figure", "src": "assets/Profile-Hero.png", "caption": "portrait / found surface" }
+{ "type": "figure", "src": "assets/profile-hero.png", "caption": "portrait / found surface" }
 ```
 
 ### `console`
@@ -217,7 +217,7 @@ Image tiles. `image` is optional; `wide` spans two columns.
 {
   "type": "tiles",
   "eyebrow": "the wall",
-  "items": [{ "title": "portrait", "text": "Arrived before the wall.", "image": "assets/Profile-Hero.png" }]
+  "items": [{ "title": "portrait", "text": "Arrived before the wall.", "image": "assets/profile-hero.png" }]
 }
 ```
 

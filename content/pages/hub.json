@@ -16,7 +16,7 @@
     { "label": "Measure the outside", "page": "weather" }
   ],
   "feature": {
-    "src": "assets/YophGoogleBusImage.png",
+    "src": "assets/yoph-google-bus.png",
     "caption": "transit object / route unknown",
     "eyebrow": "the resident vehicle",
     "title": "The bus is going somewhere adjacent",

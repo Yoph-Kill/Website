@@ -16,7 +16,7 @@
     { "label": "Back to the workbench", "page": "suite" }
   ],
   "feature": {
-    "src": "assets/Ai-Profile-Hero1.png",
+    "src": "assets/ai-profile-hero-1.png",
     "caption": "synthetic portrait / 01",
     "eyebrow": "the lantern has a face today",
     "title": "The lantern has a face today",

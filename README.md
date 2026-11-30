@@ -1,6 +1,6 @@
 # Yoph
 
-A static site that behaves like a building: eight wings, sixty rooms, one hum.
+A static site that behaves like a building: eight wings, sixty-six rooms, one hum.
 
 Every page is written by hand in `content/pages/*.json` and rendered by a single
 Python file. There is no framework, no build tooling beyond `python3`, no tracking

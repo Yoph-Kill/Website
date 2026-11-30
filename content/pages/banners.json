@@ -1,0 +1,131 @@
+{
+  "slug": "banners",
+  "title": "Banners",
+  "short": "Banners",
+  "kicker": "crops",
+  "lede": "The same building, cropped four ways for four platforms that disagree about what a building looks like.",
+  "description": "The Yoph banners: the YouTube strip that says we send emails, the LinkedIn growth banner, the badge, the safe areas and the crops.",
+  "layout": "gallery",
+  "wing": "signals",
+  "tone": "confetti",
+  "order": 60,
+  "accent": {
+    "glow": "#ff7aa8",
+    "hot": "#7ab8ff",
+    "acid": "#f2ff8a"
+  },
+  "tags": [
+    "banners",
+    "headers",
+    "crops",
+    "youtube",
+    "linkedin"
+  ],
+  "actions": [
+    {
+      "label": "Open the YouTube page",
+      "page": "youtube"
+    },
+    {
+      "label": "Open the LinkedIn page",
+      "page": "linkedin",
+      "primary": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "the problem",
+      "heading": "Every platform asks for a different shape of the same idea.",
+      "body": [
+        "A banner is a photograph of a building taken by someone who has already decided what the building is for. YouTube wants a wide, shallow strip that will be cropped by a television at one end and a phone at the other. LinkedIn wants something squarer, calmer and safe to look at during a meeting.",
+        "The building does not have a logo large enough to survive both, so each banner is built from the same three ingredients — a face, a sentence and a sky — arranged differently for each platform. The YouTube strip has the face at the left and the sentence across the middle. The LinkedIn banner drops the sky entirely and puts the face above a purple gradient.",
+        "The result is four crops that are recognisably the same room, in the way that four photographs of a corner are recognisably the same corner."
+      ]
+    },
+    {
+      "type": "tiles",
+      "eyebrow": "the crops",
+      "heading": "What each platform receives",
+      "items": [
+        {
+          "title": "YouTube",
+          "text": "A composite sky, the head at the left and WE SEND EMAILS across the middle in orange.",
+          "image": "assets/youtube-banner.png",
+          "wide": true
+        },
+        {
+          "title": "LinkedIn",
+          "text": "White, purple, reflective. Yoph Brings Growth, and a face looking slightly to the right of it.",
+          "image": "assets/linkedin-banner.png",
+          "wide": true
+        },
+        {
+          "title": "The badge",
+          "text": "Yoph Shop, 100% real badge, legible at forty pixels.",
+          "image": "assets/badge.png"
+        },
+        {
+          "title": "The sky",
+          "text": "The uncropped stock sky the YouTube banner is cut from.",
+          "image": "assets/planes.jpg"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "specifications",
+      "heading": "What the platforms actually want",
+      "columns": [
+        "Asset",
+        "Pixels",
+        "Safe area"
+      ],
+      "rows": [
+        [
+          "YouTube banner",
+          "2560 × 1440",
+          "1546 × 423 centred"
+        ],
+        [
+          "LinkedIn banner",
+          "1584 × 396",
+          "Full width, avoid the lower left"
+        ],
+        [
+          "Badge / avatar",
+          "400 × 400",
+          "Circle crop, 40px legible"
+        ],
+        [
+          "Stock sky",
+          "2048 × 864",
+          "Anything outside the strip is wasted"
+        ]
+      ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "safe areas",
+      "heading": "A safe area is a promise you make to a phone you will never see.",
+      "body": [
+        "The safe area is the part of the banner that survives every crop the platform might apply. On YouTube that means the middle third of a strip that is already only a third of the image; the rest is decoration, and decoration is what gets cut when somebody is holding a phone in one hand on a train.",
+        "The rule here is simple and slightly wasteful: nothing that matters goes outside the smallest safe area any platform uses. That is why the banners look empty on a desktop. They are not empty. They are patient."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A banner is a poster that has agreed to be cropped by strangers.",
+      "cite": "the signals wing"
+    },
+    {
+      "type": "callout",
+      "eyebrow": "use",
+      "text": "All four crops live in the press kit at full resolution, with the crops already applied.",
+      "link": {
+        "label": "Open the press kit",
+        "page": "press-kit"
+      }
+    }
+  ]
+}

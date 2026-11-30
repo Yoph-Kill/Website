@@ -1,0 +1,86 @@
+{
+  "slug": "linkedin",
+  "title": "Yoph Brings Growth",
+  "short": "LinkedIn",
+  "kicker": "professional",
+  "lede": "The building in a suit, on a white background, promising growth in a purple gradient. Same rooms, fewer jokes, one reflection.",
+  "description": "Yoph on LinkedIn: the growth banner, the professional register, what gets posted and what never will.",
+  "layout": "editorial",
+  "wing": "signals",
+  "tone": "sticker",
+  "order": 70,
+  "accent": {
+    "glow": "#a06bff",
+    "hot": "#ff8f6b",
+    "acid": "#d6ff8a"
+  },
+  "tags": [
+    "linkedin",
+    "professional",
+    "growth",
+    "profile",
+    "work"
+  ],
+  "actions": [
+    {
+      "label": "See the banners",
+      "page": "banners"
+    },
+    {
+      "label": "Open LinkedIn",
+      "href": "https://www.linkedin.com/",
+      "primary": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "the banner",
+      "heading": "Two words that every company is required to say.",
+      "body": [
+        "The banner says Yoph Brings Growth. It is set in purple with a gradient running down through the descenders and a soft reflection underneath, and it is the only image on the site that could be described as corporate without qualification.",
+        "The head sits at the left, slightly overlapping the Y, looking to the right of the phrase rather than at it. The mouth is open, as always. Whether that reads as enthusiasm or alarm depends entirely on how the week is going, which is the most honest thing about the banner.",
+        "Everything else is white space, because the platform crops from the right and a banner that fills the frame will lose the only part of it that was doing any work."
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "assets/linkedin-banner.png",
+      "alt": "The Yoph LinkedIn banner: a face and the words Yoph Brings Growth in purple on white",
+      "caption": "The header as it appears on a desktop. On a phone, the right third is a suggestion and the reflection is gone."
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the register",
+      "heading": "A professional network is a building with no rooms.",
+      "body": [
+        "LinkedIn is the only place the building is described entirely in terms of what it is for. There are no corridors, no weather and no guestbook. There is a headline, a header image and a list of things that were completed, which is the least interesting way to describe a building and the only way the network accepts.",
+        "So the page is a translation rather than a copy: the same work, in the register of a résumé. What was built, when, with what, and what it replaced. The jokes stay behind, because they do not survive the trip and it is unkind to make them try."
+      ]
+    },
+    {
+      "type": "faq",
+      "eyebrow": "asked about the page",
+      "heading": "Two questions",
+      "items": [
+        {
+          "q": "Why is the LinkedIn page quieter than the rest of the site?",
+          "a": "Because the audience is different and the register has to match. The building is the same; the room it is speaking in is not."
+        },
+        {
+          "q": "Is the header the same image as the YouTube banner?",
+          "a": "No. They share a face and nothing else. YouTube gets the sky and the orange sentence; LinkedIn gets white space and a purple claim."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "eyebrow": "related",
+      "text": "The banners page explains the crops and the safe areas in detail, including the numbers nobody reads until something is cut off.",
+      "link": {
+        "label": "Open the banners page",
+        "page": "banners"
+      }
+    }
+  ]
+}

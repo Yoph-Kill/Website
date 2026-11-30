@@ -9,11 +9,27 @@
   "wing": "outside",
   "tone": "tape",
   "order": 40,
-  "accent": { "glow": "#6fd0a8", "hot": "#ff9a7a", "acid": "#e9ff92" },
-  "tags": ["guide", "identification", "rooms", "field guide"],
+  "accent": {
+    "glow": "#6fd0a8",
+    "hot": "#ff9a7a",
+    "acid": "#e9ff92"
+  },
+  "tags": [
+    "guide",
+    "identification",
+    "rooms",
+    "field guide"
+  ],
   "actions": [
-    { "label": "Open the library", "page": "library", "primary": true },
-    { "label": "Read the manual", "page": "manual" }
+    {
+      "label": "Open the library",
+      "page": "library",
+      "primary": true
+    },
+    {
+      "label": "Read the manual",
+      "page": "manual"
+    }
   ],
   "blocks": [
     {
@@ -28,30 +44,91 @@
     {
       "type": "records",
       "items": [
-        { "label": "symptom 01", "title": "You feel you should sit down.", "text": "You are in a room. If there is a chair, sit. If there is no chair, you are in room 05, which is empty on purpose and would prefer you to stand and notice the light." },
-        { "label": "symptom 02", "title": "The sentence you were reading has no ending.", "text": "You are in the endless page, or in a notebook entry, or in a manifesto. All three are the same corridor at different volumes." },
-        { "label": "symptom 03", "title": "Everything is slightly warmer than the numbers say.", "text": "You are in the handmade wing. The rooms here are heated by attention and the thermostat has never been consulted." },
-        { "label": "symptom 04", "title": "You can hear the building doing arithmetic.", "text": "The hum. You are near room 03. Do not follow it. It is not a signal; it is the building thinking about load-bearing walls." },
-        { "label": "symptom 05", "title": "Nothing is for sale and everything is available.", "text": "The store. Check your pockets; you have probably already acquired something." },
-        { "label": "symptom 06", "title": "A door has opened onto a page you did not choose.", "text": "The portal. This is normal. Choose again; the door is not offended." },
-        { "label": "symptom 07", "title": "You have been reading for a while and feel slightly rearranged.", "text": "You are in the practices wing. This is the intended effect and there is no aftercare beyond the footer." }
+        {
+          "label": "symptom 01",
+          "title": "You feel you should sit down.",
+          "text": "You are in a room. If there is a chair, sit. If there is no chair, you are in room 05, which is empty on purpose and would prefer you to stand and notice the light."
+        },
+        {
+          "label": "symptom 02",
+          "title": "The sentence you were reading has no ending.",
+          "text": "You are in the endless page, or in a notebook entry, or in a manifesto. All three are the same corridor at different volumes."
+        },
+        {
+          "label": "symptom 03",
+          "title": "Everything is slightly warmer than the numbers say.",
+          "text": "You are in the handmade wing. The rooms here are heated by attention and the thermostat has never been consulted."
+        },
+        {
+          "label": "symptom 04",
+          "title": "You can hear the building doing arithmetic.",
+          "text": "The hum. You are near room 03. Do not follow it. It is not a signal; it is the building thinking about load-bearing walls."
+        },
+        {
+          "label": "symptom 05",
+          "title": "Nothing is for sale and everything is available.",
+          "text": "The store. Check your pockets; you have probably already acquired something."
+        },
+        {
+          "label": "symptom 06",
+          "title": "A door has opened onto a page you did not choose.",
+          "text": "The portal. This is normal. Choose again; the door is not offended."
+        },
+        {
+          "label": "symptom 07",
+          "title": "You have been reading for a while and feel slightly rearranged.",
+          "text": "You are in the practices wing. This is the intended effect and there is no aftercare beyond the footer."
+        }
       ]
     },
     {
       "type": "list",
       "eyebrow": "quick identification",
       "items": [
-        { "title": "Light is warm and low.", "text": "Probably the poster layout. Check whether the type is shouting." },
-        { "title": "Type is monospaced and green.", "text": "Terminal layout. You are either in the manual, the night shift, or a game with a timer." },
-        { "title": "There are two columns and one is sticky.", "text": "Split layout. The left column is the room; the right column is what the room is thinking." },
-        { "title": "The page is cream and smells faintly of paper.", "text": "Almanac or poster. The building does not actually smell; the layout is doing the work." }
+        {
+          "title": "Light is warm and low.",
+          "text": "Probably the poster layout. Check whether the type is shouting."
+        },
+        {
+          "title": "Type is monospaced and green.",
+          "text": "Terminal layout. You are either in the manual, the night shift, or a game with a timer."
+        },
+        {
+          "title": "There are two columns and one is sticky.",
+          "text": "Split layout. The left column is the room; the right column is what the room is thinking."
+        },
+        {
+          "title": "The page is cream and smells faintly of paper.",
+          "text": "Almanac or poster. The building does not actually smell; the layout is doing the work."
+        }
       ]
     },
     {
       "type": "quote",
       "text": "A room holds something. A corridor holds the interval between holdings.",
       "cite": "field guide, introduction"
+    },
+    {
+      "type": "links",
+      "eyebrow": "two new rooms outside",
+      "heading": "The office and the sky",
+      "items": [
+        {
+          "label": "The Office",
+          "page": "office",
+          "note": "the one room with a lease and a lock"
+        },
+        {
+          "label": "Planes",
+          "page": "planes",
+          "note": "altitude, window seats and the grid below"
+        }
+      ]
     }
   ],
-  "related": ["manual", "library", "patterns"]
+  "related": [
+    "office",
+    "planes",
+    "weather"
+  ]
 }

@@ -16,7 +16,7 @@
     { "label": "Trace a dispatch", "page": "dispatch" }
   ],
   "feature": {
-    "src": "assets/Badge.png",
+    "src": "assets/badge.png",
     "caption": "official-ish mark / inventory 01",
     "eyebrow": "object 01",
     "title": "One badge, several explanations",
@@ -39,9 +39,9 @@
       "eyebrow": "shelves, current state",
       "heading": "Four objects and one absence",
       "items": [
-        { "title": "Badge of uncertain origin", "text": "Wear it inwardly. Keep it near a decision.", "image": "assets/Badge.png" },
-        { "title": "Transit object", "text": "A bus, route unknown. Board through the nearest link.", "image": "assets/YophGoogleBusImage.png" },
-        { "title": "Portrait, found surface", "text": "It arrived before the room was finished and has been patient since.", "image": "assets/Profile-Hero.png" },
+        { "title": "Badge of uncertain origin", "text": "Wear it inwardly. Keep it near a decision.", "image": "assets/badge.png" },
+        { "title": "Transit object", "text": "A bus, route unknown. Board through the nearest link.", "image": "assets/yoph-google-bus.png" },
+        { "title": "Portrait, found surface", "text": "It arrived before the room was finished and has been patient since.", "image": "assets/profile-hero.png" },
         { "title": "Moving study", "text": "Colour making a decision, regretting it, calling the result a composition.", "image": "assets/yoph-ai-preview-image.gif" },
         { "title": "Package / 04", "text": "Contains no package. Contains the idea of transit. Currently in a room you cannot enter.", "wide": true }
       ]
