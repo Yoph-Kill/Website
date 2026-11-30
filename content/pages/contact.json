@@ -1,0 +1,65 @@
+{
+  "slug": "contact",
+  "title": "Contact, If You Insist",
+  "short": "Contact",
+  "kicker": "contact / no support line",
+  "lede": "There is no support line, no ticket system and no form that goes into a database. There are five apertures, a guestbook and a drawer. All of them are read eventually.",
+  "description": "How to contact Yoph: the five social apertures, the local guestbook, and an honest note about response times and what happens to messages.",
+  "layout": "editorial",
+  "wing": "outside",
+  "tone": "bubble",
+  "order": 70,
+  "accent": { "glow": "#7fd0ff", "hot": "#ff9ac8", "acid": "#d8ff9a" },
+  "tags": ["contact", "social", "messages", "support"],
+  "actions": [
+    { "label": "Sign the guestbook", "page": "guestbook", "primary": true },
+    { "label": "See all apertures", "page": "constellation" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "read this first",
+      "heading": "The fastest way to reach the building is through one of its windows.",
+      "body": [
+        "Yoph does not run a support desk. Messages arrive through the social apertures, are read by a person, and are usually answered after that person has looked out of a window for a while. The delay is not indifference; it is the same delay the building uses for everything, and it has been described as part of the product by people who were being generous.",
+        "If you would rather not use a social platform, the guestbook is the other option. It is local to your device, so it is not really a way to reach anybody, but it is a way to leave a note in the room, and the room has been known to influence the correspondence."
+      ]
+    },
+    {
+      "type": "links",
+      "eyebrow": "the apertures",
+      "heading": "Five ways out of the building",
+      "items": [
+        { "href": "https://x.com/Yoph_Helpline", "label": "X / @Yoph_Helpline", "note": "short, fast, occasionally luminous" },
+        { "href": "https://discord.gg/3URND7Yw6", "label": "Discord", "note": "the room that answers back" },
+        { "href": "https://www.facebook.com/profile.php?id=61595692817775", "label": "Facebook", "note": "the front room with more chairs" },
+        { "href": "https://www.youtube.com/@YophFreeDownload", "label": "YouTube", "note": "moving images for still questions" },
+        { "href": "https://suno.com/@yophfreedownload", "label": "Suno", "note": "sound, held in the hands of the moment" }
+      ]
+    },
+    {
+      "type": "faq",
+      "eyebrow": "before you write",
+      "heading": "Questions that arrive most often",
+      "items": [
+        { "q": "Can I use the artwork or the writing?", "a": "Ask first, in any of the apertures. The answer is usually yes with credit. The answer is always no to anything that requires a licence agreement." },
+        { "q": "Can I contribute a page?", "a": "Possibly. Pages are written by hand and the building is fussy about tone. Send a paragraph, not a proposal." },
+        { "q": "Why is there no email address?", "a": "Because an email address is a front door, and this building has spent a great deal of effort avoiding one. The apertures work." },
+        { "q": "Something is broken.", "a": "Say so, with the page name. The building does not have a bug tracker, only a logbook, and the logbook does accept entries." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Messages are read by a person who will then look out of a window for a while.",
+      "cite": "contact, policy"
+    },
+    {
+      "type": "callout",
+      "title": "what happens to your message",
+      "body": [
+        "It is read. It is not added to a mailing list, sold, analysed, or fed to anything. If it needs an answer, it gets one. If it does not, it still gets read, which is more than most contact forms can honestly claim."
+      ]
+    }
+  ],
+  "related": ["guestbook", "constellation", "x"]
+}

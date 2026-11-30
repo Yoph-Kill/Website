@@ -1,0 +1,67 @@
+{
+  "slug": "archive",
+  "title": "Archive Of Present Tense",
+  "short": "Archive",
+  "kicker": "archive / nothing here is old",
+  "lede": "Nothing in this room is old. Some things have simply stopped moving, and the archive is where the building puts them until it works out what they were for.",
+  "description": "The Yoph archive of present tense: retired pages, stopped objects and quiet inventory, catalogued by what they stopped doing rather than when.",
+  "layout": "dossier",
+  "wing": "thresholds",
+  "tone": "tape",
+  "order": 70,
+  "accent": { "glow": "#ff9f4d", "hot": "#ff5f91", "acid": "#dbff7a" },
+  "tags": ["archive", "retired", "objects", "present tense"],
+  "actions": [
+    { "label": "Read the timeline", "page": "timeline", "primary": true },
+    { "label": "Visit the logbook", "page": "logbook" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "archivist’s note",
+      "heading": "The archive does not collect the past. It collects the stopped.",
+      "body": [
+        "This is not a museum. A museum arranges the past so that it looks like it happened in order. The archive arranges things by what they stopped doing: a page that stopped being updated, an object that stopped being useful, a word that stopped being said. The date is the least interesting fact about any of them.",
+        "The archivist is asleep. This is not a joke about archivists. The archivist has been asleep since the room was built and the room has learned to run itself, which is why everything is filed correctly and nothing is explained."
+      ]
+    },
+    {
+      "type": "records",
+      "eyebrow": "catalogue",
+      "items": [
+        { "label": "A-01", "title": "The first version of the store", "text": "Had prices. The prices were removed one at a time over several months, and the shelves looked relieved. The old price tags are kept in a drawer and are not shown to visitors." },
+        { "label": "A-02", "title": "A door that was a wall for six weeks", "text": "It stopped being a door, then started again. Nobody knows why. The archive keeps the hinges as evidence and the wall as a cautionary tale." },
+        { "label": "A-03", "title": "Four sentences that were too useful", "text": "They were removed from their pages because visitors kept quoting them. Quoting is a form of closing. The archive keeps them in a folder marked “later,” which is itself an archived joke." },
+        { "label": "A-04", "title": "The colour that has not been named", "text": "Used on the portal in 2026. Visitors describe it differently every time. The archive has stopped asking and has started keeping the descriptions instead." },
+        { "label": "A-05", "title": "A page about the archive", "text": "Recursive. Filed anyway. The archive is aware of the problem and considers it part of the collection." },
+        { "label": "A-06", "title": "The hum, original recording", "text": "Taken before the building started doing arithmetic. Slightly higher, slightly more hopeful. The current hum is a cover version." }
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "index of stopped things",
+      "head": ["Item", "Stopped doing", "Filed under", "Available"],
+      "rows": [
+        ["Price tags", "being prices", "commerce, former", "no"],
+        ["Hinges", "holding a door", "structure, disputed", "no"],
+        ["Four sentences", "being useful", "later", "no"],
+        ["Colour descriptions", "agreeing", "colour, unnamed", "yes, verbally"],
+        ["Original hum", "being the hum", "sound, earlier", "no"],
+        ["This page", "not existing", "archive", "yes"]
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Nothing here is old. Some things have simply stopped moving.",
+      "cite": "archive, door plate"
+    },
+    {
+      "type": "callout",
+      "title": "requesting an item",
+      "body": [
+        "There is no request form. If you need something from the archive, describe it in the guestbook and the archivist will not wake up, but the room may move it to a shelf you can reach. This has happened twice."
+      ]
+    }
+  ],
+  "related": ["timeline", "logbook", "store"]
+}

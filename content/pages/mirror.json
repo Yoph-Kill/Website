@@ -1,0 +1,53 @@
+{
+  "slug": "mirror",
+  "title": "Mirror / Adjacent",
+  "short": "Mirror",
+  "kicker": "reflection / one moment early",
+  "lede": "Not your reflection. The part that arrived a moment earlier and has been waiting, politely, to be noticed.",
+  "description": "The Yoph mirror: an adjacent reflection that arrives a moment early, with notes on what it does with the delay and why it never shows you your face.",
+  "layout": "split",
+  "wing": "language",
+  "tone": "orbit",
+  "order": 70,
+  "accent": { "glow": "#75e8ff", "hot": "#d586ff", "acid": "#deff9c" },
+  "tags": ["mirror", "reflection", "adjacent", "time"],
+  "actions": [
+    { "label": "Visit room 05", "page": "room-05", "primary": true },
+    { "label": "Read the afterimage", "page": "afterimage" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "observation",
+      "heading": "The delay is between you and the glass, not inside it.",
+      "body": [
+        "The mirror in room 05 is four degrees off the wall and approximately one moment ahead of the room. Stand in front of it and your reflection is already there, waiting, having arrived slightly earlier and having used the time to arrange itself.",
+        "It does not show your face. It shows the part of you that was in the room before you were — the coat you were about to put on, the sentence you were about to say, the thought you were about to have and then did not. This is not a trick of the glass. The glass has been tested and has no opinions.",
+        "Visitors describe the mirror as unsettling, then accurate, then simply present. The sequence takes about three visits. The mirror has no comment on the sequence and would not provide one if asked."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "what the mirror does with the delay",
+      "items": [
+        { "title": "It arranges.", "text": "The reflection is always slightly tidier than the person. Not flattering — tidier, which is different and more specific." },
+        { "title": "It waits.", "text": "It has never once been impatient. This is the only object in the building with no relationship to urgency." },
+        { "title": "It returns what you brought.", "text": "Nothing new appears in the mirror. Whatever is there arrived with you, slightly early." },
+        { "title": "It declines to explain.", "text": "Asked why it is a moment ahead, the mirror has offered the same answer for years: because the room is." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Not your reflection. The part that arrived a moment earlier.",
+      "cite": "mirror, caption"
+    },
+    {
+      "type": "callout",
+      "title": "how to use it",
+      "body": [
+        "Stand still. Wait one moment longer than feels natural. The reflection will stop adjusting and become a description. That description is the most accurate thing the building will ever say about you, and it will not be a compliment, and it will be correct."
+      ]
+    }
+  ],
+  "related": ["room-05", "afterimage", "endless"]
+}

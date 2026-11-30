@@ -1,0 +1,63 @@
+{
+  "slug": "room-02",
+  "title": "There Is A Chair, But The Chair Is Thinking",
+  "short": "Room 02",
+  "kicker": "handmade room / 02",
+  "lede": "Please enter without solving anything. The room has already made arrangements for your uncertainty, and the chair has asked not to be interrupted.",
+  "description": "Room 02 of Yoph: the famous thinking chair. Sit down, keep one thought standing, and switch on the small light if the room gets too certain.",
+  "layout": "editorial",
+  "wing": "rooms",
+  "tone": "orbit",
+  "order": 30,
+  "accent": { "glow": "#ff8e5e", "hot": "#777bff", "acid": "#ecff7c" },
+  "tags": ["room", "chair", "thinking", "sitting"],
+  "actions": [
+    { "label": "Perform a small ritual", "page": "rituals", "primary": true },
+    { "label": "Look next door", "page": "mirror" }
+  ],
+  "blocks": [
+    {
+      "type": "raw",
+      "html": "<div class=\"actions reveal\"><button class=\"btn primary\" type=\"button\" data-room-light>turn on the small light</button><a class=\"btn\" href=\"room-03.html\">continue to room 03</a></div><p class=\"status\" data-room-status data-on=\"the chair has begun to think out loud\" data-off=\"the lamp is considering it\">the lamp is considering it</p>"
+    },
+    {
+      "type": "room",
+      "scene": "chair",
+      "label": "A quiet room containing a thinking chair and a small lamp",
+      "note": "the chair says: sit down, but keep one thought standing"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the chair",
+      "heading": "It has no cushions because cushions encourage conclusions.",
+      "body": [
+        "The chair is the most famous object in the building and the least interested in being famous. It was built to a simple specification: it must hold a person without holding an opinion. The legs are slightly uneven. The back is taller than it needs to be. The seat is a single unbroken curve, which means it fits everybody approximately and nobody exactly.",
+        "People come to this room to think and leave having mostly sat. This is considered a success. Thinking, the chair maintains, is what happens in the margin of sitting — the part of the afternoon you did not schedule. The chair has never once produced a thought of its own, although it has been accused of several.",
+        "If you switch the light on, the chair will begin to think out loud. It is not very good at it. It tends to begin sentences it cannot finish, which is precisely why the room keeps it."
+      ]
+    },
+    {
+      "type": "cards",
+      "eyebrow": "inventory",
+      "items": [
+        { "eyebrow": "one", "title": "A chair", "text": "Posture excellent. Cushions absent by design. Not for sale, which is covered in the store." },
+        { "eyebrow": "two", "title": "A lamp", "text": "Small, cooperative, capable of changing the room’s mind about itself in under a second." },
+        { "eyebrow": "three", "title": "A window", "text": "Facing weather that has been described as undecided for six consecutive seasons." },
+        { "eyebrow": "four", "title": "A silence", "text": "The only object here that does not need to be moved before it becomes useful." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Sit down. Keep one thought standing. The rest may do as they like.",
+      "cite": "the chair, paraphrased"
+    },
+    {
+      "type": "callout",
+      "title": "practical note",
+      "body": [
+        "The chair does not recline, swivel or adjust. It has been asked to consider these features and has replied, through the room, that it is already doing the only thing it knows how to do. Visitors who require lumbar support are directed to the desk in room 04, which is worse."
+      ]
+    }
+  ],
+  "related": ["room-01", "room-03", "rituals"]
+}

@@ -1,1 +1,113 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signal Sweep / Yoph Game</title><link rel="stylesheet" href="../styles.css"></head><body style="--glow:#59dfff;--hot:#ffab69;--acid:#e1ff79"><header class="sitebar wrap"><a class="brand" href="../index.html">yo<span>ph</span></a><span class="signal">game / signal sweep</span></header><main class="wrap"><section class="hero"><p class="eyebrow">playable fragment / 03</p><h1>Signal Sweep</h1><p class="lede">Find the moving bright point. Every successful sweep changes the geometry.</p><div class="panel"><canvas id="c" width="700" height="400"></canvas><div class="actions"><button class="btn" id="sound">play the sweep</button><p class="status" id="s">click the bright point</p></div></div></section></main><footer class="wrap"><a href="void-clicker.html">another strange game</a> · <a href="echo-drift.html">echo drift</a> · <a href="../pages/signal.html">signal room</a></footer><script>const c=document.querySelector('#c'),x=c.getContext('2d'),s=document.querySelector('#s'),audio=new Audio('../Website Assets/Music/c49712a6-eb8d-4ee0-87fa-8fc807ae936e.mp3');audio.preload='auto';let p={x:100,y:100},n=0;function draw(){x.fillStyle='#080914';x.fillRect(0,0,700,400);x.fillStyle='#e1ff79';x.shadowBlur=26;x.shadowColor='#e1ff79';x.beginPath();x.arc(p.x,p.y,12,0,7);x.fill();x.shadowBlur=0;x.fillStyle='#98a1c9';x.font='16px system-ui';x.fillText('sweeps: '+n,20,30)}c.onclick=e=>{if(Math.hypot(e.offsetX-p.x,e.offsetY-p.y)<35){n++;p={x:25+Math.random()*650,y:50+Math.random()*320};s.textContent='signal gathered / continue';draw()}else s.textContent='nearby, but not it'};document.querySelector('#sound').onclick=()=>{audio.currentTime=0;audio.play().catch(()=>{});s.textContent='the sweep made a sound'};draw();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Sweep / Yoph</title>
+<meta name="description" content="Signal Sweep: a thirty-second game of catching a moving bright point. Every hit moves the target and changes the shape of the sweep.">
+<meta name="theme-color" content="#59dfff">
+<link rel="canonical" href="https://yoph-kill.github.io/Website/games/signal-sweep.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Signal Sweep">
+<meta property="og:description" content="Signal Sweep: a thirty-second game of catching a moving bright point. Every hit moves the target and changes the shape of the sweep.">
+
+<link rel="stylesheet" href="../styles.css">
+<script defer src="../script.js"></script>
+</head>
+<body id="top" class="layout-terminal wing-games tone-confetti" style="--glow:#59dfff;--hot:#ffab69;--acid:#e1ff79">
+<div class="progress" data-progress aria-hidden="true"></div>
+<header class="sitebar wrap">
+<a class="brand" href="../index.html">yo<span>ph</span></a>
+<nav class="sitenav" aria-label="Wings"><a href="../index.html">Thresholds</a><a href="../pages/room-00.html">Rooms</a><a href="../pages/rituals.html">Practices</a><a href="../pages/manifesto.html">Language</a><a href="../pages/suite.html">Instruments</a><a href="../pages/x.html">Signals</a><a href="../games/echo-drift.html" class="active" aria-current="page">Games</a><a href="../weather.html">Outside</a></nav>
+<div class="bar-tools">
+<button class="btn ghost" type="button" data-palette-open>Search <kbd>⌘K</kbd></button>
+</div>
+</header>
+<div class="signalbar wrap">
+<span class="signal">playable fragment / 02</span>
+<span class="crumb">Games</span>
+</div>
+<main class="wrap page-main">
+<section class="hero"><p class="kicker reveal">Games / playable fragment / 02</p><h1 class="reveal">Signal Sweep</h1><p class="lede reveal">Find the moving bright point. Every successful sweep changes the geometry, which is the game’s way of saying it is paying attention.</p><div class="actions reveal"><a href="echo-drift.html" class="btn primary">Drift instead</a><a href="void-clicker.html" class="btn">Press the void</a></div></section><section class="section reveal"><div class="game-shell"><div><canvas data-sweep width="700" height="420" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#080914;touch-action:none;cursor:crosshair"></canvas><div class="actions"><button class="btn primary" type="button" data-sweep-start>begin sweep</button><button class="btn" type="button" data-sweep-sound>play the sweep</button></div></div><aside class="panel"><p class="eyebrow">readout</p><h3>sweeps <span data-sweep-score>0</span></h3><p class="eyebrow">best <span data-sweep-best>0</span></p><p>The point moves faster as the sweep goes on. Thirty seconds, then the room takes it back.</p><p class="status" data-sweep-status>click begin</p></aside></div></section><section class="prose reveal"><p class="eyebrow">how it works</p><h2>The target is not hiding. It is simply faster than the room.</h2><p>Signal Sweep is the simplest instrument in the games wing: a point, a click, a timer. The point moves after every hit and gets slightly quicker, which means the game has a shape even though it has no levels. The shape is a curve of your own reaction time, drawn badly.</p><p>There is no failure state. A missed click is recorded as “nearby, but not it,” which is the same thing the building says about most things. At the end of thirty seconds the score is stored locally and the room takes the point back.</p></section><section class="section reveal"><p class="eyebrow">notes</p><ul class="list"><li><strong>Click, do not chase.</strong> <span>Chasing the point means predicting it. Predicting it means you have started playing the game rather than the room.</span></li><li><strong>Misses are information.</strong> <span>Every miss is a small measurement of the gap between intention and arrival. The gap is the subject of the wing.</span></li><li><strong>The timer is generous.</strong> <span>Thirty seconds is enough to warm up and not enough to get comfortable, which is the correct duration for most things.</span></li></ul></section><blockquote class="quote reveal"><p>Every successful sweep changes the geometry.</p><cite>games wing</cite></blockquote><nav class="pager" aria-label="Wing navigation"><a class="pager-link" href="echo-drift.html"><span class="pager-dir">← previous</span><span class="pager-title">Echo Drift</span></a><a class="pager-link next" href="void-clicker.html"><span class="pager-dir">next →</span><span class="pager-title">Void Clicker</span></a></nav>
+</main>
+<footer class="footer wrap"><div class="footer-grid"><div><p class="footer-head">Thresholds</p><a href="../index.html">Threshold</a><a href="../pages/portal.html">Portal</a><a href="../pages/hub.html">Hub</a><a href="../pages/constellation.html">Constellation</a><a href="../pages/store.html">Store</a><a href="../pages/library.html">Library</a></div><div><p class="footer-head">Rooms</p><a href="../pages/room-00.html">Room 00</a><a href="../pages/room-01.html">Room 01</a><a href="../pages/room-02.html">Room 02</a><a href="../pages/room-03.html">Room 03</a><a href="../pages/room-04.html">Room 04</a><a href="../pages/room-05.html">Room 05</a></div><div><p class="footer-head">Practices</p><a href="../pages/rituals.html">Rituals</a><a href="../pages/timeline.html">Timeline</a><a href="../pages/daybook.html">Daybook</a><a href="../pages/field-notes.html">Field Notes</a><a href="../pages/logbook.html">Logbook</a><a href="../pages/manual.html">Manual</a></div><div><p class="footer-head">Language</p><a href="../pages/manifesto.html">Non-Manifesto</a><a href="../pages/vocabulary.html">Vocabulary</a><a href="../pages/glossary.html">Glossary</a><a href="../pages/index-of-elsewhere.html">Index of Elsewhere</a><a href="../pages/signal.html">Signal Room</a><a href="../pages/dispatch.html">Dispatch</a></div><div><p class="footer-head">Instruments</p><a href="../pages/suite.html">Suite</a><a href="../pages/yoph-ai.html">Yoph AI</a><a href="../pages/planner.html">Planner</a><a href="../pages/paint.html">Paint</a><a href="../pages/word.html">Word</a><a href="../pages/clock.html">Clock</a></div><div><p class="footer-head">Signals</p><a href="../pages/x.html">X</a><a href="../pages/facebook.html">Facebook</a><a href="../pages/discord.html">Discord</a><a href="../pages/youtube.html">YouTube</a><a href="../pages/suno.html">Suno</a></div><div><p class="footer-head">Games</p><a href="../games/echo-drift.html">Echo Drift</a><a href="../games/signal-sweep.html">Signal Sweep</a><a href="../games/void-clicker.html">Void Clicker</a></div><div><p class="footer-head">Outside</p><a href="../weather.html">Weather</a><a href="../pages/observatory.html">Observatory</a><a href="../pages/almanac.html">Almanac</a><a href="../pages/field-guide.html">Field Guide</a><a href="../pages/letters.html">Letters</a><a href="../pages/guestbook.html">Guestbook</a></div><div><p class="footer-head">Elsewhere</p><a href="../pages/library.html">Library</a><a href="../pages/map.html">Map</a><a href="../pages/guestbook.html">Guestbook</a><a href="../weather.html">Weather</a><a href="../pages/contact.html">Contact</a><button class="linkish" type="button" data-random>another door</button><button class="linkish" type="button" data-shuffle-accent>repaint the room</button></div></div><div class="footer-base"><p>© <span data-year></span> Yoph. Yoph remains serious about the unclear.</p><p>Built from content/pages · <a href="../docs/AUTHORING.md">how this site grows</a></p></div></footer>
+<dialog class="palette" data-palette aria-label="Search Yoph"><form method="dialog" class="palette-form"><label class="sr-only" for="palette-input">Search pages</label><input id="palette-input" type="search" placeholder="Search the site — try “room”, “ritual”, “glossary”" autocomplete="off" data-palette-input><button type="button" class="btn ghost" data-palette-close aria-label="Close search">esc</button></form><ul class="palette-results" data-palette-results></ul><p class="palette-hint">↑ ↓ to move · enter to open · esc to close</p></dialog>
+<script type="application/json" data-site-root>"../"</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+const canvas = document.querySelector('[data-sweep]');
+const ctx = canvas.getContext('2d');
+const scoreEl = document.querySelector('[data-sweep-score]');
+const bestEl = document.querySelector('[data-sweep-best]');
+const statusEl = document.querySelector('[data-sweep-status]');
+const startBtn = document.querySelector('[data-sweep-start]');
+const soundBtn = document.querySelector('[data-sweep-sound]');
+const audio = new Audio('../assets/Music/c49712a6-eb8d-4ee0-87fa-8fc807ae936e.mp3');
+audio.preload = 'auto';
+let target = { x: 120, y: 140, r: 14 };
+let score = 0;
+let running = false;
+let endsAt = 0;
+let best = Number(localStorage.getItem('yoph:sweep:best') || 0);
+bestEl.textContent = best;
+
+function draw() {
+  const left = running ? Math.max(0, (endsAt - performance.now()) / 1000) : 0;
+  ctx.fillStyle = '#080914';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = 'rgba(89,223,255,.12)';
+  for (let i = 0; i < canvas.width; i += 50) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }
+  for (let i = 0; i < canvas.height; i += 50) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }
+  ctx.fillStyle = '#e1ff79';
+  ctx.shadowBlur = 30;
+  ctx.shadowColor = '#e1ff79';
+  ctx.beginPath(); ctx.arc(target.x, target.y, target.r, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#9aa3c9';
+  ctx.font = '15px ui-monospace, monospace';
+  ctx.fillText('sweeps ' + score + (running ? '   ' + Math.ceil(left) + 's' : ''), 18, 28);
+  if (running) requestAnimationFrame(draw);
+}
+
+function start() {
+  score = 0;
+  scoreEl.textContent = '0';
+  target = { x: 120, y: 140, r: 14 };
+  endsAt = performance.now() + 30000;
+  running = true;
+  statusEl.textContent = 'sweeping';
+  draw();
+  setTimeout(() => {
+    running = false;
+    if (score > best) { best = score; localStorage.setItem('yoph:sweep:best', String(best)); bestEl.textContent = best; }
+    statusEl.textContent = 'the room has taken the point back. sweeps: ' + score + '.';
+    draw();
+  }, 30000);
+}
+
+canvas.addEventListener('click', (event) => {
+  if (!running) { statusEl.textContent = 'press begin sweep'; return; }
+  const box = canvas.getBoundingClientRect();
+  const x = (event.clientX - box.left) * (canvas.width / box.width);
+  const y = (event.clientY - box.top) * (canvas.height / box.height);
+  if (Math.hypot(x - target.x, y - target.y) < 34) {
+    score += 1;
+    scoreEl.textContent = score;
+    const speed = Math.min(70, 30 + score * 4);
+    target = { x: 40 + Math.random() * (canvas.width - 80), y: 50 + Math.random() * (canvas.height - 90), r: Math.max(8, 14 - score * 0.2) };
+    statusEl.textContent = 'signal gathered / continue';
+    ctx.fillStyle = 'rgba(225,255,121,.06)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  } else {
+    statusEl.textContent = 'nearby, but not it';
+  }
+  draw();
+});
+
+startBtn.addEventListener('click', start);
+soundBtn.addEventListener('click', () => { audio.currentTime = 0; audio.play().catch(() => {}); statusEl.textContent = 'the sweep made a sound'; });
+draw();
+});
+</script>
+</body>
+</html>

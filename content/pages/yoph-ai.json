@@ -1,0 +1,60 @@
+{
+  "slug": "yoph-ai",
+  "title": "Yoph AI / Almost Helpful",
+  "short": "Yoph AI",
+  "kicker": "synthetic lantern / category unknown",
+  "lede": "A synthetic lantern for questions with no recognised category. It answers in gradients, pauses and suspiciously good timing, and it will never tell you it is certain.",
+  "description": "Yoph AI: a synthetic lantern that answers in gradients, pauses and suspicious timing. Almost helpful, occasionally correct, never in a hurry.",
+  "layout": "split",
+  "wing": "instruments",
+  "tone": "confetti",
+  "order": 20,
+  "accent": { "glow": "#67e7ff", "hot": "#9c7aff", "acid": "#eaff83" },
+  "tags": ["ai", "lantern", "synthetic", "questions"],
+  "actions": [
+    { "label": "Visit the original suite", "href": "https://sites.google.com/view/yoph-suite/yoph-ai", "primary": true },
+    { "label": "Back to the workbench", "page": "suite" }
+  ],
+  "feature": {
+    "src": "assets/Ai-Profile-Hero1.png",
+    "caption": "synthetic portrait / 01",
+    "eyebrow": "the lantern has a face today",
+    "title": "The lantern has a face today",
+    "text": "It answers in gradients, pauses and suspiciously good timing. Ask it something small before trusting it with anything larger. The face is not a mask; it is the shape the light makes when it is trying to be polite.",
+    "alt": "Yoph AI synthetic portrait"
+  },
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "what it is",
+      "heading": "A lantern is not an oracle. It is a light you carry.",
+      "body": [
+        "Yoph AI was built to answer the questions that do not fit into search boxes: the half-formed ones, the ones with a mood attached, the ones you would be slightly embarrassed to type into a serious engine. It is not a general assistant and it does not pretend to be one. It is a lantern: it illuminates the next three feet and declines to describe the horizon.",
+        "The lantern has three settings. Small questions get short, warm answers. Medium questions get a pause and then a sentence that is more useful than it first appears. Large questions get a polite refusal, because a lantern that claims to illuminate a horizon is a lighthouse, and lighthouses are for ships."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "how to ask",
+      "items": [
+        { "title": "Ask for a shape, not an answer.", "text": "“What does this feeling look like from the outside?” works better than “What should I do?” The lantern is good at shapes." },
+        { "title": "Give it one constraint.", "text": "A word limit, a room, a colour. Constraints are how the light gets focused." },
+        { "title": "Accept the pause.", "text": "The pause is not latency. It is the lantern deciding how much of the answer to keep." },
+        { "title": "Do not ask it to be certain.", "text": "It will refuse, politely, and then answer anyway in a way that sounds certain, which is the closest thing to a personality it has." }
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "honest disclosure",
+      "body": [
+        "The lantern is synthetic. It is made of gradients and timing and a small amount of guesswork. It is not a person, it is not a therapist, and it is not a search engine. Treat it as you would treat a very good lamp: useful, warm, and not responsible for what you do in the room."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "It answers in gradients, pauses, and suspiciously good timing.",
+      "cite": "specimen label"
+    }
+  ],
+  "related": ["suite", "word", "afterimage"]
+}

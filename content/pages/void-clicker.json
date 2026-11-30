@@ -1,0 +1,50 @@
+{
+  "slug": "void-clicker",
+  "path": "games/void-clicker.html",
+  "title": "Void Clicker",
+  "short": "Void Clicker",
+  "kicker": "playable fragment / 03",
+  "lede": "The void has a surface. Press it until the number becomes a different kind of number. There is no win condition and there is no advice.",
+  "description": "Void Clicker: press the surface, watch the number change, and unlock small messages from the void at certain counts. Sound only when you ask for it.",
+  "layout": "poster",
+  "wing": "games",
+  "tone": "bubble",
+  "order": 30,
+  "accent": { "glow": "#ff6e9d", "hot": "#9d7aff", "acid": "#d5ff78" },
+  "tags": ["game", "clicker", "void", "counter"],
+  "actions": [
+    { "label": "Sweep instead", "page": "signal-sweep", "primary": true },
+    { "label": "Drift instead", "page": "echo-drift" }
+  ],
+  "blocks": [
+    {
+      "type": "raw",
+      "html": "<section class=\"section reveal\"><div class=\"panel\" style=\"max-width:640px;text-align:center\"><p class=\"eyebrow\">surface pressure</p><h2 data-void-count style=\"font-size:clamp(3rem,12vw,6rem);margin:0\">0</h2><div class=\"actions\" style=\"justify-content:center\"><button class=\"btn primary\" type=\"button\" data-void-tap>press the surface</button><button class=\"btn\" type=\"button\" data-void-sound>play the void</button></div><p class=\"status\" data-void-message>the surface is waiting</p><p class=\"eyebrow\" style=\"margin-top:18px\">sound is released only when requested</p></div></section>"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "rules, such as they are",
+      "heading": "The void does not have a score. It has a number.",
+      "body": [
+        "Void Clicker is a game with one verb. Pressing the surface increases a number, and at certain numbers the void says something. The things it says are not rewards; they are observations, delivered in the flat tone of a machine that has been asked to be encouraging and has declined.",
+        "There is no upgrade tree, no prestige loop and no way to win. The number goes up until you stop, and then it stays where you left it, on this device, which is a form of respect the void has for your attention."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "milestones, unannounced",
+      "items": [
+        { "title": "Seven.", "text": "The void notices. It does not say what it noticed, only that it did." },
+        { "title": "Forty-two.", "text": "A number the void has heard about. It is not impressed, but it is polite." },
+        { "title": "One hundred.", "text": "The surface reports that it has been pressed more than the door has been opened. The door has filed a complaint." },
+        { "title": "One thousand.", "text": "Nobody has reached this. The void is curious and slightly nervous." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Press it until the number becomes a different kind of number.",
+      "cite": "games wing"
+    }
+  ],
+  "script": "const countEl = document.querySelector('[data-void-count]');\nconst messageEl = document.querySelector('[data-void-message]');\nconst tapBtn = document.querySelector('[data-void-tap]');\nconst soundBtn = document.querySelector('[data-void-sound]');\nconst audio = new Audio('../assets/Music/9f4128ac-3205-4709-9ec8-ecfceee3104a.mp3');\naudio.preload = 'auto';\nlet count = Number(localStorage.getItem('yoph:void:count') || 0);\ncountEl.textContent = count;\n\nconst notes = {\n  1: 'surface pressure registered',\n  7: 'the void noticed',\n  12: 'a small arrangement of nothing',\n  25: 'the surface is warm now, in a way that is not temperature',\n  42: 'the void has heard about this number',\n  50: 'half a hundred, which is not a thing',\n  100: 'the door has filed a complaint',\n  250: 'the void is considering a response',\n  500: 'the response is a longer pause',\n  1000: 'nobody has been here. the void is nervous.'\n};\n\ntapBtn.addEventListener('click', () => {\n  count += 1;\n  countEl.textContent = count;\n  localStorage.setItem('yoph:void:count', String(count));\n  messageEl.textContent = notes[count] || (count % 10 === 0 ? 'a round number, acknowledged' : 'surface pressure registered');\n  countEl.style.transform = 'scale(1.06)';\n  setTimeout(() => { countEl.style.transform = ''; }, 90);\n});\n\nsoundBtn.addEventListener('click', () => { audio.currentTime = 0; audio.play().catch(() => {}); messageEl.textContent = 'the void made a noise'; });"
+}

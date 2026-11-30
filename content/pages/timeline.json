@@ -1,0 +1,53 @@
+{
+  "slug": "timeline",
+  "title": "A Timeline Without Dates",
+  "short": "Timeline",
+  "kicker": "chronology / approximately",
+  "lede": "The events are arranged by how loudly they continue to exist. Dates have been declined politely. Nothing needs to be dragged into place; everything is already in the right order.",
+  "description": "A Yoph timeline without dates: events arranged by pressure rather than chronology, from the door that appeared indoors to the moment you arrived.",
+  "layout": "almanac",
+  "wing": "practices",
+  "tone": "orbit",
+  "order": 20,
+  "accent": { "glow": "#ff806d", "hot": "#7c9dff", "acid": "#e6ff85" },
+  "tags": ["timeline", "history", "chronology", "pressure"],
+  "actions": [
+    { "label": "Perform a ritual", "page": "rituals", "primary": true },
+    { "label": "Visit the archive", "page": "archive" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "method",
+      "heading": "Chronology is a rumour that calendars started.",
+      "body": [
+        "Every history is a list pretending to be a line. Yoph’s history is a list pretending to be a list, which is more honest and harder to put on a wall. The events below are ordered by pressure: how insistently they continue to exist in the building’s memory, regardless of when they happened.",
+        "Some entries are old. Some are happening now. At least one has not happened yet and is included because it has been very loud about wanting to. The dates, where they exist, have been replaced with a pressure rating, which is more useful and considerably less arguable."
+      ]
+    },
+    {
+      "type": "timeline",
+      "items": [
+        { "label": "high pressure", "title": "The door appeared indoors.", "text": "It was not locked. This made everyone suspicious. Someone left a note that simply said “later,” and later became an architectural feature.", "tag": "still happening" },
+        { "label": "medium pressure", "title": "The bus took the scenic route through a colour.", "text": "Passengers arrived somewhere adjacent carrying tickets that had become small maps. The driver would not confirm the destination, only that it was adjacent." },
+        { "label": "medium pressure", "title": "A shelf was installed for books that had not been written.", "text": "The books arrived first. The shelf was built around them, which is why it is slightly too tall on one side." },
+        { "label": "low pressure", "title": "A sentence learned how to wait.", "text": "It sat under glass beside a key, a receipt and an excellent excuse. Nobody touched it. This was considered progress." },
+        { "label": "rising", "title": "The lights were left on in room 04.", "text": "Nobody has admitted to it. The paper is still blank. The building has decided this is fine." },
+        { "label": "unfiled", "title": "You arrived at the correct moment.", "text": "There is no proof. There is only the unusual feeling that the page has been expecting a little less of you." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The ending is a format, not a location.",
+      "cite": "margin note, undated"
+    },
+    {
+      "type": "callout",
+      "title": "how to read pressure",
+      "body": [
+        "High pressure means the event still affects how the building behaves. Medium means it explains a piece of furniture. Low means it is remembered mostly by the pages that link to it. Unfiled means it has not decided yet, which is the most common category and the most interesting one."
+      ]
+    }
+  ],
+  "related": ["rituals", "archive", "endless"]
+}

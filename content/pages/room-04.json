@@ -1,0 +1,63 @@
+{
+  "slug": "room-04",
+  "title": "The Lights Are On For A Reason That Remains Private",
+  "short": "Room 04",
+  "kicker": "handmade room / 04",
+  "lede": "A desk, a sheet of paper, and lighting that has been left on by somebody who did not leave a note. The paper is the note. The paper is blank.",
+  "description": "Room 04 of Yoph: a desk with a blank sheet of paper, lights left on for a private reason, and the most productive silence in the building.",
+  "layout": "terminal",
+  "wing": "rooms",
+  "tone": "tape",
+  "order": 50,
+  "accent": { "glow": "#5da8ff", "hot": "#ff9b68", "acid": "#dcff8c" },
+  "tags": ["room", "desk", "paper", "work"],
+  "actions": [
+    { "label": "Open the word processor", "page": "word", "primary": true },
+    { "label": "Visit room 03", "page": "room-03" }
+  ],
+  "blocks": [
+    {
+      "type": "raw",
+      "html": "<div class=\"actions reveal\"><button class=\"btn primary\" type=\"button\" data-room-light>turn on the small light</button><a class=\"btn\" href=\"room-05.html\">continue to room 05</a></div><p class=\"status\" data-room-status data-on=\"the paper has accepted a sentence\" data-off=\"the desk is waiting with the patience of furniture\">the desk is waiting with the patience of furniture</p>"
+    },
+    {
+      "type": "room",
+      "scene": "desk",
+      "label": "A room with a desk, a blank sheet of paper and the lights left on",
+      "note": "the desk says: I am not waiting for you, I am waiting for the next sentence"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "process log",
+      "heading": "Somebody was here. They left the lights on and the paper blank.",
+      "body": [
+        "This is the working room. It has the worst chair, the best light and the only desk in the building with a sheet of paper on it that is genuinely blank, not blank-with-a-story-attached. The blankness is the point. Everything else in Yoph is at least a little bit arranged; this sheet is not.",
+        "The lights are on for a reason that remains private. It might be that the person working here expected to come back. It might be that the building does not like the room dark. It might be that a room with the lights on is easier to write in, and the room has decided that writing is what it is for.",
+        "If you sit at the desk, you will find that you have an opinion about what belongs on the paper. The opinion will be specific and slightly embarrassing. Write it down anyway. The room will not read it. The room has promised."
+      ]
+    },
+    {
+      "type": "console",
+      "lines": [
+        "status: lights on, no occupant",
+        "paper: blank, verified blank",
+        "chair: uncomfortable, on purpose",
+        "hum: present, 40 cycles per minute",
+        "next: room 05, which is empty and knows it"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The blank page is not an invitation. It is a room with the lights on.",
+      "cite": "desk note, unsigned"
+    },
+    {
+      "type": "callout",
+      "title": "housekeeping",
+      "body": [
+        "Please do not tidy the desk. The arrangement of the paper — slightly rotated, not centred, corner nearly off the edge — is the result of three years of negotiation and cannot be reproduced."
+      ]
+    }
+  ],
+  "related": ["room-03", "room-05", "word"]
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "planner",
+  "title": "Planner For Unfixed Things",
+  "short": "Planner",
+  "kicker": "instrument / schedule the moment before",
+  "lede": "Schedule the moment before the moment. This planner keeps two lists: tasks, which have edges, and intentions, which have weather. It saves to this device and nowhere else.",
+  "description": "A local-only planner for unfixed things: separate tasks from intentions, mark what has edges, and keep the rest as weather. Nothing leaves your browser.",
+  "layout": "atelier",
+  "wing": "instruments",
+  "tone": "tape",
+  "order": 30,
+  "accent": { "glow": "#74e0bd", "hot": "#f878b0", "acid": "#f3ff89" },
+  "tags": ["planner", "tasks", "intentions", "local"],
+  "actions": [
+    { "label": "Back to the bench", "page": "suite", "primary": true },
+    { "label": "Open the word processor", "page": "word" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "how it works",
+      "heading": "A task has edges. An intention has weather.",
+      "body": [
+        "Most planners fail because they treat intentions as tasks. An intention is not late; it is atmospheric. Put “finish the thing” in a list with a checkbox and you have created a small machine for feeling guilty. Put it in a list that expects weather and you have created a room.",
+        "This planner has two columns. Left: things with edges — they can be done, they can be late, they can be crossed out. Right: things with weather — they can be visited, ignored, or left to become something else. Both lists are stored in your browser and both will disappear if you clear your data, which is the correct amount of permanence for a planning tool."
+      ]
+    },
+    {
+      "type": "raw",
+      "html": "<section class=\"section reveal\"><div class=\"cards\" style=\"grid-template-columns:repeat(auto-fit,minmax(280px,1fr))\"><article class=\"card\"><p class=\"eyebrow\">tasks / edges</p><form data-plan-form style=\"display:flex;gap:8px;margin-bottom:14px\"><input data-plan-input placeholder=\"something with an edge\" aria-label=\"New task\" style=\"flex:1\"><button class=\"btn primary\" type=\"submit\">add</button></form><ul class=\"list\" data-plan-list style=\"margin-top:0\"></ul><p class=\"status\" data-plan-count>0 open tasks</p><button class=\"btn ghost\" type=\"button\" data-plan-clear>clear the list</button></article><article class=\"card\"><p class=\"eyebrow\">intentions / weather</p><form data-wish-form style=\"display:flex;gap:8px;margin-bottom:14px\"><input data-wish-input placeholder=\"something with weather\" aria-label=\"New intention\" style=\"flex:1\"><button class=\"btn primary\" type=\"submit\">add</button></form><ul class=\"list\" data-wish-list style=\"margin-top:0\"></ul><p class=\"status\" data-wish-count>0 intentions held</p><button class=\"btn ghost\" type=\"button\" data-wish-clear>let them go</button></article></div></section>"
+    },
+    {
+      "type": "callout",
+      "title": "privacy note",
+      "body": [
+        "Everything you type here stays in this browser. There is no account, no sync and no server. If you want the list somewhere else, write it somewhere else. The planner is a surface, not a service."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Schedule the moment before the moment.",
+      "cite": "planner, header"
+    }
+  ],
+  "script": "const store = window.yoph.store;\nconst taskForm = document.querySelector('[data-plan-form]');\nconst taskInput = document.querySelector('[data-plan-input]');\nconst taskList = document.querySelector('[data-plan-list]');\nconst taskCount = document.querySelector('[data-plan-count]');\nconst wishForm = document.querySelector('[data-wish-form]');\nconst wishInput = document.querySelector('[data-wish-input]');\nconst wishList = document.querySelector('[data-wish-list]');\nconst wishCount = document.querySelector('[data-wish-count]');\n\nfunction row(text, done, onToggle, onRemove) {\n  const li = document.createElement('li');\n  li.style.display = 'flex';\n  li.style.gap = '10px';\n  li.style.alignItems = 'center';\n  li.innerHTML = '<span style=\"flex:1' + (done ? ';text-decoration:line-through;opacity:.55' : '') + '\">' + text.replace(/[<>&]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])) + '</span>';\n  const tick = document.createElement('button');\n  tick.className = 'btn ghost';\n  tick.type = 'button';\n  tick.textContent = done ? 'undo' : 'done';\n  tick.addEventListener('click', onToggle);\n  const kill = document.createElement('button');\n  kill.className = 'btn ghost';\n  kill.type = 'button';\n  kill.textContent = 'x';\n  kill.setAttribute('aria-label', 'remove');\n  kill.addEventListener('click', onRemove);\n  li.append(tick, kill);\n  return li;\n}\n\nfunction render() {\n  const tasks = store.read('planner:tasks', []);\n  const wishes = store.read('planner:wishes', []);\n  taskList.innerHTML = '';\n  tasks.forEach((task, i) => taskList.appendChild(row(task.text, task.done, () => {\n    tasks[i].done = !tasks[i].done;\n    store.write('planner:tasks', tasks);\n    render();\n  }, () => {\n    tasks.splice(i, 1);\n    store.write('planner:tasks', tasks);\n    render();\n  })));\n  wishList.innerHTML = '';\n  wishes.forEach((wish, i) => wishList.appendChild(row(wish, false, () => {\n    wishes.splice(i, 1);\n    store.write('planner:wishes', wishes);\n    render();\n  }, () => {\n    wishes.splice(i, 1);\n    store.write('planner:wishes', wishes);\n    render();\n  })));\n  const open = tasks.filter((task) => !task.done).length;\n  taskCount.textContent = open + ' open task' + (open === 1 ? '' : 's');\n  wishCount.textContent = wishes.length + ' intention' + (wishes.length === 1 ? '' : 's') + ' held';\n}\n\ntaskForm.addEventListener('submit', (event) => {\n  event.preventDefault();\n  const text = taskInput.value.trim();\n  if (!text) return;\n  const tasks = store.read('planner:tasks', []);\n  tasks.push({ text: text, done: false });\n  store.write('planner:tasks', tasks);\n  taskInput.value = '';\n  render();\n});\n\nwishForm.addEventListener('submit', (event) => {\n  event.preventDefault();\n  const text = wishInput.value.trim();\n  if (!text) return;\n  const wishes = store.read('planner:wishes', []);\n  wishes.push(text);\n  store.write('planner:wishes', wishes);\n  wishInput.value = '';\n  render();\n});\n\ndocument.querySelector('[data-plan-clear]').addEventListener('click', () => { store.write('planner:tasks', []); render(); });\ndocument.querySelector('[data-wish-clear]').addEventListener('click', () => { store.write('planner:wishes', []); render(); });\nrender();"
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "night-shift",
+  "title": "Night Shift",
+  "short": "Night Shift",
+  "kicker": "after hours / reduced staff",
+  "lede": "Yoph after the ordinary lights have completed their argument. Quieter, greener, slightly more honest. The night shift is not a time; it is a staffing level.",
+  "description": "The Yoph night shift: the building after hours, with a reduced crew, a different colour palette and a page that is more honest than the daytime version.",
+  "layout": "terminal",
+  "wing": "practices",
+  "tone": "tape",
+  "order": 100,
+  "accent": { "glow": "#5368db", "hot": "#bb6dff", "acid": "#a5ffd1" },
+  "tags": ["night", "after hours", "quiet", "terminal"],
+  "actions": [
+    { "label": "Go to quiet mode", "page": "quiet-mode", "primary": true },
+    { "label": "Check the clock", "page": "clock" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "shift note",
+      "heading": "The building is the same. The staff is different.",
+      "body": [
+        "During the day, Yoph is a place with a front desk. At night the desk is unstaffed and the building runs on a smaller crew: one lamp, the hum, and whoever is still awake in the corridor. The pages do not change. What changes is how much they are willing to admit.",
+        "The night shift has three duties. Keep the small lights on. Do not answer the door. Write down anything the building says after midnight, because the building is more forthcoming then and less accurate, and the inaccuracy is the valuable part.",
+        "If you are reading this at night, you are technically on shift. There is no pay and no uniform. There is a terminal and a lamp, which is the standard equipment."
+      ]
+    },
+    {
+      "type": "console",
+      "lines": [
+        "shift: night",
+        "staff on duty: 1 (you), 1 lamp, 1 hum",
+        "temperature: 2 degrees cooler than the page claims",
+        "corridor: in use, occupants unknown",
+        "door: not answered, correctly",
+        "log: keep writing until the light changes"
+      ]
+    },
+    {
+      "type": "timeline",
+      "items": [
+        { "label": "23:00", "title": "The daytime staff leaves without saying goodbye.", "text": "This is not rudeness. The building prefers a soft handover. The last person out switches off the main lights and leaves the small ones on, which is the whole training programme." },
+        { "label": "01:20", "title": "The corridor becomes audible.", "text": "Not footsteps. A quality of attention, moving. The night shift is instructed to describe it in writing and not to go and look." },
+        { "label": "03:03", "title": "The building says something.", "text": "Usually a sentence with no verb. Tonight: “the interval is longer than the room.” It has been logged under recurrences." },
+        { "label": "05:40", "title": "The light changes.", "text": "The shift ends without ceremony. The lamp is switched off by whoever arrives first, which is usually nobody, which is why the small lights stay on." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The night shift is not a time. It is a staffing level.",
+      "cite": "rota, undated"
+    }
+  ],
+  "related": ["quiet-mode", "clock", "daybook"]
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "store",
+  "title": "Nothing Is For Sale. Everything Is Available.",
+  "short": "Store",
+  "kicker": "store / inventory uncertain",
+  "lede": "A commerce-adjacent room. The shelves are real, the prices are not, and the inventory has been described by three separate visitors as “worryingly complete.”",
+  "description": "The Yoph store: nothing is for sale and everything is available. Badges, transit objects, limited unlimited editions and an inventory table that refuses to be a price list.",
+  "layout": "gallery",
+  "wing": "thresholds",
+  "tone": "sticker",
+  "order": 40,
+  "accent": { "glow": "#ff6eb4", "hot": "#9c8cff", "acid": "#f0dc73" },
+  "tags": ["store", "objects", "badge", "inventory"],
+  "actions": [
+    { "label": "Take the badge", "page": "contact", "primary": true },
+    { "label": "Trace a dispatch", "page": "dispatch" }
+  ],
+  "feature": {
+    "src": "assets/Badge.png",
+    "caption": "official-ish mark / inventory 01",
+    "eyebrow": "object 01",
+    "title": "One badge, several explanations",
+    "text": "A small emblem for people who enjoy carrying an unresolved symbol into otherwise ordinary places. It has no QR code, no serial number and no opinion about where you pin it. Wear it inwardly. Keep it near a decision.",
+    "alt": "The Yoph badge"
+  },
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "the inventory problem",
+      "heading": "Everything in this room is already yours.",
+      "body": [
+        "The store was built to answer a simple question: what would a shop look like if it had given up on the transaction but kept the shelves? The answer, it turns out, is a room full of objects that become yours the moment you notice them. There is no checkout. There is a door, and beyond the door a hallway, and in the hallway a sign that says thank you for not purchasing anything.",
+        "This is not a joke about commerce. Yoph is genuinely fond of shops — the lighting, the small labels, the way a well-made object can hold a decision. The store keeps all of that and removes the part where you have to convert a feeling into a number.",
+        "What remains is a catalogue of things that are useful in the way a good sentence is useful: they do not solve anything, but they make the next ten minutes easier to hold."
+      ]
+    },
+    {
+      "type": "tiles",
+      "eyebrow": "shelves, current state",
+      "heading": "Four objects and one absence",
+      "items": [
+        { "title": "Badge of uncertain origin", "text": "Wear it inwardly. Keep it near a decision.", "image": "assets/Badge.png" },
+        { "title": "Transit object", "text": "A bus, route unknown. Board through the nearest link.", "image": "assets/YophGoogleBusImage.png" },
+        { "title": "Portrait, found surface", "text": "It arrived before the room was finished and has been patient since.", "image": "assets/Profile-Hero.png" },
+        { "title": "Moving study", "text": "Colour making a decision, regretting it, calling the result a composition.", "image": "assets/yoph-ai-preview-image.gif" },
+        { "title": "Package / 04", "text": "Contains no package. Contains the idea of transit. Currently in a room you cannot enter.", "wide": true }
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "catalogue",
+      "heading": "Availability, not price",
+      "head": ["Object", "Stock", "Acquisition", "Returns"],
+      "rows": [
+        ["Badge", "unlimited", "notice it", "not required"],
+        ["Transit object", "one", "board it", "the bus returns itself"],
+        ["Portrait", "one, resident", "look at it", "it stays"],
+        ["Moving study", "looping", "watch it", "it will not notice"],
+        ["Package / 04", "in transit", "trace it", "ask dispatch"],
+        ["Limited unlimited edition", "unlimited", "accept that it is limited", "no"]
+      ]
+    },
+    {
+      "type": "faq",
+      "eyebrow": "customer service",
+      "heading": "Questions the staff has stopped answering",
+      "items": [
+        { "q": "How much does this cost?", "a": "The store does not accept currency, cards or compliments. It accepts attention, which it does not keep." },
+        { "q": "Can I return something?", "a": "You can return to the store. That is the only return policy, and it is generous." },
+        { "q": "Is the badge official?", "a": "It is official-ish. The hyphen is load-bearing and has been reviewed by nobody." },
+        { "q": "Do you ship internationally?", "a": "The bus goes somewhere adjacent. If that counts as international, then yes." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "There is no scarcity in the room, only timing.",
+      "cite": "label on shelf three"
+    }
+  ],
+  "related": ["dispatch", "archive", "gallery"]
+}

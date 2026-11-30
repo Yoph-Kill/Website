@@ -1,0 +1,57 @@
+{
+  "slug": "index-of-elsewhere",
+  "title": "Index Of Elsewhere",
+  "short": "Index of Elsewhere",
+  "kicker": "index / points at margins",
+  "lede": "A list that points confidently at its own margins. Every entry is a place you have not been, described by somebody who has only seen the door.",
+  "description": "The Yoph index of elsewhere: a list of places that are not quite here, each with a direction, a confidence rating and a note about who has actually been.",
+  "layout": "dossier",
+  "wing": "language",
+  "tone": "orbit",
+  "order": 40,
+  "accent": { "glow": "#7db3ff", "hot": "#fa7bce", "acid": "#baffdb" },
+  "tags": ["index", "elsewhere", "list", "directions"],
+  "actions": [
+    { "label": "Open the library", "page": "library", "primary": true },
+    { "label": "Read the glossary", "page": "glossary" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "compiler’s note",
+      "heading": "An index is a promise about the existence of things.",
+      "body": [
+        "This index was compiled by asking everybody in the building where they had not been. The answers were collected, sorted by confidence, and printed without correction. Several entries contradict each other. One entry contradicts itself. All of them are included, because an index that edits its sources is a brochure.",
+        "Directions are given relative to the reader, which is unreliable but friendly. Confidence ratings are the compiler’s own and should not be trusted further than the door."
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "elsewhere, indexed",
+      "head": ["Entry", "Direction", "Confidence", "Witness"],
+      "rows": [
+        ["The corridor that is longer on the way out", "behind you", "high", "everybody, independently"],
+        ["The room with the fifth direction", "up and slightly left", "medium", "the shelf, reluctantly"],
+        ["The stop after adjacent", "by bus", "low", "one ticket, no passenger"],
+        ["The place the afterimages go", "away, then back", "medium", "the department"],
+        ["The room 05 moment", "four degrees off", "high, but rare", "the light"],
+        ["The archive of things that stopped moving", "past the present tense", "high", "the archivist, asleep"],
+        ["The front door", "unmarked", "unverified", "nobody"],
+        ["Elsewhere itself", "indicated, never visited", "n/a", "this index"]
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Every index is a small act of pointing at somewhere else.",
+      "cite": "compiler’s note"
+    },
+    {
+      "type": "callout",
+      "title": "corrections policy",
+      "body": [
+        "Corrections are accepted and immediately filed under a different entry. The index does not delete. If you have been somewhere on this list and disagree, your disagreement becomes entry 09, which is currently reserved and slightly impatient."
+      ]
+    }
+  ],
+  "related": ["library", "glossary", "archive"]
+}

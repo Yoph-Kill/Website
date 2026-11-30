@@ -1,0 +1,61 @@
+{
+  "slug": "afterimage",
+  "title": "Afterimage Department",
+  "short": "Afterimage",
+  "kicker": "department / retained signal",
+  "lede": "Look away carefully. Something remains. This department exists to catalogue what the building keeps seeing after it has stopped looking at it.",
+  "description": "The Yoph afterimage department: what the first portrait remembers after the room changes colour, catalogued as retained signals and second looks.",
+  "layout": "editorial",
+  "wing": "practices",
+  "tone": "confetti",
+  "order": 90,
+  "accent": { "glow": "#f17aff", "hot": "#6de7ff", "acid": "#e7ff83" },
+  "tags": ["afterimage", "portrait", "signal", "memory"],
+  "actions": [
+    { "label": "Visit the gallery", "page": "gallery", "primary": true },
+    { "label": "Read the blueprint", "page": "blueprint" }
+  ],
+  "feature": {
+    "src": "assets/Ai-Profile-Hero2.png",
+    "caption": "afterimage / retained signal",
+    "eyebrow": "specimen 02",
+    "title": "Look away, then look again",
+    "text": "The second portrait is not a copy. It is what the first portrait remembers after the room changes colour. The department has been unable to establish which one arrived first, and has decided that the question is a distraction from the work.",
+    "alt": "Yoph afterimage portrait"
+  },
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "what an afterimage is",
+      "heading": "The part of the image that stays when the image leaves.",
+      "body": [
+        "Stare at a bright thing for long enough and the shape of it follows you into the next room. This is not a metaphor; it is a small piece of biology that the building has adopted as a filing system. The afterimage department collects those shapes and asks what they were trying to say.",
+        "Most afterimages are administrative. A doorway you walked through ten minutes ago. The shape of a sentence you decided not to write. A colour that was in the corner of a page you closed. The department does not rank them. It simply notes that they are still arriving, which means the building has not finished with them.",
+        "The two portraits in this wing are the department’s only permanent residents. They are not the same image and they are not different images. They are the two states of one image, separated by the act of looking away."
+      ]
+    },
+    {
+      "type": "records",
+      "eyebrow": "catalogue",
+      "items": [
+        { "label": "AI-01", "title": "The first portrait", "text": "Arrived before the room was finished. Has never asked to be explained. Currently resident on the threshold and in the store.", "link": { "page": "gallery", "label": "see it →" } },
+        { "label": "AI-02", "title": "The second portrait", "text": "What the first remembers after the colour changes. Slightly warmer, slightly less certain, entirely the same face." },
+        { "label": "AI-03", "title": "The moving study", "text": "Colour making a decision, regretting it, and calling the result a composition. The department keeps it as evidence that regret can be decorative.", "link": { "page": "paint", "label": "watch it →" } },
+        { "label": "AI-04", "title": "The absent third", "text": "There is a space on the wall where a third portrait would go. The department has left it empty on purpose and refers to it as the specimen we are saving." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "An afterimage is an image that has agreed to stay for the conversation.",
+      "cite": "department memo"
+    },
+    {
+      "type": "callout",
+      "title": "procedure for looking away",
+      "body": [
+        "Look at the image for ten seconds. Look at the wall beside it for ten seconds. The shape that appears on the wall is the afterimage. Do not describe it. Description collapses it. The department recommends a small nod instead."
+      ]
+    }
+  ],
+  "related": ["gallery", "paint", "mirror"]
+}

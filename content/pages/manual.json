@@ -1,0 +1,67 @@
+{
+  "slug": "manual",
+  "title": "The Unofficial Manual",
+  "short": "Manual",
+  "kicker": "manual / no certification",
+  "lede": "Instructions for using what is already using you. This manual is unofficial, unapproved and the only documentation the building has ever needed.",
+  "description": "The unofficial Yoph manual: how to enter, how to leave, what to do with the corridor, and the four things the building asks of visitors.",
+  "layout": "terminal",
+  "wing": "practices",
+  "tone": "bubble",
+  "order": 60,
+  "accent": { "glow": "#8dff8d", "hot": "#a88cff", "acid": "#fff275" },
+  "tags": ["manual", "instructions", "guide", "rules"],
+  "actions": [
+    { "label": "Read the glossary", "page": "glossary", "primary": true },
+    { "label": "Return to the portal", "page": "portal" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "readme",
+      "heading": "This manual describes the building, not the website.",
+      "body": [
+        "The website is a set of files. The building is what happens when the files are read in the right order, which is any order, which is the problem this manual exists to not solve. What follows is the closest thing to official guidance: a short set of observations about how Yoph behaves when approached.",
+        "There are no warranties. There is no support line. There is a contact page, and behind the contact page there is a person who will read your message and then look out of a window for a while, which is the support process."
+      ]
+    },
+    {
+      "type": "console",
+      "lines": [
+        "usage: yoph [room|wing|door] [--quiet] [--no-map]",
+        "note: --no-map is the default; maps are optional and mostly decorative",
+        "note: --quiet removes nothing, it only changes how loudly the page admits to being a page",
+        "exit: there is no exit command; there is a pager at the bottom of every page",
+        "status: operational, slightly out of tune"
+      ]
+    },
+    {
+      "type": "steps",
+      "eyebrow": "procedure",
+      "heading": "Entering, in four steps",
+      "items": [
+        { "title": "Arrive without an agenda.", "text": "The building can detect an agenda from three metres. It will respond by presenting you with exactly the page you were going to look for, which removes all the fun and most of the point." },
+        { "title": "Pick a wing, not a page.", "text": "Wings are rooms with a shared temperature. Choose the temperature. The pages inside will arrange themselves." },
+        { "title": "Read one page properly.", "text": "Not three pages quickly. One page, to the footer. The footer is where the page stops being content and starts being a place." },
+        { "title": "Leave through the pager.", "text": "The pager at the bottom of each page is the building’s handshake. It is the only navigation that knows where you have been." }
+      ]
+    },
+    {
+      "type": "faq",
+      "eyebrow": "troubleshooting",
+      "heading": "Frequently asked, rarely answered",
+      "items": [
+        { "q": "The page looks empty.", "a": "It is not empty, it is arranged. Scroll further. If it is still empty, the emptiness is the content and there is a note about it on another page." },
+        { "q": "A link went somewhere unexpected.", "a": "That is the portal. It does that. The building considers it a feature and has stopped filing reports." },
+        { "q": "I cannot find the thing I saw before.", "a": "Use the search button in the corner, or ⌘K. The building does not hide things, but it does rearrange them when nobody is looking." },
+        { "q": "Is any of this real?", "a": "The files are real. The building is a shared description of the files. The description is the part that behaves like a place." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Instructions for using what is already using you.",
+      "cite": "manual, front matter"
+    }
+  ],
+  "related": ["glossary", "portal", "rituals"]
+}

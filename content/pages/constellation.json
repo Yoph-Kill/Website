@@ -1,0 +1,79 @@
+{
+  "slug": "constellation",
+  "title": "The Constellation",
+  "short": "Constellation",
+  "kicker": "nearby stars / almost-coordinates",
+  "lede": "A set of nearby stars, links and almost-coordinates. Nothing here is far away. Some things are simply further along the sentence than others.",
+  "description": "The Yoph constellation: every outward signal in one sky, with coordinates, brightness notes and a small amount of astronomy that is not real.",
+  "layout": "atlas",
+  "wing": "thresholds",
+  "tone": "confetti",
+  "order": 30,
+  "accent": { "glow": "#6688ff", "hot": "#d06bff", "acid": "#9effd0" },
+  "tags": ["signals", "social", "links", "map"],
+  "actions": [
+    { "label": "Go to the brightest point", "page": "x", "primary": true },
+    { "label": "See the whole map", "page": "map" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "observation log",
+      "heading": "Every signal is a star with a day job.",
+      "body": [
+        "The constellation is the outward-facing part of Yoph: five apertures in the outer wall, plus the interior links that hold them in place. Astronomically it is nonsense. Practically it is a contact sheet — the shortest possible description of where this project goes when it leaves the house.",
+        "Brightness here is measured in how often a thing is looked at, which is not the same as how much it matters. The faintest point in the sky is usually the one that took longest to build. The brightest is usually a joke that got out of hand. Both are load-bearing.",
+        "If you are here to find a specific aperture, use the list below. If you are here to feel the shape of the whole thing, read the list in order and notice how the temperature changes from one entry to the next."
+      ]
+    },
+    {
+      "type": "stats",
+      "items": [
+        { "value": "5", "label": "outward apertures" },
+        { "value": "3", "label": "playable fragments" },
+        { "value": "8", "label": "wings of the building" },
+        { "value": "1", "label": "signal, variously dressed" }
+      ]
+    },
+    {
+      "type": "links",
+      "eyebrow": "bright points",
+      "heading": "The five apertures",
+      "items": [
+        { "page": "x", "label": "Yoph on X", "note": "coordinates: post-shaped, 280 units wide, occasionally luminous" },
+        { "page": "facebook", "label": "Yoph on Facebook", "note": "coordinates: familiar window, unfamiliar temperature" },
+        { "page": "discord", "label": "Yoph on Discord", "note": "coordinates: a room that is already speaking" },
+        { "page": "youtube", "label": "Yoph on YouTube", "note": "coordinates: moving images for still questions" },
+        { "page": "suno", "label": "Yoph on Suno", "note": "coordinates: sound, held in the hands of the moment" }
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "sky chart",
+      "heading": "Approximate brightness, approximate meaning",
+      "head": ["Point", "Class", "Brightness", "Note"],
+      "rows": [
+        ["X", "broadcast", "high", "short, sharp, public"],
+        ["Facebook", "window", "medium", "a door with a family photograph on it"],
+        ["Discord", "room", "high", "many voices, one hum"],
+        ["YouTube", "film", "medium", "duration as a form of patience"],
+        ["Suno", "sound", "rising", "the only point that can be heard"],
+        ["The rooms", "interior", "steady", "not visible from outside, which is the point"],
+        ["The library", "index", "low but constant", "a star that is mostly a list"]
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Nothing here is far away. Some things are simply further along the sentence.",
+      "cite": "field note 31"
+    },
+    {
+      "type": "callout",
+      "title": "on distance",
+      "body": [
+        "Distances in this chart are measured in clicks and moods. One click equals one page. One mood equals the amount of time you are willing to spend deciding whether a link is worth it. The two units are not convertible, and the chart has stopped trying."
+      ]
+    }
+  ],
+  "related": ["map", "x", "library"]
+}

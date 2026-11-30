@@ -1,0 +1,59 @@
+{
+  "slug": "logbook",
+  "title": "Logbook / Open",
+  "short": "Logbook",
+  "kicker": "logbook / recurring entries",
+  "lede": "A place to put the thing that keeps recurring. The logbook does not solve recurrences. It gives them a column, which is most of what a recurrence wants.",
+  "description": "The Yoph logbook: an open record of recurring events, with columns for frequency, suspicion and whether the thing has been dealt with or merely noted.",
+  "layout": "notebook",
+  "wing": "practices",
+  "tone": "zigzag",
+  "order": 50,
+  "accent": { "glow": "#7ed0a8", "hot": "#ff8b6b", "acid": "#f0ff8d" },
+  "tags": ["logbook", "recurrence", "record", "notebook"],
+  "actions": [
+    { "label": "Open the field notes", "page": "field-notes", "primary": true },
+    { "label": "Read the timeline", "page": "timeline" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "why a logbook",
+      "heading": "Things that happen twice deserve a column.",
+      "body": [
+        "The logbook was started because three separate visitors reported the same small event: a door closing somewhere in the building when nobody was near it. Individually these were nothing. Together they were a column heading waiting to happen.",
+        "Everything in the logbook is written by hand, at the time, in the room where it occurred. Nothing is sorted. The logbook has been asked to sort itself and has replied that sorting is a form of interpretation and interpretation is the archive’s job, three doors down.",
+        "You may add an entry. You may not remove one. The logbook has no opinion about whether your entry is real. It has a strong opinion about whether it is legible."
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "current entries",
+      "head": ["Entry", "Event", "Frequency", "Status"],
+      "rows": [
+        ["014", "A door closes somewhere in the building", "3 times, unrelated witnesses", "noted"],
+        ["015", "The corridor is longer on the way out", "every visit", "architectural"],
+        ["016", "The plant leans toward the light before it is switched on", "twice", "suspicious"],
+        ["017", "The bus arrives without being scheduled", "ongoing", "accepted"],
+        ["018", "Somebody has been reading the unwritten books", "unconfirmed", "denied by shelf"],
+        ["019", "The page you wanted is the page you just left", "frequent", "by design"]
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "house style for entries",
+      "items": [
+        { "title": "Write the time first.", "text": "Not because time matters, but because it slows you down enough to notice what you are about to write." },
+        { "title": "One event per entry.", "text": "Compound entries are how recurrences hide from themselves." },
+        { "title": "Record suspicion separately.", "text": "The suspicion column is the most useful one and the most often skipped." },
+        { "title": "Never resolve an entry in the logbook.", "text": "Resolution belongs to the archive, which has better lighting and worse coffee." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A recurrence is a sentence the building keeps trying to finish.",
+      "cite": "logbook, inside cover"
+    }
+  ],
+  "related": ["field-notes", "archive", "patterns"]
+}

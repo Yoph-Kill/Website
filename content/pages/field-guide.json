@@ -1,0 +1,57 @@
+{
+  "slug": "field-guide",
+  "title": "A Field Guide To The Building",
+  "short": "Field Guide",
+  "kicker": "guide / identification",
+  "lede": "How to tell one part of Yoph from another when the signs have been removed by a previous visitor. The guide is not exhaustive. It is, however, opinionated.",
+  "description": "A field guide to the Yoph building: how to identify rooms, wings, corridors and furniture by behaviour rather than signage.",
+  "layout": "notebook",
+  "wing": "outside",
+  "tone": "tape",
+  "order": 40,
+  "accent": { "glow": "#6fd0a8", "hot": "#ff9a7a", "acid": "#e9ff92" },
+  "tags": ["guide", "identification", "rooms", "field guide"],
+  "actions": [
+    { "label": "Open the library", "page": "library", "primary": true },
+    { "label": "Read the manual", "page": "manual" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "how to use this guide",
+      "heading": "Identify by behaviour, not by signage.",
+      "body": [
+        "Signage in this building is decorative and occasionally inaccurate. The reliable method is to stand still for thirty seconds and note what the space does. A room holds something. A corridor holds the interval between holdings. A wing is a set of rooms that have agreed on a temperature. A page is all three, flattened.",
+        "The entries below are organised by symptom rather than taxonomy, because taxonomy assumes you know what you are looking at before you look."
+      ]
+    },
+    {
+      "type": "records",
+      "items": [
+        { "label": "symptom 01", "title": "You feel you should sit down.", "text": "You are in a room. If there is a chair, sit. If there is no chair, you are in room 05, which is empty on purpose and would prefer you to stand and notice the light." },
+        { "label": "symptom 02", "title": "The sentence you were reading has no ending.", "text": "You are in the endless page, or in a notebook entry, or in a manifesto. All three are the same corridor at different volumes." },
+        { "label": "symptom 03", "title": "Everything is slightly warmer than the numbers say.", "text": "You are in the handmade wing. The rooms here are heated by attention and the thermostat has never been consulted." },
+        { "label": "symptom 04", "title": "You can hear the building doing arithmetic.", "text": "The hum. You are near room 03. Do not follow it. It is not a signal; it is the building thinking about load-bearing walls." },
+        { "label": "symptom 05", "title": "Nothing is for sale and everything is available.", "text": "The store. Check your pockets; you have probably already acquired something." },
+        { "label": "symptom 06", "title": "A door has opened onto a page you did not choose.", "text": "The portal. This is normal. Choose again; the door is not offended." },
+        { "label": "symptom 07", "title": "You have been reading for a while and feel slightly rearranged.", "text": "You are in the practices wing. This is the intended effect and there is no aftercare beyond the footer." }
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "quick identification",
+      "items": [
+        { "title": "Light is warm and low.", "text": "Probably the poster layout. Check whether the type is shouting." },
+        { "title": "Type is monospaced and green.", "text": "Terminal layout. You are either in the manual, the night shift, or a game with a timer." },
+        { "title": "There are two columns and one is sticky.", "text": "Split layout. The left column is the room; the right column is what the room is thinking." },
+        { "title": "The page is cream and smells faintly of paper.", "text": "Almanac or poster. The building does not actually smell; the layout is doing the work." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A room holds something. A corridor holds the interval between holdings.",
+      "cite": "field guide, introduction"
+    }
+  ],
+  "related": ["manual", "library", "patterns"]
+}

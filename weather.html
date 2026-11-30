@@ -1,3 +1,98 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A Yoph weather instrument using live public weather data."><title>Weather / Yoph outside</title><link rel="stylesheet" href="styles.css"></head><body style="--glow:#55d9ff;--hot:#b27dff;--acid:#e5ff78"><header class="sitebar wrap"><a class="brand" href="index.html">yo<span>ph</span></a><span class="signal">outside / live-ish</span></header><main class="wrap"><section class="hero"><p class="eyebrow reveal">weather instrument / now</p><h1 class="reveal">What is the sky doing to the room?</h1><p class="lede reveal">A small weather window powered by Open-Meteo. Name a place or let the browser offer a coordinate. The forecast remains an interpretation.</p><div class="panel reveal" style="max-width:760px"><form id="weather-form"><label for="place">place / city</label><input id="place" placeholder="e.g. Reykjavík"><div class="actions"><button class="btn primary" type="submit">read the air</button><button class="btn" type="button" id="locate">use my position</button></div></form><p id="status" class="status" aria-live="polite">waiting for a place</p><div id="result" class="grid"></div></div></section><section class="section"><div class="grid"><article class="panel reveal"><h3>Not a forecast</h3><p>It is not x, it is the pressure around x. Weather data is approximate, local, and quietly more interesting than its labels.</p></article><article class="panel reveal"><h3>Go elsewhere</h3><p><a href="pages/daybook.html">daybook of minor weather →</a></p><p><a href="pages/night-shift.html">night shift →</a></p></article></div></section></main><footer class="wrap"><a href="index.html">threshold</a> · <a href="pages/constellation.html">constellation</a></footer><script src="script.js"></script><script>
-const form=document.querySelector('#weather-form'),place=document.querySelector('#place'),status=document.querySelector('#status'),result=document.querySelector('#result');const labels={0:'clear',1:'mostly clear',2:'partly unclear',3:'overcast',45:'fog signal',48:'rime fog',51:'light drizzle',53:'drizzle',61:'rain',63:'rain with intent',71:'snow',80:'showers',95:'storm'};function show(data,name){const current=data.current;result.innerHTML='<article class="panel"><p class="eyebrow">'+name+'</p><h2>'+Math.round(current.temperature_2m)+'°</h2><p>'+ (labels[current.weather_code]||'weather is being vague') +'</p></article><article class="panel"><p class="eyebrow">conditions</p><p>wind / '+Math.round(current.wind_speed_10m)+' km/h</p><p>humidity / '+current.relative_humidity_2m+'%</p><p>updated / '+current.time.replace('T',' ')+'</p></article>';status.textContent='the outside has answered'}async function getWeather(lat,lon,name){status.textContent='listening to the atmosphere';try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');if(!r.ok)throw Error();show(await r.json(),name)}catch(e){status.textContent='the sky declined the request; try again later'}}form.onsubmit=async e=>{e.preventDefault();if(!place.value.trim())return;try{status.textContent='locating '+place.value;const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(place.value)+'&count=1&language=en&format=json');const d=await r.json();if(!d.results?.length)throw Error();const p=d.results[0];getWeather(p.latitude,p.longitude,p.name)}catch(e){status.textContent='that place is currently elsewhere'}};document.querySelector('#locate').onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>getWeather(p.coords.latitude,p.coords.longitude,'your position'),()=>status.textContent='position withheld; name a place'):status.textContent='geolocation is unavailable';
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is The Sky Doing To The Room? / Yoph</title>
+<meta name="description" content="The Yoph weather instrument: live conditions from Open-Meteo for any city or your current position, with indoor notes and a link to the daybook.">
+<meta name="theme-color" content="#55d9ff">
+<link rel="canonical" href="https://yoph-kill.github.io/Website/weather.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What Is The Sky Doing To The Room?">
+<meta property="og:description" content="The Yoph weather instrument: live conditions from Open-Meteo for any city or your current position, with indoor notes and a link to the daybook.">
+
+<link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script>
+</head>
+<body id="top" class="layout-split wing-outside tone-orbit" style="--glow:#55d9ff;--hot:#b27dff;--acid:#e5ff78">
+<div class="progress" data-progress aria-hidden="true"></div>
+<header class="sitebar wrap">
+<a class="brand" href="index.html">yo<span>ph</span></a>
+<nav class="sitenav" aria-label="Wings"><a href="index.html">Thresholds</a><a href="pages/room-00.html">Rooms</a><a href="pages/rituals.html">Practices</a><a href="pages/manifesto.html">Language</a><a href="pages/suite.html">Instruments</a><a href="pages/x.html">Signals</a><a href="games/echo-drift.html">Games</a><a href="weather.html" class="active" aria-current="page">Outside</a></nav>
+<div class="bar-tools">
+<button class="btn ghost" type="button" data-palette-open>Search <kbd>⌘K</kbd></button>
+</div>
+</header>
+<div class="signalbar wrap">
+<span class="signal">weather instrument / now</span>
+<span class="crumb">Outside</span>
+</div>
+<main class="wrap page-main">
+<div class="split"><div class="split-left"><section class="hero"><p class="kicker reveal">Outside / weather instrument / now</p><h1 class="reveal">What Is The Sky Doing To The Room?</h1><p class="lede reveal">A small weather window powered by Open-Meteo. Name a place or let the browser offer a coordinate. The forecast remains an interpretation, and the interpretation remains yours.</p><div class="actions reveal"><a href="pages/daybook.html" class="btn primary">Read the daybook</a><a href="pages/observatory.html" class="btn">Open the observatory</a></div></section></div><div class="split-right"><section class="section reveal"><div class="panel" style="padding:22px"><form data-weather-form><label for="weather-place">place / city</label><input id="weather-place" data-weather-place placeholder="e.g. Reykjavík, Lagos, Osaka"><div class="actions"><button class="btn primary" type="submit">read the air</button><button class="btn" type="button" data-weather-locate>use my position</button></div></form><p class="status" data-weather-status aria-live="polite">waiting for a place</p><div class="cards" data-weather-result style="margin-top:16px"></div></div></section><section class="prose reveal"><p class="eyebrow">how to read it</p><h2>Weather data is approximate, local, and quietly more interesting than its labels.</h2><p>The instrument asks Open-Meteo for the current conditions at a coordinate. It then translates the official weather code into something closer to what the room is actually doing: not “partly cloudy” but “partly unclear.” The translation is not more accurate. It is more honest about being a translation.</p><p>Temperature is the only number here that behaves like a number. Wind is a rumour with a speed attached. Humidity is a fact about the air that the page reports without comment, because the air has not asked for one.</p></section><section class="section reveal"><p class="eyebrow">what the instrument will not do</p><ul class="list"><li><strong>It will not predict.</strong> <span>It reads the current moment. Forecasts exist; the instrument has decided that the present is under-served.</span></li><li><strong>It will not store your position.</strong> <span>The coordinate goes to Open-Meteo and nowhere else. Nothing is written down on this side.</span></li><li><strong>It will not apologise for the sky.</strong> <span>Whatever the sky is doing is not the instrument’s fault, and the instrument has made peace with this.</span></li></ul></section><blockquote class="quote reveal"><p>It is not a forecast. It is the pressure around the forecast.</p><cite>instrument note</cite></blockquote><aside class="callout reveal"><p class="eyebrow">when the sky declines</p><p>If the request fails, the instrument says so plainly and suggests trying later. This is the correct behaviour for a window: it does not invent a view.</p></aside><nav class="pager" aria-label="Wing navigation"><span></span><a class="pager-link next" href="pages/observatory.html"><span class="pager-dir">next →</span><span class="pager-title">Observatory</span></a></nav></div></div>
+</main>
+<footer class="footer wrap"><div class="footer-grid"><div><p class="footer-head">Thresholds</p><a href="index.html">Threshold</a><a href="pages/portal.html">Portal</a><a href="pages/hub.html">Hub</a><a href="pages/constellation.html">Constellation</a><a href="pages/store.html">Store</a><a href="pages/library.html">Library</a></div><div><p class="footer-head">Rooms</p><a href="pages/room-00.html">Room 00</a><a href="pages/room-01.html">Room 01</a><a href="pages/room-02.html">Room 02</a><a href="pages/room-03.html">Room 03</a><a href="pages/room-04.html">Room 04</a><a href="pages/room-05.html">Room 05</a></div><div><p class="footer-head">Practices</p><a href="pages/rituals.html">Rituals</a><a href="pages/timeline.html">Timeline</a><a href="pages/daybook.html">Daybook</a><a href="pages/field-notes.html">Field Notes</a><a href="pages/logbook.html">Logbook</a><a href="pages/manual.html">Manual</a></div><div><p class="footer-head">Language</p><a href="pages/manifesto.html">Non-Manifesto</a><a href="pages/vocabulary.html">Vocabulary</a><a href="pages/glossary.html">Glossary</a><a href="pages/index-of-elsewhere.html">Index of Elsewhere</a><a href="pages/signal.html">Signal Room</a><a href="pages/dispatch.html">Dispatch</a></div><div><p class="footer-head">Instruments</p><a href="pages/suite.html">Suite</a><a href="pages/yoph-ai.html">Yoph AI</a><a href="pages/planner.html">Planner</a><a href="pages/paint.html">Paint</a><a href="pages/word.html">Word</a><a href="pages/clock.html">Clock</a></div><div><p class="footer-head">Signals</p><a href="pages/x.html">X</a><a href="pages/facebook.html">Facebook</a><a href="pages/discord.html">Discord</a><a href="pages/youtube.html">YouTube</a><a href="pages/suno.html">Suno</a></div><div><p class="footer-head">Games</p><a href="games/echo-drift.html">Echo Drift</a><a href="games/signal-sweep.html">Signal Sweep</a><a href="games/void-clicker.html">Void Clicker</a></div><div><p class="footer-head">Outside</p><a href="weather.html">Weather</a><a href="pages/observatory.html">Observatory</a><a href="pages/almanac.html">Almanac</a><a href="pages/field-guide.html">Field Guide</a><a href="pages/letters.html">Letters</a><a href="pages/guestbook.html">Guestbook</a></div><div><p class="footer-head">Elsewhere</p><a href="pages/library.html">Library</a><a href="pages/map.html">Map</a><a href="pages/guestbook.html">Guestbook</a><a href="weather.html">Weather</a><a href="pages/contact.html">Contact</a><button class="linkish" type="button" data-random>another door</button><button class="linkish" type="button" data-shuffle-accent>repaint the room</button></div></div><div class="footer-base"><p>© <span data-year></span> Yoph. Yoph remains serious about the unclear.</p><p>Built from content/pages · <a href="docs/AUTHORING.md">how this site grows</a></p></div></footer>
+<dialog class="palette" data-palette aria-label="Search Yoph"><form method="dialog" class="palette-form"><label class="sr-only" for="palette-input">Search pages</label><input id="palette-input" type="search" placeholder="Search the site — try “room”, “ritual”, “glossary”" autocomplete="off" data-palette-input><button type="button" class="btn ghost" data-palette-close aria-label="Close search">esc</button></form><ul class="palette-results" data-palette-results></ul><p class="palette-hint">↑ ↓ to move · enter to open · esc to close</p></dialog>
+<script type="application/json" data-site-root>""</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+const form = document.querySelector('[data-weather-form]');
+const place = document.querySelector('[data-weather-place]');
+const status = document.querySelector('[data-weather-status]');
+const result = document.querySelector('[data-weather-result]');
+const locate = document.querySelector('[data-weather-locate]');
+
+const labels = {
+  0: 'clear', 1: 'mostly clear', 2: 'partly unclear', 3: 'overcast', 45: 'fog signal', 48: 'rime fog',
+  51: 'light drizzle', 53: 'drizzle', 55: 'heavy drizzle', 56: 'freezing drizzle', 57: 'freezing drizzle, harder',
+  61: 'rain', 63: 'rain with intent', 65: 'heavy rain', 66: 'freezing rain', 67: 'freezing rain, harder',
+  71: 'snow', 73: 'snow with intent', 75: 'heavy snow', 77: 'snow grains', 80: 'showers', 81: 'showers, stronger',
+  82: 'violent showers', 85: 'snow showers', 86: 'heavy snow showers', 95: 'storm', 96: 'storm with hail', 99: 'storm with more hail'
+};
+
+function render(data, name) {
+  const current = data.current;
+  const code = labels[current.weather_code] || 'weather is being vague';
+  result.innerHTML = '<article class="card"><p class="eyebrow">' + name + '</p><h2 style="margin:0">' + Math.round(current.temperature_2m) + '°</h2><p>' + code + '</p></article>' +
+    '<article class="card"><p class="eyebrow">conditions</p><p>wind / ' + Math.round(current.wind_speed_10m) + ' km/h</p><p>humidity / ' + current.relative_humidity_2m + '%</p><p>updated / ' + current.time.replace('T', ' ') + '</p></article>';
+  status.textContent = 'the outside has answered';
+}
+
+async function fetchWeather(lat, lon, name) {
+  status.textContent = 'listening to the atmosphere';
+  try {
+    const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');
+    if (!res.ok) throw new Error('bad response');
+    render(await res.json(), name);
+  } catch (error) {
+    status.textContent = 'the sky declined the request; try again later';
+  }
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const value = place.value.trim();
+  if (!value) return;
+  status.textContent = 'locating ' + value;
+  try {
+    const res = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(value) + '&count=1&language=en&format=json');
+    const data = await res.json();
+    if (!data.results || !data.results.length) throw new Error('no results');
+    const found = data.results[0];
+    fetchWeather(found.latitude, found.longitude, found.name);
+  } catch (error) {
+    status.textContent = 'that place is currently elsewhere';
+  }
+});
+
+locate.addEventListener('click', () => {
+  if (!navigator.geolocation) { status.textContent = 'geolocation is unavailable'; return; }
+  status.textContent = 'asking the browser for a coordinate';
+  navigator.geolocation.getCurrentPosition(
+    (position) => fetchWeather(position.coords.latitude, position.coords.longitude, 'your position'),
+    () => { status.textContent = 'position withheld; name a place instead'; }
+  );
+});
+});
+</script>
+</body>
+</html>

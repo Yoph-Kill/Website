@@ -1,0 +1,51 @@
+{
+  "slug": "letters",
+  "title": "Letters To Nobody",
+  "short": "Letters",
+  "kicker": "correspondence / unsent",
+  "lede": "A small archive of letters addressed to nobody in particular. They were written in the building, at various hours, and posted into a drawer that has never once complained.",
+  "description": "Letters to nobody: four unsent letters written in the building, with notes on why addressing a letter to nobody makes it easier to write honestly.",
+  "layout": "editorial",
+  "wing": "outside",
+  "tone": "confetti",
+  "order": 50,
+  "accent": { "glow": "#ff9ec4", "hot": "#8fa8ff", "acid": "#e4ff8f" },
+  "tags": ["letters", "correspondence", "writing", "unsent"],
+  "actions": [
+    { "label": "Open the guestbook", "page": "guestbook", "primary": true },
+    { "label": "Read the field notes", "page": "field-notes" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "on addressing",
+      "heading": "A letter to nobody is a letter with the pressure removed.",
+      "body": [
+        "Every letter written here is addressed to nobody, which is not the same as being addressed to everybody. A letter to everybody is a manifesto. A letter to nobody is a draft that has decided to stay a draft, and drafts are the only writing that has never had to be defended.",
+        "The drawer contains four. They were selected for this page because they are the four that stopped being about the writer halfway through, which is the moment a letter becomes a place."
+      ]
+    },
+    {
+      "type": "records",
+      "items": [
+        { "label": "letter 01", "title": "Dear nobody,", "text": "The light in this room is doing the thing again where it arrives at the wall before it arrives at the floor. I have decided not to investigate. Some arrangements are better left as arrangements. I hope wherever you are, the light arrives in the order you expect, and that you are not disappointed when it does." },
+        { "label": "letter 02", "title": "Dear nobody,", "text": "I have been keeping a list of things I meant to say and the list has become a room. It has a chair in it now. I did not put the chair there. I am writing to tell you that the room is fine, that the chair is fine, and that the list has stopped asking to be finished." },
+        { "label": "letter 03", "title": "Dear nobody,", "text": "Someone left the lights on in the working room again. The paper is still blank. I have started to think of the blankness as a form of correspondence: a page that has written back by declining to. This is either a breakthrough or a very slow evening." },
+        { "label": "letter 04", "title": "Dear nobody,", "text": "The bus went past the window at the exact moment I decided not to go anywhere. I have taken this as agreement. If you are reading this in a room with a window, please look out of it once before you finish the sentence. That is the whole request." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A letter to nobody is a letter with the pressure removed.",
+      "cite": "letters, drawer label"
+    },
+    {
+      "type": "callout",
+      "title": "how to write one",
+      "body": [
+        "Begin with “Dear nobody.” Write for four minutes. Do not delete. Do not address it at the end. Put it in a drawer, physical or otherwise, and do not read it again for a month. If it is still true then, it was never a draft."
+      ]
+    }
+  ],
+  "related": ["guestbook", "field-notes", "quiet-mode"]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "paint",
+  "title": "Paint / Surface Study",
+  "short": "Paint",
+  "kicker": "instrument / colour with no handle",
+  "lede": "Colour is a door with no handle. This is a surface, four colours and no undo. Paint something you would not save, then decide whether to save it.",
+  "description": "Paint / surface study: a local canvas with four colours, three brush sizes and no undo. Download the result if you decide it was worth keeping.",
+  "layout": "atelier",
+  "wing": "instruments",
+  "tone": "sticker",
+  "order": 40,
+  "accent": { "glow": "#ff766e", "hot": "#bd7bff", "acid": "#baff88" },
+  "tags": ["paint", "canvas", "drawing", "local"],
+  "actions": [
+    { "label": "Back to the bench", "page": "suite", "primary": true },
+    { "label": "See the gallery", "page": "gallery" }
+  ],
+  "feature": {
+    "src": "assets/yoph-ai-preview-image.gif",
+    "caption": "moving study / colour behaving",
+    "eyebrow": "the resident surface",
+    "title": "The surface refuses to stay still",
+    "text": "Watch the colour make a decision, regret it, and call the result a composition. The canvas below is quieter. It waits for you to make the first mark, which is the only instruction it has ever given.",
+    "alt": "A looping colour study"
+  },
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "surface notes",
+      "heading": "There is no undo. This is a feature with a personality.",
+      "body": [
+        "Every drawing tool has an undo button and every undo button teaches the same lesson: the mark did not matter. This surface does not teach that lesson. A mark stays. If you regret it, you paint over it, which is what painters did for several thousand years and what makes a painting look like a decision.",
+        "The palette is deliberately small: four colours, three brush sizes, one eraser that is just a brush in the background colour. Constraint is the only composition tool that has ever worked reliably."
+      ]
+    },
+    {
+      "type": "raw",
+      "html": "<section class=\"section reveal\"><div class=\"panel\" style=\"padding:16px\"><canvas data-paint width=\"900\" height=\"560\" style=\"width:100%;height:auto;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:crosshair;background:#f4efe2\"></canvas><div class=\"actions\" style=\"margin-top:14px\"><button class=\"btn\" type=\"button\" data-paint-color=\"#1c1a17\">ink</button><button class=\"btn\" type=\"button\" data-paint-color=\"#ff6eb4\">hot</button><button class=\"btn\" type=\"button\" data-paint-color=\"#8d7aff\">glow</button><button class=\"btn\" type=\"button\" data-paint-color=\"#b6ff78\">acid</button><button class=\"btn\" type=\"button\" data-paint-color=\"#f4efe2\">erase</button><button class=\"btn\" type=\"button\" data-paint-size=\"4\">thin</button><button class=\"btn\" type=\"button\" data-paint-size=\"12\">thick</button><button class=\"btn\" type=\"button\" data-paint-size=\"30\">broad</button><button class=\"btn primary\" type=\"button\" data-paint-save>keep it</button><button class=\"btn ghost\" type=\"button\" data-paint-clear>start again</button></div><p class=\"status\" data-paint-status>the surface is waiting for a mark</p></div></section>"
+    },
+    {
+      "type": "quote",
+      "text": "Colour is a door with no handle.",
+      "cite": "surface study, title"
+    },
+    {
+      "type": "callout",
+      "title": "on saving",
+      "body": [
+        "The keep it button downloads the canvas as an image. Nothing is uploaded. If you close the tab without saving, the surface forgets, which is the same deal every real surface offers."
+      ]
+    }
+  ],
+  "script": "const canvas = document.querySelector('[data-paint]');\nconst ctx = canvas.getContext('2d');\nconst status = document.querySelector('[data-paint-status]');\nlet colour = '#1c1a17';\nlet size = 12;\nlet drawing = false;\nctx.fillStyle = '#f4efe2';\nctx.fillRect(0, 0, canvas.width, canvas.height);\nctx.lineCap = 'round';\nctx.lineJoin = 'round';\n\nfunction point(event) {\n  const box = canvas.getBoundingClientRect();\n  return {\n    x: (event.clientX - box.left) * (canvas.width / box.width),\n    y: (event.clientY - box.top) * (canvas.height / box.height),\n  };\n}\n\ncanvas.addEventListener('pointerdown', (event) => {\n  drawing = true;\n  canvas.setPointerCapture(event.pointerId);\n  const p = point(event);\n  ctx.beginPath();\n  ctx.arc(p.x, p.y, size / 2, 0, Math.PI * 2);\n  ctx.fillStyle = colour;\n  ctx.fill();\n  ctx.beginPath();\n  ctx.moveTo(p.x, p.y);\n  status.textContent = 'mark registered';\n});\n\ncanvas.addEventListener('pointermove', (event) => {\n  if (!drawing) return;\n  const p = point(event);\n  ctx.strokeStyle = colour;\n  ctx.lineWidth = size;\n  ctx.lineTo(p.x, p.y);\n  ctx.stroke();\n  ctx.beginPath();\n  ctx.moveTo(p.x, p.y);\n});\n\n['pointerup', 'pointerleave', 'pointercancel'].forEach((type) => canvas.addEventListener(type, () => { drawing = false; }));\n\ndocument.querySelectorAll('[data-paint-color]').forEach((btn) => btn.addEventListener('click', () => {\n  colour = btn.dataset.paintColor;\n  status.textContent = 'colour: ' + colour;\n}));\n\ndocument.querySelectorAll('[data-paint-size]').forEach((btn) => btn.addEventListener('click', () => {\n  size = Number(btn.dataset.paintSize);\n  status.textContent = 'brush: ' + size + 'px';\n}));\n\ndocument.querySelector('[data-paint-clear]').addEventListener('click', () => {\n  ctx.fillStyle = '#f4efe2';\n  ctx.fillRect(0, 0, canvas.width, canvas.height);\n  status.textContent = 'the surface is blank again, which it prefers';\n});\n\ndocument.querySelector('[data-paint-save]').addEventListener('click', () => {\n  const link = document.createElement('a');\n  link.download = 'yoph-surface.png';\n  link.href = canvas.toDataURL('image/png');\n  link.click();\n  status.textContent = 'kept, locally, as a file';\n});"
+}

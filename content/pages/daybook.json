@@ -1,0 +1,53 @@
+{
+  "slug": "daybook",
+  "title": "Daybook Of Minor Weather",
+  "short": "Daybook",
+  "kicker": "log / daily, approximately",
+  "lede": "A day can be measured by the texture it leaves behind. This is a record of that texture, kept in the building, updated whenever somebody remembers the building has a daybook.",
+  "description": "The Yoph daybook of minor weather: small daily readings of texture, pressure and indoor conditions, with an entry for every kind of Tuesday.",
+  "layout": "almanac",
+  "wing": "practices",
+  "tone": "tape",
+  "order": 30,
+  "accent": { "glow": "#ffb35c", "hot": "#ff8aaf", "acid": "#f3ff8c" },
+  "tags": ["daybook", "weather", "log", "daily"],
+  "actions": [
+    { "label": "Check the real weather", "page": "weather", "primary": true },
+    { "label": "Read the field notes", "page": "field-notes" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "preface",
+      "heading": "Weather is what the day is doing to the room.",
+      "body": [
+        "The daybook began as a joke about meteorology and became the most reliable document in the building. Each entry records the indoor weather: the quality of light, the temperature of the silence, the number of times the corridor was used. It does not record what anybody did, because what people do is less predictive than how the room felt while they did it.",
+        "Entries are written by whoever is in the building. There is no rota. Some weeks have seven entries, some have one, and one week has an entry that is simply a drawing of a chair. All of it is considered valid data."
+      ]
+    },
+    {
+      "type": "timeline",
+      "items": [
+        { "label": "monday", "title": "Light arrived late and apologised.", "text": "The corridor was 2° warmer than the rooms, which happens when the building has been thinking. Silence: grey, textured, 6/10. Chair used once, briefly, by the draft." },
+        { "label": "tuesday", "title": "A very administrative day.", "text": "Nothing moved. Three links were clicked. The plant was watered by somebody who did not sign the log, which the log has noted as a grievance." },
+        { "label": "wednesday", "title": "Weather: borrowed.", "text": "The outside was so bright that the inside borrowed some of it without asking. Room 05 was briefly not empty, in the sense that the light was standing in it." },
+        { "label": "thursday", "title": "The hum changed key.", "text": "From the usual low murmur to something with an opinion. Room 03 reported the shelf was listening. No books were opened. This is the correct outcome." },
+        { "label": "friday", "title": "Small ceremony, unannounced.", "text": "Two gestures were performed and one was left unfinished, as instructed. The readout was not checked. Checking it would have made it a process." },
+        { "label": "saturday", "title": "Building closed early.", "text": "Not locked. Just quieter. The small lights were left on in three rooms, which is the building’s way of saying it is not asleep, only resting its eyes." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The day did not have a plot. It had a texture, and the texture was enough.",
+      "cite": "daybook, an ordinary Thursday"
+    },
+    {
+      "type": "callout",
+      "title": "how to keep your own daybook",
+      "body": [
+        "One line per day. Record the light, the silence and one object you noticed. Do not record feelings directly; they will leak into the other three and be more accurate there. If you miss a day, write “missed” and move on. A daybook that punishes gaps is a calendar, and calendars are a different wing."
+      ]
+    }
+  ],
+  "related": ["weather", "field-notes", "night-shift"]
+}

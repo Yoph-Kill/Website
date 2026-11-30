@@ -1,0 +1,61 @@
+{
+  "slug": "clock",
+  "title": "The Clock",
+  "short": "Clock",
+  "kicker": "instrument / time, local",
+  "lede": "A clock, a UTC readout and a note about how time behaves in buildings with corridors. The clock is accurate. The note is not.",
+  "description": "The Yoph clock: a live local time, a UTC readout and a table of world times, plus notes on corridor time and why the building keeps its own hours.",
+  "layout": "terminal",
+  "wing": "instruments",
+  "tone": "zigzag",
+  "order": 60,
+  "accent": { "glow": "#7de8c0", "hot": "#ff9d6b", "acid": "#e6ff8f" },
+  "tags": ["clock", "time", "utc", "instrument"],
+  "actions": [
+    { "label": "Back to the bench", "page": "suite", "primary": true },
+    { "label": "Read the night shift", "page": "night-shift" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "timekeeping",
+      "heading": "The building keeps its own hours. This is the only clock that agrees.",
+      "body": [
+        "Every building has two times: the one on the wall and the one in the corridor. The wall clock is accurate and slightly sad. The corridor time is approximate, warmer, and usually a few minutes ahead of whatever you were worried about.",
+        "This page shows both, sort of. The large readout is your local time, updating every second. The UTC line is the time the servers agree on, which is the closest thing the internet has to a wall clock. The table below converts the same moment into a few other rooms, because a clock is only interesting when it is plural."
+      ]
+    },
+    {
+      "type": "raw",
+      "html": "<section class=\"section reveal\"><div class=\"console\" style=\"max-width:680px\"><p><span class=\"prompt\">local</span> <span data-clock style=\"font-size:2.2rem;color:var(--ink);letter-spacing:-.02em\">--:--:--</span></p><p><span class=\"prompt\">utc</span> <span data-utc>--:--:-- UTC</span></p><p><span class=\"prompt\">corridor</span> <span data-corridor>approximately a few minutes ahead</span></p></div></section>"
+    },
+    {
+      "type": "table",
+      "eyebrow": "the same moment, elsewhere",
+      "head": ["Room", "Zone", "Time"],
+      "rows": [
+        ["the archive", "Europe/London", "<span data-tz=\"Europe/London\">—</span>"],
+        ["the night shift", "America/New_York", "<span data-tz=\"America/New_York\">—</span>"],
+        ["the observatory", "Pacific/Auckland", "<span data-tz=\"Pacific/Auckland\">—</span>"],
+        ["the bus", "Asia/Tokyo", "<span data-tz=\"Asia/Tokyo\">—</span>"],
+        ["the hum", "UTC", "<span data-tz=\"UTC\">—</span>"]
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "notes on corridor time",
+      "items": [
+        { "title": "Corridor time runs slightly ahead.", "text": "Not enough to be useful. Enough to make you feel you are late for something that has not been scheduled." },
+        { "title": "The hum is not a clock.", "text": "It is regular, but it does not count. Regularity and counting are different skills and only one of them can be learned." },
+        { "title": "Room 05 has no clock.", "text": "Time there is handled by the light. The light is not accurate but it is never late, which is the better of the two properties." },
+        { "title": "Nothing in the building is urgent.", "text": "This is not a promise. It is an observation about the tone of the place, which has been described as “the opposite of a deadline.”" }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The clock is accurate. The note is not.",
+      "cite": "clock, subtitle"
+    }
+  ],
+  "script": "const zones = [...document.querySelectorAll('[data-tz]')];\nconst corridor = document.querySelector('[data-corridor]');\nfunction pad(n) { return String(n).padStart(2, '0'); }\nfunction tick() {\n  const now = new Date();\n  if (corridor) {\n    const ahead = new Date(now.getTime() + 1000 * 60 * 4);\n    corridor.textContent = 'approximately ' + ahead.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ', a few minutes ahead';\n  }\n  zones.forEach((el) => {\n    try {\n      el.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: el.dataset.tz, hour: '2-digit', minute: '2-digit' }).format(now);\n    } catch (e) { el.textContent = '—'; }\n  });\n}\ntick();\nsetInterval(tick, 1000);"
+}

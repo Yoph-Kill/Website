@@ -1,0 +1,75 @@
+{
+  "slug": "hub",
+  "title": "Yoph Hub",
+  "short": "Hub",
+  "kicker": "where the signal changes temperature",
+  "lede": "The hub is not central. It is merely well lit, and it has been standing here long enough that the other rooms have started using it as a landmark.",
+  "description": "The Yoph hub: a warm junction of transit, links and house rules, with two temperatures and one bus that is going somewhere adjacent.",
+  "layout": "split",
+  "wing": "thresholds",
+  "tone": "bubble",
+  "order": 20,
+  "accent": { "glow": "#79d6ff", "hot": "#957bff", "acid": "#d9ff83" },
+  "tags": ["hub", "transit", "links", "junction"],
+  "actions": [
+    { "label": "Cross the divide", "page": "index", "primary": true },
+    { "label": "Measure the outside", "page": "weather" }
+  ],
+  "feature": {
+    "src": "assets/YophGoogleBusImage.png",
+    "caption": "transit object / route unknown",
+    "eyebrow": "the resident vehicle",
+    "title": "The bus is going somewhere adjacent",
+    "text": "Board through the nearest link. There may be a stop, but there is definitely a view. The driver has been asked about the destination eleven times and has answered with a different colour each time.",
+    "alt": "A Yoph bus illustration"
+  },
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "a longer thought",
+      "heading": "The page has two temperatures.",
+      "body": [
+        "Yoph has always preferred the side entrance: the unfinished sentence, the half-lit tool, the link that looks accidental until it has taken you somewhere. This page is another side entrance, and like the others it is divided into two temperatures that share a wall.",
+        "One belongs to the words: measured, slightly formal, pretending to know where the sentence will end. The other belongs to the empty area beside them. That is where Yoph keeps its more durable material — the pause between a question and its answer, the hallway that exists only because two rooms were built too close together.",
+        "The hub is the place where those temperatures meet and agree to disagree. Everything you need to leave is here. Everything you need to stay is also here, which is the problem, and also the point."
+      ]
+    },
+    {
+      "type": "cards",
+      "eyebrow": "what the hub connects",
+      "items": [
+        { "eyebrow": "departures", "title": "The library", "text": "Every page, indexed. The best place to discover that the building is larger than you thought.", "link": { "page": "library", "label": "open →" } },
+        { "eyebrow": "arrivals", "title": "The rooms", "text": "Six handmade interiors, each with a chair and an opinion about sitting.", "link": { "page": "room-00", "label": "enter →" } },
+        { "eyebrow": "transfers", "title": "The suite", "text": "Tools that remember the shape of your hand. The planner is still waiting for you to decide.", "link": { "page": "suite", "label": "use →" } },
+        { "eyebrow": "broadcasts", "title": "The signals", "text": "Five apertures in the outer wall. The signal leaves here and returns changed.", "link": { "page": "constellation", "label": "tune →" } }
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "house rules",
+      "heading": "Four rules, lightly enforced",
+      "items": [
+        { "title": "Keep the distinction soft.", "text": "It is not x, it is the interval in which x becomes visible. Save the link if you need to. Forget it if you do not." },
+        { "title": "Do not optimise the strange part.", "text": "Some systems are valuable because they waste the exact amount of time needed to notice your own attention." },
+        { "title": "Sit if a chair is offered.", "text": "Standing is permitted but the building will assume you are about to leave, and it will begin tidying." },
+        { "title": "Return things slightly changed.", "text": "This applies to books, links and moods. It does not apply to the bus, which returns itself." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The hub is not central. It is merely well lit.",
+      "cite": "the sign above the ticket window"
+    },
+    {
+      "type": "links",
+      "eyebrow": "onward",
+      "items": [
+        { "page": "constellation", "label": "The constellation", "note": "nearby stars and almost-coordinates" },
+        { "page": "dispatch", "label": "Dispatch", "note": "a package moving through a room you cannot enter" },
+        { "page": "guestbook", "label": "The guestbook", "note": "leave a mark that stays on this device" },
+        { "page": "portal", "label": "The portal", "note": "back to the door that started this" }
+      ]
+    }
+  ],
+  "related": ["portal", "library", "suite"]
+}

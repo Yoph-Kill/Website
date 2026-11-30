@@ -1,0 +1,63 @@
+{
+  "slug": "signal",
+  "title": "Signal Room",
+  "short": "Signal Room",
+  "kicker": "receiver / frequency unknown",
+  "lede": "Tune in to the frequency underneath the frequency. The room has been receiving since before it was built and has never once confirmed a sender.",
+  "description": "The Yoph signal room: a receiver for the frequency underneath the frequency, with tuning notes, a signal log and instructions for listening without expecting a message.",
+  "layout": "terminal",
+  "wing": "language",
+  "tone": "zigzag",
+  "order": 50,
+  "accent": { "glow": "#ffdf5d", "hot": "#ff6f9c", "acid": "#9df4ff" },
+  "tags": ["signal", "receiver", "frequency", "listening"],
+  "actions": [
+    { "label": "See the constellation", "page": "constellation", "primary": true },
+    { "label": "Read the dispatch", "page": "dispatch" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "operating notes",
+      "heading": "The signal is not a message. It is a quality of transmission.",
+      "body": [
+        "The signal room is the only room in the building with equipment. The equipment is a chair, a window and a page, which is the minimum viable receiver. It has been tuned many times and has never needed tuning, which the room considers suspicious.",
+        "What arrives here is not content. It is the sense that something is being broadcast nearby, on a frequency that is mostly used for administrative purposes. The room logs these arrivals in a small book and does not attempt to decode them, because decoding is how a signal becomes a message and a message becomes a task."
+      ]
+    },
+    {
+      "type": "console",
+      "lines": [
+        "receiver: online, no sender identified",
+        "frequency: underneath the frequency",
+        "gain: moderate, as instructed",
+        "log: 3 arrivals today, 0 decoded",
+        "note: do not increase gain; the room has tried",
+        "status: listening is the whole job"
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "how to listen",
+      "items": [
+        { "title": "Sit still for longer than is comfortable.", "text": "The first thirty seconds are your own noise. The signal arrives after that, in the gap you did not fill." },
+        { "title": "Do not name what you hear.", "text": "Naming is a form of tuning. You will tune to the name and lose the frequency." },
+        { "title": "Write it down badly.", "text": "A bad transcription keeps the shape of the signal. A good one replaces it with a sentence." },
+        { "title": "Leave when the room gets loud.", "text": "The signal room becomes a normal room when it has been listened to for too long. This is its way of protecting the equipment." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Tune in to the frequency underneath the frequency.",
+      "cite": "room plate, brass, slightly warm"
+    },
+    {
+      "type": "callout",
+      "title": "on the absence of a sender",
+      "body": [
+        "There is no sender. There is no message. There is a building that has learned to be a receiver because being a building was not enough for it. This is not mysticism. It is the same reason a page has a margin."
+      ]
+    }
+  ],
+  "related": ["constellation", "dispatch", "x"]
+}

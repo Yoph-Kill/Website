@@ -1,0 +1,53 @@
+{
+  "slug": "bright-mode",
+  "title": "Bright Mode",
+  "short": "Bright Mode",
+  "kicker": "full volume / more surface area",
+  "lede": "The same uncertainty with more surface area. Bright mode is the poster version of Yoph: printed on paper, pinned slightly crooked, entirely unbothered by the fact that it is shouting.",
+  "description": "Bright mode: Yoph as a printed poster. Heavy type, paper texture, the same uncertainty with considerably more surface area.",
+  "layout": "poster",
+  "wing": "practices",
+  "tone": "orbit",
+  "order": 120,
+  "accent": { "glow": "#ffd35c", "hot": "#ff719a", "acid": "#9afff0" },
+  "tags": ["bright", "poster", "print", "loud"],
+  "actions": [
+    { "label": "Turn the volume down", "page": "quiet-mode", "primary": true },
+    { "label": "See the gallery", "page": "gallery" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "print run / 01",
+      "heading": "A page can be a poster if it stops apologising for taking up space.",
+      "body": [
+        "Bright mode was made because Yoph kept being described as atmospheric, which is a polite word for dim. This page is the same building with the curtains open. The type is heavier, the paper is warmer, and the layout has been rotated one degree to the left because a perfectly straight poster looks like a notice.",
+        "Nothing in the content has changed. The uncertainty is identical. What changed is the volume at which the uncertainty is delivered, and the amount of wall it requires.",
+        "Print it if you like. The page has no opinion about being printed. It has a mild preference for being pinned slightly crooked, because a crooked poster implies a person, and a person implies a room, and a room is what this whole building is for."
+      ]
+    },
+    {
+      "type": "cards",
+      "eyebrow": "poster series",
+      "items": [
+        { "eyebrow": "no. 01", "title": "THE INTERVAL", "text": "It is not x. It is the space where x has been expected for too long. Printed in two colours because the third colour was unavailable." },
+        { "eyebrow": "no. 02", "title": "NOTHING FOR SALE", "text": "Everything available. The distinction is important and has never been explained in fewer than four paragraphs." },
+        { "eyebrow": "no. 03", "title": "KEEP ONE THOUGHT STANDING", "text": "A public notice from room 02, reprinted without permission from the chair, which has declined to comment." },
+        { "eyebrow": "no. 04", "title": "PROCEED WITH CURIOSITY", "text": "Maximum curiosity, minimum agenda. The poster is aware that this is a contradiction and has decided to live with it." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The same uncertainty with more surface area.",
+      "cite": "print run 01, colophon"
+    },
+    {
+      "type": "callout",
+      "title": "for the wall",
+      "body": [
+        "If you print one, the recommended size is A3 and the recommended wall is the one you look at while waiting for something to finish. The poster has been designed for exactly that duration of attention."
+      ]
+    }
+  ],
+  "related": ["quiet-mode", "gallery", "manifesto"]
+}

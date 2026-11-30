@@ -1,0 +1,61 @@
+{
+  "slug": "vocabulary",
+  "title": "Yoph Vocabulary",
+  "short": "Vocabulary",
+  "kicker": "lexicon / provisional",
+  "lede": "A few words for conditions that prefer not to be conditions. None of them are official. All of them are used in the building without explanation, which is how a vocabulary becomes real.",
+  "description": "The Yoph vocabulary: twelve invented or borrowed terms used inside the building, from the interval to administrative weather, each with a usage example.",
+  "layout": "dossier",
+  "wing": "language",
+  "tone": "confetti",
+  "order": 20,
+  "accent": { "glow": "#8c80ff", "hot": "#ff9275", "acid": "#d6ff86" },
+  "tags": ["vocabulary", "words", "lexicon", "language"],
+  "actions": [
+    { "label": "Read the glossary", "page": "glossary", "primary": true },
+    { "label": "Read the non-manifesto", "page": "manifesto" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "usage note",
+      "heading": "A word is a room you can carry.",
+      "body": [
+        "Most of these words were invented because the existing ones were doing too much work. “Atmosphere” was carrying the entire aesthetic. “Content” was carrying the entire site. “Later” was carrying the entire schedule. None of them complained, but the writing got worse.",
+        "The replacements are not better words. They are smaller ones, which is what you want when a building has a lot of rooms. Each entry below includes a usage note, because a vocabulary without usage is a dictionary, and a dictionary without usage is a wall."
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "the lexicon",
+      "head": ["Word", "Class", "Meaning", "Usage"],
+      "rows": [
+        ["the interval", "noun", "the space in which a thing becomes visible", "“It is not the answer, it is the interval.”"],
+        ["side entrance", "noun", "an arrival that admits it was not expected", "“Take the side entrance, the front door is performing.”"],
+        ["soft evidence", "noun", "an observation that would not survive a court but survives a room", "“I have soft evidence that the plant is listening.”"],
+        ["nearness", "noun", "the condition of being almost relevant", "“The glossary is a study of nearness.”"],
+        ["almost-useful", "adjective", "useful in a way that resists measurement", "“The badge is almost-useful, which is the best kind.”"],
+        ["unresolved sentence", "noun", "a sentence left open on purpose", "“Leave one unresolved sentence per page.”"],
+        ["administrative weather", "noun", "conditions caused by paperwork rather than sky", "“Today is administrative weather: grey, procedural, 4/10.”"],
+        ["quiet inventory", "noun", "the list of things a room is not saying", "“The chair has a quiet inventory.”"],
+        ["the hum", "noun", "the building’s ambient arithmetic", "“The hum changed key on Thursday.”"],
+        ["second look", "noun", "the act of seeing something after it has left", "“The afterimage department deals in second looks.”"],
+        ["later (as architecture)", "noun", "a postponement that becomes a structure", "“The door marked later is load-bearing.”"],
+        ["Yoph", "proper noun", "the place after the place; not a brand", "“Yoph is not a place. It is the place after the place.”"]
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Words become stranger when they are given room.",
+      "cite": "vocabulary, epigraph"
+    },
+    {
+      "type": "callout",
+      "title": "how to add a word",
+      "body": [
+        "Use it three times in conversation before writing it down. If it survives the third use without embarrassment, it belongs here. If it does not, it belongs in the archive, which is where words go when they have been retired but not forgotten."
+      ]
+    }
+  ],
+  "related": ["glossary", "manifesto", "index-of-elsewhere"]
+}

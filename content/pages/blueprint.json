@@ -1,0 +1,66 @@
+{
+  "slug": "blueprint",
+  "title": "Blueprint For A Soft Machine",
+  "short": "Blueprint",
+  "kicker": "plan / not yet real",
+  "lede": "A plan is a shape that has not decided to become real. This is the blueprint for the soft machine: the part of Yoph that would exist if it were built rather than written.",
+  "description": "The blueprint for a soft machine: a drawing, a parts list and an honest note about which components have been built and which remain theoretical.",
+  "layout": "dossier",
+  "wing": "practices",
+  "tone": "orbit",
+  "order": 70,
+  "accent": { "glow": "#64a4ff", "hot": "#ff7fb9", "acid": "#b6ff92" },
+  "tags": ["blueprint", "machine", "plan", "diagram"],
+  "actions": [
+    { "label": "See the pattern page", "page": "patterns", "primary": true },
+    { "label": "Open the suite", "page": "suite" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "sheet 01 / general arrangement",
+      "heading": "The machine has no moving parts, which is the moving part.",
+      "body": [
+        "The soft machine is a design for a device that produces a small amount of clarity per hour using only attention, a surface and a delay. It was drawn before it was understood, which is the correct order for a blueprint and the wrong order for everything else.",
+        "The drawing shows four modules: an intake, a delay, a surface and an output. The intake is a door. The delay is a room. The surface is a page. The output is the moment you decide to leave, which is not a component but has been given a part number because the drawing looked unbalanced without it.",
+        "Nothing here has been manufactured. Two of the modules exist as rooms. One exists as this website. The fourth is theoretical and is expected to remain so, because a machine that produces clarity is more useful as a plan than as a product."
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "parts list",
+      "head": ["Part", "Module", "Material", "Status"],
+      "rows": [
+        ["SM-01", "Intake", "door, unmarked", "built"],
+        ["SM-02", "Delay", "room, moderately furnished", "built"],
+        ["SM-03", "Surface", "page, blank", "built"],
+        ["SM-04", "Output", "decision", "theoretical"],
+        ["SM-05", "Fasteners", "links", "built, over-specified"],
+        ["SM-06", "Finish", "colour, unnamed", "applied"]
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "assembly notes",
+      "items": [
+        { "title": "Do not tighten the links.", "text": "Over-tightened links are why most sites feel like furniture catalogues. Leave a little play in every connection." },
+        { "title": "The delay must be real.", "text": "A simulated delay is a loading screen. A real delay is a room. The machine does not work with loading screens." },
+        { "title": "The surface must be blank at first.", "text": "If it arrives with something on it, that something is the previous user’s clarity and it will not fit." },
+        { "title": "The output is not a product.", "text": "It is a departure. The machine is considered successful when the user leaves." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A plan is a shape that has not decided to become real.",
+      "cite": "sheet 01, title block"
+    },
+    {
+      "type": "callout",
+      "title": "revision history",
+      "body": [
+        "Rev A: the machine was a corridor. Rev B: the corridor was a page. Rev C: the page was a room. Rev D: all three were the same thing, drawn at different scales. Rev D is current and has been for some time."
+      ]
+    }
+  ],
+  "related": ["patterns", "suite", "manual"]
+}

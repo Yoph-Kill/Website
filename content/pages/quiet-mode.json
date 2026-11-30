@@ -1,0 +1,54 @@
+{
+  "slug": "quiet-mode",
+  "title": "Quiet Mode",
+  "short": "Quiet Mode",
+  "kicker": "reduced volume / nothing removed",
+  "lede": "A page for reducing the volume without leaving. Nothing has been taken away. The colour has simply agreed to speak more softly, and the text has stopped competing with itself.",
+  "description": "Quiet mode: a low-volume Yoph page with softer colour, slower pacing and nothing removed. For late nights, low batteries and long afternoons.",
+  "layout": "editorial",
+  "wing": "practices",
+  "tone": "bubble",
+  "order": 110,
+  "accent": { "glow": "#86a4a8", "hot": "#8a7fff", "acid": "#d9ffbd" },
+  "tags": ["quiet", "calm", "low volume", "accessibility"],
+  "actions": [
+    { "label": "Return to night shift", "page": "night-shift", "primary": true },
+    { "label": "Turn the volume back up", "page": "bright-mode" }
+  ],
+  "body_class": "quiet",
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "a note on volume",
+      "heading": "Quiet is a setting, not a personality.",
+      "body": [
+        "Some pages shout because they are excited. This one does not. Quiet mode is the same building with the lighting turned down and the margins widened. Nothing has been removed: the store is still full, the rooms are still furnished, the games still work. The page has simply agreed to stop performing.",
+        "There is no toggle, because a toggle implies that quiet is a state you enter and leave. Quiet mode is a page you visit when you need it. The building does not track which one you prefer and would not know what to do with the information.",
+        "If you are here because everything else was too much, that is the correct reason. Stay as long as you like. The page will not ask you to do anything, and it will not be offended if you leave without finishing it."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "what is still here",
+      "items": [
+        { "title": "The rooms.", "text": "Still furnished. The chair is still thinking, quietly, which is the only way it has ever thought." },
+        { "title": "The weather.", "text": "Still live. The instrument does not know you have turned the volume down." },
+        { "title": "The library.", "text": "Still complete. It is quieter than you expect a list to be." },
+        { "title": "The exit.", "text": "Still the pager at the bottom. It will not announce itself." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Reducing the volume is not the same as reducing the room.",
+      "cite": "quiet mode, first line"
+    },
+    {
+      "type": "callout",
+      "title": "accessibility note",
+      "body": [
+        "Yoph respects the reduced-motion preference and will stop animating if your system asks it to. Quiet mode is for the other kind of tired, the kind that has nothing to do with settings. Both are honoured."
+      ]
+    }
+  ],
+  "related": ["night-shift", "bright-mode", "weather"]
+}

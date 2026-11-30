@@ -1,0 +1,53 @@
+{
+  "slug": "discord",
+  "title": "Yoph On Discord",
+  "short": "Discord",
+  "kicker": "aperture / a room already speaking",
+  "lede": "The room is open. The room is already speaking. Discord is the only aperture that answers back, which makes it the most alive and the hardest to keep tidy.",
+  "description": "Yoph on Discord: a server that is already speaking, with channel notes, a short etiquette guide and an invite link.",
+  "layout": "notebook",
+  "wing": "signals",
+  "tone": "confetti",
+  "order": 30,
+  "accent": { "glow": "#7a7aff", "hot": "#ff79b5", "acid": "#bbff9d" },
+  "tags": ["discord", "server", "chat", "community"],
+  "actions": [
+    { "label": "Join the room", "href": "https://discord.gg/3URND7Yw6", "primary": true },
+    { "label": "See all signals", "page": "constellation" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "21:40 / room state",
+      "heading": "A room that is already speaking when you arrive.",
+      "body": [
+        "Discord is the only part of Yoph that is not finished before you get there. The pages are written; the server is happening. You will arrive in the middle of a conversation, a link, or a silence that has been going for three hours, and all three are the correct state.",
+        "The server is small on purpose. Small rooms stay warm. The channels are named after parts of the building, which means the navigation is a walk through the site with other people in it."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "channels, as rooms",
+      "items": [
+        { "title": "#threshold", "text": "Arrivals. Say something, or do not. The bot will not greet you; the bot has been asked to stop." },
+        { "title": "#the-rooms", "text": "Where people describe which room they are in. Usually room 02. Occasionally the corridor, which is not a room." },
+        { "title": "#signals", "text": "Links out. Posts, videos, sounds. The aperture wall of the server." },
+        { "title": "#weather", "text": "Actual weather, indoor weather, and the occasional photograph of a sky." },
+        { "title": "#the-margin", "text": "Off-topic, which in this building means on-topic but quieter." }
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "etiquette, briefly",
+      "body": [
+        "Be kind. Do not sell anything. Do not ask the chair to explain itself. If a conversation needs more than four messages to resolve, it probably belongs on a page, and the page does not exist yet, which is an invitation."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The room is open. The room is already speaking.",
+      "cite": "server description"
+    }
+  ],
+  "related": ["constellation", "facebook", "guestbook"]
+}

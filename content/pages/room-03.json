@@ -1,0 +1,65 @@
+{
+  "slug": "room-03",
+  "title": "Four Walls, Five Directions, One Ongoing Hum",
+  "short": "Room 03",
+  "kicker": "handmade room / 03",
+  "lede": "A room with a shelf of books that have not been written. The hum is not coming from the shelf. The shelf has been asked and has denied everything.",
+  "description": "Room 03 of Yoph: a shelf of unwritten books, five directions instead of four, and a hum that the building has stopped investigating.",
+  "layout": "dossier",
+  "wing": "rooms",
+  "tone": "sticker",
+  "order": 40,
+  "accent": { "glow": "#c27cff", "hot": "#ff729b", "acid": "#a4f6ff" },
+  "tags": ["room", "shelf", "books", "hum"],
+  "actions": [
+    { "label": "Open the logbook", "page": "logbook", "primary": true },
+    { "label": "Visit room 02", "page": "room-02" }
+  ],
+  "blocks": [
+    {
+      "type": "raw",
+      "html": "<div class=\"actions reveal\"><button class=\"btn primary\" type=\"button\" data-room-light>turn on the small light</button><a class=\"btn\" href=\"room-04.html\">continue to room 04</a></div><p class=\"status\" data-room-status data-on=\"the hum has become a sentence\" data-off=\"the hum continues without comment\">the hum continues without comment</p>"
+    },
+    {
+      "type": "room",
+      "scene": "shelf",
+      "label": "A room with a shelf of unwritten books",
+      "note": "the shelf says: every book here is finished, in the sense that it was never begun"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "catalogue of unwritten books",
+      "heading": "Four walls is the minimum. The fifth direction is administrative.",
+      "body": [
+        "The room has four walls and five directions, which is one more than the geometry allows and one fewer than the shelf requires. The fifth direction is not up or down or inward. It is the direction of the corridor you can hear but cannot find, the one that appears in the hum at around eleven in the evening.",
+        "The shelf holds books that have not been written. This is not a metaphor for potential; the books are physically there, spines and all, and each one is blank in the way that a room is blank before anyone decides what it is for. Their titles are legible. Their contents are a matter between the shelf and whoever opens them, and the shelf has asked that nobody open them.",
+        "The hum is constant, low, and slightly out of tune with itself. It has been measured at forty cycles per minute, which is close to the rate of a calm human breath, which is either a coincidence or the building’s way of making sure you are still here."
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "shelf inventory",
+      "head": ["Spine", "Title", "Status", "Opened"],
+      "rows": [
+        ["01", "A Theory of Side Entrances", "complete", "no"],
+        ["02", "The Interval", "complete", "no"],
+        ["03", "Notes on Not Arriving", "in progress, permanently", "once, by accident"],
+        ["04", "The Fifth Direction", "missing", "n/a"],
+        ["05", "Untitled (Hum)", "audible", "no"]
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Every book on this shelf is finished, in the sense that it was never begun.",
+      "cite": "shelf label, room 03"
+    },
+    {
+      "type": "callout",
+      "title": "if you hear the hum",
+      "body": [
+        "Do not follow it. It is not a signal and it is not a warning. It is the sound of a building doing arithmetic. Following it leads to the corridor, and the corridor leads back here, and the room has limited patience for loops."
+      ]
+    }
+  ],
+  "related": ["room-02", "room-04", "logbook"]
+}

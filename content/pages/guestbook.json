@@ -1,0 +1,46 @@
+{
+  "slug": "guestbook",
+  "title": "The Guestbook",
+  "short": "Guestbook",
+  "kicker": "visitors / local only",
+  "lede": "Leave a mark. The guestbook is stored on this device and nowhere else, which makes it a private guestbook that only you can read, and also the most honest one.",
+  "description": "The Yoph guestbook: a local-only visitors book. Leave a name and a note, stored in your browser, with a note about why nothing is uploaded.",
+  "layout": "notebook",
+  "wing": "outside",
+  "tone": "orbit",
+  "order": 60,
+  "accent": { "glow": "#a0e8c0", "hot": "#ffa0c8", "acid": "#f0ffa0" },
+  "tags": ["guestbook", "visitors", "local", "notes"],
+  "actions": [
+    { "label": "Read the letters", "page": "letters", "primary": true },
+    { "label": "Back to the hub", "page": "hub" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "the book",
+      "heading": "A guestbook with one reader is still a guestbook.",
+      "body": [
+        "Most guestbooks are performances for strangers. This one is a note to yourself, written in a room, kept on the device you were holding. It will not be uploaded, moderated, or shown to anybody else. It will disappear when you clear your browser data, which is the same deal every physical guestbook offers to a fire.",
+        "The book has no instructions beyond the field labels, because a guestbook that explains itself is a form, and this is not a form."
+      ]
+    },
+    {
+      "type": "raw",
+      "html": "<section class=\"section reveal\"><div class=\"panel\" style=\"padding:20px\"><form data-guest-form><label for=\"guest-name\">name, or a name-shaped thing</label><input id=\"guest-name\" data-guest-name maxlength=\"40\" placeholder=\"anonymous is fine\"><label for=\"guest-note\">note</label><textarea id=\"guest-note\" data-guest-note rows=\"3\" maxlength=\"400\" placeholder=\"what the building did to you, briefly\"></textarea><div class=\"actions\"><button class=\"btn primary\" type=\"submit\">sign the book</button><button class=\"btn ghost\" type=\"button\" data-guest-clear>tear out every page</button></div></form><p class=\"status\" data-guest-status>the book is open</p><div data-guest-list style=\"margin-top:18px\"></div></div></section>"
+    },
+    {
+      "type": "callout",
+      "title": "privacy, plainly",
+      "body": [
+        "Entries are saved in your browser’s local storage under a Yoph key. Nothing is sent anywhere. There is no analytics on this page, no account, and no way for the building to read the book, which is either a limitation or the entire point."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A guestbook with one reader is still a guestbook.",
+      "cite": "inside cover"
+    }
+  ],
+  "script": "const form = document.querySelector('[data-guest-form]');\nconst nameInput = document.querySelector('[data-guest-name]');\nconst noteInput = document.querySelector('[data-guest-note]');\nconst status = document.querySelector('[data-guest-status]');\nconst list = document.querySelector('[data-guest-list]');\nconst KEY = 'guestbook:entries';\n\nfunction escape(text) {\n  return text.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));\n}\n\nfunction render() {\n  const entries = window.yoph.store.read(KEY, []);\n  list.innerHTML = entries.length\n    ? entries.map((entry, i) => '<article class=\"note\" style=\"border-top:1px solid var(--line);padding:14px 0\"><p class=\"eyebrow\">' + escape(entry.date) + ' / ' + escape(entry.name) + '</p><p style=\"margin:0 0 8px\">' + escape(entry.note) + '</p><button class=\"btn ghost\" type=\"button\" data-guest-remove=\"' + i + '\">remove</button></article>').join('')\n    : '<p class=\"eyebrow\">no entries yet / the book is very clean</p>';\n  status.textContent = entries.length + ' entr' + (entries.length === 1 ? 'y' : 'ies') + ' in the book';\n  list.querySelectorAll('[data-guest-remove]').forEach((btn) => btn.addEventListener('click', () => {\n    const entries = window.yoph.store.read(KEY, []);\n    entries.splice(Number(btn.dataset.guestRemove), 1);\n    window.yoph.store.write(KEY, entries);\n    render();\n  }));\n}\n\nform.addEventListener('submit', (event) => {\n  event.preventDefault();\n  const note = noteInput.value.trim();\n  if (!note) { status.textContent = 'a note is required; the book is not a signature sheet'; return; }\n  const entries = window.yoph.store.read(KEY, []);\n  entries.unshift({\n    name: nameInput.value.trim() || 'anonymous',\n    note: note.slice(0, 400),\n    date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })\n  });\n  window.yoph.store.write(KEY, entries);\n  noteInput.value = '';\n  render();\n});\n\ndocument.querySelector('[data-guest-clear]').addEventListener('click', () => {\n  window.yoph.store.write(KEY, []);\n  render();\n  status.textContent = 'the book is empty, and slightly lighter';\n});\n\nrender();"
+}

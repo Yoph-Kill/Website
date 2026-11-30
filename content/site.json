@@ -1,0 +1,55 @@
+{
+  "name": "Yoph",
+  "tagline": "a soft launch into the unclear",
+  "base_url": "https://yoph-kill.github.io/Website/",
+  "year_note": "Yoph remains serious about the unclear.",
+  "wings": [
+    {
+      "id": "thresholds",
+      "label": "Thresholds",
+      "blurb": "Doors, hubs, indexes and shops. The parts of Yoph that admit you."
+    },
+    {
+      "id": "rooms",
+      "label": "Rooms",
+      "blurb": "Six handmade interiors, each holding one idea it refuses to put down."
+    },
+    {
+      "id": "practices",
+      "label": "Practices",
+      "blurb": "Rituals, notebooks, almanacs. Small procedures for large-ish feelings."
+    },
+    {
+      "id": "language",
+      "label": "Language",
+      "blurb": "Manifestos, glossaries and the words Yoph invented to avoid explaining itself."
+    },
+    {
+      "id": "instruments",
+      "label": "Instruments",
+      "blurb": "The suite: tools that remember the shape of your hand."
+    },
+    {
+      "id": "signals",
+      "label": "Signals",
+      "blurb": "Where the signal goes when it leaves the room: social apertures and outward broadcasts."
+    },
+    {
+      "id": "games",
+      "label": "Games",
+      "blurb": "Playable fragments. The distinction between a game and a signal is provisional."
+    },
+    {
+      "id": "outside",
+      "label": "Outside",
+      "blurb": "Weather, sky and other evidence that there is a world past the wall."
+    }
+  ],
+  "utility": [
+    { "label": "Library", "href": "pages/library.html" },
+    { "label": "Map", "href": "pages/map.html" },
+    { "label": "Guestbook", "href": "pages/guestbook.html" },
+    { "label": "Weather", "href": "weather.html" },
+    { "label": "Contact", "href": "pages/contact.html" }
+  ]
+}

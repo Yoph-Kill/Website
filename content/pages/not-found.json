@@ -1,0 +1,44 @@
+{
+  "slug": "not-found",
+  "path": "404.html",
+  "title": "This Page Is Elsewhere",
+  "short": "404",
+  "kicker": "error 404 / the door is not here",
+  "lede": "The page you asked for is not in this room. It may have moved, it may never have existed, or it may be the page you just left, which happens more often than the building would like to admit.",
+  "description": "A Yoph 404 page: the door is not here, but the library is, and so is the map, and the portal will take you somewhere adjacent.",
+  "layout": "editorial",
+  "tone": "zigzag",
+  "order": 999,
+  "accent": { "glow": "#ff7a7a", "hot": "#8f9bff", "acid": "#e8ff8a" },
+  "tags": ["404", "error", "missing page"],
+  "actions": [
+    { "label": "Open the library", "page": "library", "primary": true },
+    { "label": "Try the map", "page": "map" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "what happened",
+      "heading": "Somebody moved the door and forgot to move the wall.",
+      "body": [
+        "This is a 404, which is the internet’s way of saying that the corridor has run out. In this building that is not unusual. Pages are added, renamed and occasionally retired to the archive, and the archive is a room with better lighting and no forwarding address.",
+        "The useful thing to do now is to stop looking for the page by name and start looking for it by temperature. The library lists everything. The map shows every door. The portal, which refuses to be mapped, will take you somewhere adjacent and probably better."
+      ]
+    },
+    {
+      "type": "cards",
+      "eyebrow": "three good doors",
+      "items": [
+        { "eyebrow": "01", "title": "The library", "text": "Every page, unranked, with descriptions. The most reliable room in the building.", "link": { "page": "library", "label": "browse →" } },
+        { "eyebrow": "02", "title": "The map", "text": "One dot per door. No distances, no promises, no wrong turns that matter.", "link": { "page": "map", "label": "look →" } },
+        { "eyebrow": "03", "title": "The portal", "text": "A door with no architectural obligation. It will open onto something.", "link": { "page": "portal", "label": "step through →" } }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The page you wanted is the page you just left.",
+      "cite": "logbook, entry 019"
+    }
+  ],
+  "related": ["library", "map", "portal"]
+}

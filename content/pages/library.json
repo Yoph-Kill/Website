@@ -1,0 +1,37 @@
+{
+  "slug": "library",
+  "title": "The Library",
+  "short": "Library",
+  "kicker": "index / every page, no ranking",
+  "lede": "Every page in the building, listed without ranking. It is the most honest room here because it admits, immediately, to being a list.",
+  "description": "The Yoph library: a complete, unranked index of every page on the site, grouped by wing with a short description of each.",
+  "layout": "dossier",
+  "wing": "thresholds",
+  "tone": "tape",
+  "order": 50,
+  "accent": { "glow": "#7db3ff", "hot": "#fa7bce", "acid": "#baffdb" },
+  "tags": ["index", "library", "all pages", "directory"],
+  "actions": [
+    { "label": "Search instead", "scroll": "top" },
+    { "label": "Open the map", "page": "map" }
+  ],
+  "auto": "library",
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "librarian’s note",
+      "heading": "A library is an argument made of shelves.",
+      "body": [
+        "This page is generated, not written, which makes it the only honest page on the site. It reads the content folder and prints what it finds: every page, every wing, every short description. When a new page is added, it appears here without anybody remembering to add it. That is the closest Yoph gets to automation.",
+        "There is no recommended order. There is no “start here,” although if you insist, the rooms are the oldest part of the building and the manifesto is the shortest route to the tone. The list below is grouped by wing because grouping is the least coercive form of order available.",
+        "Each entry shows the page’s own description, written by whoever made the page. The librarian has not edited these. The librarian has opinions, but the librarian has learned to keep them in the margin."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Everything is filed. Nothing is ranked. Please stop asking about the ranking.",
+      "cite": "card catalogue, drawer 2"
+    }
+  ],
+  "related": ["map", "index", "vocabulary"]
+}

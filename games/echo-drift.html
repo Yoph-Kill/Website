@@ -1,3 +1,127 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Echo Drift / Yoph Game</title><link rel="stylesheet" href="../styles.css"></head><body style="--glow:#8d7aff;--hot:#ff6eb4;--acid:#b6ff78"><header class="sitebar wrap"><a class="brand" href="../index.html">yo<span>ph</span></a><span class="signal">game / echo drift</span></header><main class="wrap"><section class="hero"><p class="eyebrow">playable fragment / 01</p><h1>Echo Drift</h1><p class="lede">Move the small signal through the larger signal. Collect the quiet points. The room will respond.</p></section><section class="game-shell"><div><canvas id="game" width="720" height="540" aria-label="Echo Drift game"></canvas><div class="actions"><button class="btn primary" id="start">begin drift</button><button class="btn" id="sound">play a collected echo</button></div></div><aside class="panel"><p class="eyebrow">readout</p><h3>score <span id="score">0</span></h3><p>Arrow keys or WASD move. The sound is an action, never a background.</p><p id="status" class="status">awaiting motion</p></aside></section></main><footer class="wrap"><a href="../pages/portal.html">leave through a portal</a> · <a href="../index.html">threshold</a></footer><script>
-const c=document.querySelector('#game'),x=c.getContext('2d'),scoreEl=document.querySelector('#score'),statusEl=document.querySelector('#status');let running=false,score=0,player={x:360,y:270},orb={x:100,y:100},keys={};let audio=new Audio('../Website Assets/Music/9e51bd15-833e-4490-ae6f-adfabb02a505.mp3');audio.preload='auto';document.addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);document.querySelector('#start').onclick=()=>{running=true;score=0;player={x:360,y:270};statusEl.textContent='drifting';loop()};document.querySelector('#sound').onclick=()=>{audio.currentTime=0;audio.play().catch(()=>{});statusEl.textContent='echo released'};function loop(){if(!running)return;let dx=(keys.arrowright||keys.d?3:0)-(keys.arrowleft||keys.a?3:0),dy=(keys.arrowdown||keys.s?3:0)-(keys.arrowup||keys.w?3:0);player.x=Math.max(15,Math.min(705,player.x+dx));player.y=Math.max(15,Math.min(525,player.y+dy));if(Math.hypot(player.x-orb.x,player.y-orb.y)<20){score++;scoreEl.textContent=score;orb={x:25+Math.random()*670,y:25+Math.random()*490};statusEl.textContent='signal gathered'};x.fillStyle='#070811';x.fillRect(0,0,720,540);x.strokeStyle='rgba(141,122,255,.25)';for(let i=0;i<720;i+=40){x.beginPath();x.moveTo(i,0);x.lineTo(i,540);x.stroke()}for(let i=0;i<540;i+=40){x.beginPath();x.moveTo(0,i);x.lineTo(720,i);x.stroke()}x.fillStyle='#b6ff78';x.shadowBlur=22;x.shadowColor='#b6ff78';x.beginPath();x.arc(orb.x,orb.y,8,0,Math.PI*2);x.fill();x.fillStyle='#ff6eb4';x.shadowColor='#ff6eb4';x.beginPath();x.arc(player.x,player.y,13,0,Math.PI*2);x.fill();x.shadowBlur=0;requestAnimationFrame(loop)}
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Drift / Yoph</title>
+<meta name="description" content="Echo Drift: a playable fragment where you drift a small signal through a grid, collecting quiet points before the timer runs out.">
+<meta name="theme-color" content="#8d7aff">
+<link rel="canonical" href="https://yoph-kill.github.io/Website/games/echo-drift.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Echo Drift">
+<meta property="og:description" content="Echo Drift: a playable fragment where you drift a small signal through a grid, collecting quiet points before the timer runs out.">
+
+<link rel="stylesheet" href="../styles.css">
+<script defer src="../script.js"></script>
+</head>
+<body id="top" class="layout-terminal wing-games tone-orbit" style="--glow:#8d7aff;--hot:#ff6eb4;--acid:#b6ff78">
+<div class="progress" data-progress aria-hidden="true"></div>
+<header class="sitebar wrap">
+<a class="brand" href="../index.html">yo<span>ph</span></a>
+<nav class="sitenav" aria-label="Wings"><a href="../index.html">Thresholds</a><a href="../pages/room-00.html">Rooms</a><a href="../pages/rituals.html">Practices</a><a href="../pages/manifesto.html">Language</a><a href="../pages/suite.html">Instruments</a><a href="../pages/x.html">Signals</a><a href="../games/echo-drift.html" class="active" aria-current="page">Games</a><a href="../weather.html">Outside</a></nav>
+<div class="bar-tools">
+<button class="btn ghost" type="button" data-palette-open>Search <kbd>⌘K</kbd></button>
+</div>
+</header>
+<div class="signalbar wrap">
+<span class="signal">playable fragment / 01</span>
+<span class="crumb">Games</span>
+</div>
+<main class="wrap page-main">
+<section class="hero"><p class="kicker reveal">Games / playable fragment / 01</p><h1 class="reveal">Echo Drift</h1><p class="lede reveal">Move the small signal through the larger signal. Collect the quiet points. The room will respond, slowly, in its own time.</p><div class="actions reveal"><a href="signal-sweep.html" class="btn primary">Another game</a><a href="../index.html" class="btn">Back to the threshold</a></div></section><section class="section reveal"><div class="game-shell"><div><canvas data-drift width="720" height="540" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#070811;touch-action:none"></canvas><div class="actions"><button class="btn primary" type="button" data-drift-start>begin drift</button><button class="btn" type="button" data-drift-sound>play a collected echo</button></div></div><aside class="panel"><p class="eyebrow">readout</p><h3>score <span data-drift-score>0</span></h3><p class="eyebrow">best <span data-drift-best>0</span></p><p>Arrow keys or WASD move. On a touch screen, drag the signal. You have sixty seconds and no enemies, only distance.</p><p class="status" data-drift-status>awaiting motion</p></aside></div></section><section class="prose reveal"><p class="eyebrow">how it works</p><h2>The only antagonist is the size of the room.</h2><p>Echo Drift is a game about collecting quiet points in a grid that does not care whether you succeed. There is a sixty-second timer, a score, and a best score that is stored on this device. There are no enemies, no levels and no narrative. The room is the antagonist and it is a patient one.</p><p>The sound is an action, never a background. Pressing the sound button plays a collected echo. Nothing plays automatically, because a game that makes noise without being asked is a game that has misunderstood the room.</p></section><section class="section reveal"><p class="eyebrow">controls</p><ul class="list"><li><strong>Move.</strong> <span>Arrow keys or WASD. On touch, drag anywhere on the canvas.</span></li><li><strong>Collect.</strong> <span>Touch the bright point. It moves somewhere else immediately, without ceremony.</span></li><li><strong>Stop.</strong> <span>The game stops itself after sixty seconds. There is no pause, because a room does not pause.</span></li></ul></section><blockquote class="quote reveal"><p>The distinction between a game and a signal is provisional.</p><cite>games wing, wall text</cite></blockquote><nav class="pager" aria-label="Wing navigation"><span></span><a class="pager-link next" href="signal-sweep.html"><span class="pager-dir">next →</span><span class="pager-title">Signal Sweep</span></a></nav>
+</main>
+<footer class="footer wrap"><div class="footer-grid"><div><p class="footer-head">Thresholds</p><a href="../index.html">Threshold</a><a href="../pages/portal.html">Portal</a><a href="../pages/hub.html">Hub</a><a href="../pages/constellation.html">Constellation</a><a href="../pages/store.html">Store</a><a href="../pages/library.html">Library</a></div><div><p class="footer-head">Rooms</p><a href="../pages/room-00.html">Room 00</a><a href="../pages/room-01.html">Room 01</a><a href="../pages/room-02.html">Room 02</a><a href="../pages/room-03.html">Room 03</a><a href="../pages/room-04.html">Room 04</a><a href="../pages/room-05.html">Room 05</a></div><div><p class="footer-head">Practices</p><a href="../pages/rituals.html">Rituals</a><a href="../pages/timeline.html">Timeline</a><a href="../pages/daybook.html">Daybook</a><a href="../pages/field-notes.html">Field Notes</a><a href="../pages/logbook.html">Logbook</a><a href="../pages/manual.html">Manual</a></div><div><p class="footer-head">Language</p><a href="../pages/manifesto.html">Non-Manifesto</a><a href="../pages/vocabulary.html">Vocabulary</a><a href="../pages/glossary.html">Glossary</a><a href="../pages/index-of-elsewhere.html">Index of Elsewhere</a><a href="../pages/signal.html">Signal Room</a><a href="../pages/dispatch.html">Dispatch</a></div><div><p class="footer-head">Instruments</p><a href="../pages/suite.html">Suite</a><a href="../pages/yoph-ai.html">Yoph AI</a><a href="../pages/planner.html">Planner</a><a href="../pages/paint.html">Paint</a><a href="../pages/word.html">Word</a><a href="../pages/clock.html">Clock</a></div><div><p class="footer-head">Signals</p><a href="../pages/x.html">X</a><a href="../pages/facebook.html">Facebook</a><a href="../pages/discord.html">Discord</a><a href="../pages/youtube.html">YouTube</a><a href="../pages/suno.html">Suno</a></div><div><p class="footer-head">Games</p><a href="../games/echo-drift.html">Echo Drift</a><a href="../games/signal-sweep.html">Signal Sweep</a><a href="../games/void-clicker.html">Void Clicker</a></div><div><p class="footer-head">Outside</p><a href="../weather.html">Weather</a><a href="../pages/observatory.html">Observatory</a><a href="../pages/almanac.html">Almanac</a><a href="../pages/field-guide.html">Field Guide</a><a href="../pages/letters.html">Letters</a><a href="../pages/guestbook.html">Guestbook</a></div><div><p class="footer-head">Elsewhere</p><a href="../pages/library.html">Library</a><a href="../pages/map.html">Map</a><a href="../pages/guestbook.html">Guestbook</a><a href="../weather.html">Weather</a><a href="../pages/contact.html">Contact</a><button class="linkish" type="button" data-random>another door</button><button class="linkish" type="button" data-shuffle-accent>repaint the room</button></div></div><div class="footer-base"><p>© <span data-year></span> Yoph. Yoph remains serious about the unclear.</p><p>Built from content/pages · <a href="../docs/AUTHORING.md">how this site grows</a></p></div></footer>
+<dialog class="palette" data-palette aria-label="Search Yoph"><form method="dialog" class="palette-form"><label class="sr-only" for="palette-input">Search pages</label><input id="palette-input" type="search" placeholder="Search the site — try “room”, “ritual”, “glossary”" autocomplete="off" data-palette-input><button type="button" class="btn ghost" data-palette-close aria-label="Close search">esc</button></form><ul class="palette-results" data-palette-results></ul><p class="palette-hint">↑ ↓ to move · enter to open · esc to close</p></dialog>
+<script type="application/json" data-site-root>"../"</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+const canvas = document.querySelector('[data-drift]');
+const ctx = canvas.getContext('2d');
+const scoreEl = document.querySelector('[data-drift-score]');
+const bestEl = document.querySelector('[data-drift-best]');
+const statusEl = document.querySelector('[data-drift-status]');
+const startBtn = document.querySelector('[data-drift-start]');
+const soundBtn = document.querySelector('[data-drift-sound]');
+const audio = new Audio('../assets/Music/9e51bd15-833e-4490-ae6f-adfabb02a505.mp3');
+audio.preload = 'auto';
+const keys = {};
+let player = { x: 360, y: 270 };
+let orb = { x: 120, y: 120 };
+let score = 0;
+let running = false;
+let endsAt = 0;
+let best = Number(localStorage.getItem('yoph:drift:best') || 0);
+bestEl.textContent = best;
+
+document.addEventListener('keydown', (event) => { keys[event.key.toLowerCase()] = true; });
+document.addEventListener('keyup', (event) => { keys[event.key.toLowerCase()] = false; });
+
+function point(event) {
+  const box = canvas.getBoundingClientRect();
+  return { x: (event.clientX - box.left) * (canvas.width / box.width), y: (event.clientY - box.top) * (canvas.height / box.height) };
+}
+let drag = false;
+canvas.addEventListener('pointerdown', (event) => { drag = true; const p = point(event); player.x = p.x; player.y = p.y; });
+canvas.addEventListener('pointermove', (event) => { if (!drag) return; const p = point(event); player.x = p.x; player.y = p.y; });
+['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => canvas.addEventListener(t, () => { drag = false; }));
+
+function reset() {
+  score = 0;
+  scoreEl.textContent = '0';
+  player = { x: 360, y: 270 };
+  orb = { x: 100 + Math.random() * 520, y: 80 + Math.random() * 380 };
+  endsAt = performance.now() + 60000;
+  running = true;
+  statusEl.textContent = 'drifting';
+  loop();
+}
+
+function loop() {
+  if (!running) return;
+  const left = Math.max(0, (endsAt - performance.now()) / 1000);
+  const dx = (keys.arrowright || keys.d ? 4 : 0) - (keys.arrowleft || keys.a ? 4 : 0);
+  const dy = (keys.arrowdown || keys.s ? 4 : 0) - (keys.arrowup || keys.w ? 4 : 0);
+  player.x = Math.max(16, Math.min(canvas.width - 16, player.x + dx));
+  player.y = Math.max(16, Math.min(canvas.height - 16, player.y + dy));
+  if (Math.hypot(player.x - orb.x, player.y - orb.y) < 24) {
+    score += 1;
+    scoreEl.textContent = score;
+    orb = { x: 30 + Math.random() * (canvas.width - 60), y: 30 + Math.random() * (canvas.height - 60) };
+    statusEl.textContent = 'signal gathered';
+  }
+  ctx.fillStyle = '#070811';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = 'rgba(141,122,255,.18)';
+  for (let i = 0; i < canvas.width; i += 40) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }
+  for (let i = 0; i < canvas.height; i += 40) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }
+  ctx.fillStyle = '#b6ff78';
+  ctx.shadowBlur = 24;
+  ctx.shadowColor = '#b6ff78';
+  ctx.beginPath(); ctx.arc(orb.x, orb.y, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ff6eb4';
+  ctx.shadowColor = '#ff6eb4';
+  ctx.beginPath(); ctx.arc(player.x, player.y, 13, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#9aa3c9';
+  ctx.font = '15px ui-monospace, monospace';
+  ctx.fillText(Math.ceil(left) + 's', 16, 26);
+  if (left <= 0) {
+    running = false;
+    if (score > best) { best = score; localStorage.setItem('yoph:drift:best', String(best)); bestEl.textContent = best; }
+    statusEl.textContent = 'the room has stopped. score: ' + score + '. press begin to drift again.';
+    return;
+  }
+  requestAnimationFrame(loop);
+}
+
+startBtn.addEventListener('click', reset);
+soundBtn.addEventListener('click', () => { audio.currentTime = 0; audio.play().catch(() => {}); statusEl.textContent = 'echo released'; });
+ctx.fillStyle = '#070811';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.fillStyle = '#9aa3c9';
+ctx.font = '16px ui-monospace, monospace';
+ctx.fillText('press begin drift', 24, 40);
+});
+</script>
+</body>
+</html>

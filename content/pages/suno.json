@@ -1,0 +1,52 @@
+{
+  "slug": "suno",
+  "title": "Yoph On Suno",
+  "short": "Suno",
+  "kicker": "aperture / sound, held",
+  "lede": "Sound belongs in the hands of the moment. The songs are short, strange and made in a building where the hum is always slightly out of tune with itself.",
+  "description": "Yoph on Suno: songs made in a building with a hum, notes on how sound behaves in rooms, and a link to the profile.",
+  "layout": "poster",
+  "wing": "signals",
+  "tone": "tape",
+  "order": 50,
+  "accent": { "glow": "#ff9a61", "hot": "#ff70c8", "acid": "#d3ff8c" },
+  "tags": ["suno", "music", "sound", "audio"],
+  "actions": [
+    { "label": "Listen to the catalogue", "href": "https://suno.com/@yophfreedownload", "primary": true },
+    { "label": "See all signals", "page": "constellation" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "sound notes",
+      "heading": "Every room has a frequency. These are recordings of the ones that agreed to be recorded.",
+      "body": [
+        "The music on Suno is the building’s indoor weather set to sound. Some tracks are the hum with a melody laid over it. Some are the corridor at 1 a.m., which sounds like a room remembering that it used to be a corridor. None of them are about anything in particular, and all of them are about the same thing.",
+        "Sound behaves differently from text. It fills the room it is played in and takes the shape of the furniture. A track that sounds sparse on headphones sounds crowded in a kitchen, which is why the recordings are short and leave gaps. The gaps are for your room."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "the catalogue, annotated",
+      "items": [
+        { "title": "hum, with weather", "text": "The building’s baseline, plus a sky. Best played at a volume where you can still hear the room." },
+        { "title": "corridor at 1 a.m.", "text": "A quality of attention, moving. It has no drums because the corridor does not have footsteps." },
+        { "title": "the small light", "text": "A short piece for the moment a lamp is switched on. It ends before you expect, which is the point." },
+        { "title": "later (as architecture)", "text": "A postponement that becomes a chord progression. The resolution never arrives and is not missed." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Sound belongs in the hands of the moment.",
+      "cite": "sound notes"
+    },
+    {
+      "type": "callout",
+      "title": "on listening in rooms",
+      "body": [
+        "Play these in a room with a window. The outside will leak in and the leak is part of the mix. Headphones are permitted but they remove the weather, and the weather is half the recording."
+      ]
+    }
+  ],
+  "related": ["constellation", "youtube", "signal"]
+}

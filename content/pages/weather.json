@@ -1,0 +1,56 @@
+{
+  "slug": "weather",
+  "path": "weather.html",
+  "title": "What Is The Sky Doing To The Room?",
+  "short": "Weather",
+  "kicker": "weather instrument / now",
+  "lede": "A small weather window powered by Open-Meteo. Name a place or let the browser offer a coordinate. The forecast remains an interpretation, and the interpretation remains yours.",
+  "description": "The Yoph weather instrument: live conditions from Open-Meteo for any city or your current position, with indoor notes and a link to the daybook.",
+  "layout": "split",
+  "wing": "outside",
+  "tone": "orbit",
+  "order": 10,
+  "accent": { "glow": "#55d9ff", "hot": "#b27dff", "acid": "#e5ff78" },
+  "tags": ["weather", "instrument", "sky", "open-meteo"],
+  "actions": [
+    { "label": "Read the daybook", "page": "daybook", "primary": true },
+    { "label": "Open the observatory", "page": "observatory" }
+  ],
+  "blocks": [
+    {
+      "type": "raw",
+      "html": "<section class=\"section reveal\"><div class=\"panel\" style=\"padding:22px\"><form data-weather-form><label for=\"weather-place\">place / city</label><input id=\"weather-place\" data-weather-place placeholder=\"e.g. Reykjavík, Lagos, Osaka\"><div class=\"actions\"><button class=\"btn primary\" type=\"submit\">read the air</button><button class=\"btn\" type=\"button\" data-weather-locate>use my position</button></div></form><p class=\"status\" data-weather-status aria-live=\"polite\">waiting for a place</p><div class=\"cards\" data-weather-result style=\"margin-top:16px\"></div></div></section>"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "how to read it",
+      "heading": "Weather data is approximate, local, and quietly more interesting than its labels.",
+      "body": [
+        "The instrument asks Open-Meteo for the current conditions at a coordinate. It then translates the official weather code into something closer to what the room is actually doing: not “partly cloudy” but “partly unclear.” The translation is not more accurate. It is more honest about being a translation.",
+        "Temperature is the only number here that behaves like a number. Wind is a rumour with a speed attached. Humidity is a fact about the air that the page reports without comment, because the air has not asked for one."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "what the instrument will not do",
+      "items": [
+        { "title": "It will not predict.", "text": "It reads the current moment. Forecasts exist; the instrument has decided that the present is under-served." },
+        { "title": "It will not store your position.", "text": "The coordinate goes to Open-Meteo and nowhere else. Nothing is written down on this side." },
+        { "title": "It will not apologise for the sky.", "text": "Whatever the sky is doing is not the instrument’s fault, and the instrument has made peace with this." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "It is not a forecast. It is the pressure around the forecast.",
+      "cite": "instrument note"
+    },
+    {
+      "type": "callout",
+      "title": "when the sky declines",
+      "body": [
+        "If the request fails, the instrument says so plainly and suggests trying later. This is the correct behaviour for a window: it does not invent a view."
+      ]
+    }
+  ],
+  "script": "const form = document.querySelector('[data-weather-form]');\nconst place = document.querySelector('[data-weather-place]');\nconst status = document.querySelector('[data-weather-status]');\nconst result = document.querySelector('[data-weather-result]');\nconst locate = document.querySelector('[data-weather-locate]');\n\nconst labels = {\n  0: 'clear', 1: 'mostly clear', 2: 'partly unclear', 3: 'overcast', 45: 'fog signal', 48: 'rime fog',\n  51: 'light drizzle', 53: 'drizzle', 55: 'heavy drizzle', 56: 'freezing drizzle', 57: 'freezing drizzle, harder',\n  61: 'rain', 63: 'rain with intent', 65: 'heavy rain', 66: 'freezing rain', 67: 'freezing rain, harder',\n  71: 'snow', 73: 'snow with intent', 75: 'heavy snow', 77: 'snow grains', 80: 'showers', 81: 'showers, stronger',\n  82: 'violent showers', 85: 'snow showers', 86: 'heavy snow showers', 95: 'storm', 96: 'storm with hail', 99: 'storm with more hail'\n};\n\nfunction render(data, name) {\n  const current = data.current;\n  const code = labels[current.weather_code] || 'weather is being vague';\n  result.innerHTML = '<article class=\"card\"><p class=\"eyebrow\">' + name + '</p><h2 style=\"margin:0\">' + Math.round(current.temperature_2m) + '°</h2><p>' + code + '</p></article>' +\n    '<article class=\"card\"><p class=\"eyebrow\">conditions</p><p>wind / ' + Math.round(current.wind_speed_10m) + ' km/h</p><p>humidity / ' + current.relative_humidity_2m + '%</p><p>updated / ' + current.time.replace('T', ' ') + '</p></article>';\n  status.textContent = 'the outside has answered';\n}\n\nasync function fetchWeather(lat, lon, name) {\n  status.textContent = 'listening to the atmosphere';\n  try {\n    const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');\n    if (!res.ok) throw new Error('bad response');\n    render(await res.json(), name);\n  } catch (error) {\n    status.textContent = 'the sky declined the request; try again later';\n  }\n}\n\nform.addEventListener('submit', async (event) => {\n  event.preventDefault();\n  const value = place.value.trim();\n  if (!value) return;\n  status.textContent = 'locating ' + value;\n  try {\n    const res = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(value) + '&count=1&language=en&format=json');\n    const data = await res.json();\n    if (!data.results || !data.results.length) throw new Error('no results');\n    const found = data.results[0];\n    fetchWeather(found.latitude, found.longitude, found.name);\n  } catch (error) {\n    status.textContent = 'that place is currently elsewhere';\n  }\n});\n\nlocate.addEventListener('click', () => {\n  if (!navigator.geolocation) { status.textContent = 'geolocation is unavailable'; return; }\n  status.textContent = 'asking the browser for a coordinate';\n  navigator.geolocation.getCurrentPosition(\n    (position) => fetchWeather(position.coords.latitude, position.coords.longitude, 'your position'),\n    () => { status.textContent = 'position withheld; name a place instead'; }\n  );\n});"
+}

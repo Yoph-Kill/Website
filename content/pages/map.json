@@ -1,0 +1,44 @@
+{
+  "slug": "map",
+  "title": "A Map That Declines To Be Accurate",
+  "short": "Map",
+  "kicker": "atlas / approximate by design",
+  "lede": "A map of the building drawn at the only scale that works: one dot per door, no distances, no guarantee that the dots are in the right place.",
+  "description": "The Yoph atlas: every page drawn as a node, grouped by wing. No distances, no directions, no promises about scale.",
+  "layout": "atlas",
+  "wing": "thresholds",
+  "tone": "zigzag",
+  "order": 60,
+  "accent": { "glow": "#5d8fff", "hot": "#ff6f7a", "acid": "#dfff84" },
+  "tags": ["map", "atlas", "navigation", "index"],
+  "actions": [
+    { "label": "Pick a random door", "page": "portal", "primary": true },
+    { "label": "Read the library instead", "page": "library" }
+  ],
+  "auto": "atlas",
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "cartography, abandoned",
+      "heading": "The map is accurate about one thing: the doors exist.",
+      "body": [
+        "Three cartographers were commissioned. The first drew a floor plan and was asked to leave. The second drew a diagram of relationships and was asked to stay for dinner. The third drew nothing at all, handed over the empty sheet, and was given a permanent office. The third cartographer’s method is the one used here.",
+        "What you see below is a list of doors disguised as a map. Each dot is a page. The grouping is real; the geography is decorative. If you need to go somewhere specific, the library has descriptions. If you need to go somewhere unspecified, the footer has a button for that and it is arguably the most reliable navigation on the site.",
+        "A note on scale: at this scale, every page is the same distance from every other page, which is true of the internet and also true of a building you are standing inside."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "legend",
+      "body": [
+        "Dots with a wing label belong to that wing. Dots without one are mistakes, and there are none. The map does not show the corridor between the store and the archive because the corridor is a rumour maintained by two pages that link to each other."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A map is a promise about distance. This one promises nothing and is therefore trustworthy.",
+      "cite": "the third cartographer"
+    }
+  ],
+  "related": ["library", "constellation", "portal"]
+}

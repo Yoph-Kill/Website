@@ -1,0 +1,46 @@
+{
+  "slug": "endless",
+  "title": "Endless Page",
+  "short": "Endless",
+  "kicker": "corridor / no exit",
+  "lede": "The ending is a format, not a location. This page continues as long as you keep reading, and stops when you stop, which is the only ending it has ever had.",
+  "description": "The endless page: a corridor of paragraphs that keeps adding rooms as you scroll. It has no exit, only a decreasing interest in arriving.",
+  "layout": "editorial",
+  "wing": "practices",
+  "tone": "zigzag",
+  "order": 130,
+  "accent": { "glow": "#5d8fff", "hot": "#ff6f7a", "acid": "#dfff84" },
+  "tags": ["endless", "corridor", "scroll", "infinite"],
+  "actions": [
+    { "label": "Start over at the portal", "page": "portal", "primary": true },
+    { "label": "Go somewhere finite", "page": "library" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "entry 01",
+      "heading": "The corridor begins where the sentence ends.",
+      "body": [
+        "You are in a corridor. It is not a long corridor. It is a corridor that keeps being the same length, which is different and slightly worse. There are doors at regular intervals and each door opens onto a page that looks like this one, which is either a design flaw or the entire design.",
+        "The building has been asked about the endless page and has given the same answer every time: the page ends when you stop reading it. This is technically true of every page. Here it is also literally true, because the page adds a new room each time you reach the bottom, and the new room is always the room you were about to leave.",
+        "Scroll carefully. The corridor is not dangerous. It is only repetitive, and repetition is a form of architecture, and architecture is a form of patience."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "how to leave a corridor",
+      "body": [
+        "You do not leave by walking further. You leave by noticing that the corridor is made of paragraphs and that paragraphs are made by a person, and that the person has left a pager at the bottom of the page. Use the pager. The pager is the exit, and it has been the exit the whole time."
+      ]
+    },
+    {
+      "type": "raw",
+      "html": "<div data-endless class=\"stack\" aria-live=\"polite\"></div>"
+    },
+    {
+      "type": "raw",
+      "html": "<p class=\"eyebrow\" style=\"margin-top:40px\">the corridor continues below</p>"
+    }
+  ],
+  "script": "const pool = [\n  'Entry 02. A room with a chair in it, which is unusual for a corridor. The chair is not thinking. It is waiting for the corridor to end, which is a different activity and takes longer.',\n  'Entry 03. The walls are the colour of a page you meant to read. There is a lamp here that has been left on by somebody who assumed the corridor was a room.',\n  'Entry 04. A door marked LATER. Behind it, another door marked LATER. The corridor has a sense of humour and it is not a good one.',\n  'Entry 05. Somebody has written a sentence on the wall. The sentence is: keep one thought standing. Underneath, in smaller handwriting: which one.',\n  'Entry 06. The corridor widens. This is not progress. The building does this when it is about to make a point.',\n  'Entry 07. A window. Outside, the weather is doing what the daybook said it would. You cannot remember what the daybook said. This is the corridor working correctly.',\n  'Entry 08. The floor is swept in a pattern that is not visible but can be felt through socks. Room 05 has been here. Room 05 is always here.',\n  'Entry 09. The hum. You have been hearing it since entry 01 and have only just noticed, which is the hum’s preferred method of arrival.',\n  'Entry 10. A note pinned to the wall: this is not a test. It is a corridor. The note has been laminated, which suggests somebody expected repeat visits.',\n  'Entry 11. The corridor turns left without warning. You turn left. Nothing changes. The turn was administrative.',\n  'Entry 12. A small table with one object on it: a key. You do not take the key. The corridor notes this and is quietly impressed.',\n  'Entry 13. The end of the corridor is visible. It is a pager. It has been the end of the corridor the whole time, which is either a relief or a disappointment, depending on how you feel about pagers.'\n];\nconst host = document.querySelector('[data-endless]');\nlet i = 0;\nlet loading = false;\nfunction addRoom() {\n  if (i >= pool.length || loading) return;\n  loading = true;\n  const article = document.createElement('article');\n  article.className = 'prose reveal';\n  article.innerHTML = '<p class=\"eyebrow\">' + pool[i].split('.')[0] + '</p><p>' + pool[i].slice(pool[i].indexOf('.') + 2) + '</p>';\n  host.appendChild(article);\n  requestAnimationFrame(() => article.classList.add('visible'));\n  i += 1;\n  loading = false;\n  if (i >= pool.length) {\n    const end = document.createElement('section');\n    end.className = 'section reveal visible';\n    end.innerHTML = '<p class=\"eyebrow\">the corridor ends</p><h2>This is the last room. It was always the last room.</h2><p>The corridor has run out of paragraphs, which is the only way a corridor ever ends. You may go back to the <a href=\"portal.html\">portal</a>, or open the <a href=\"library.html\">library</a>, or sit in <a href=\"room-02.html\">room 02</a> until the feeling passes.</p>';\n    host.appendChild(end);\n  }\n}\nwindow.addEventListener('scroll', () => {\n  const near = window.innerHeight + window.scrollY >= document.body.offsetHeight - 500;\n  if (near) addRoom();\n}, { passive: true });\naddRoom();"
+}

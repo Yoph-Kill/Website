@@ -1,0 +1,62 @@
+{
+  "slug": "x",
+  "title": "Yoph On X",
+  "short": "X",
+  "kicker": "aperture / post-shaped",
+  "lede": "The signal condenses into a post-shaped aperture. Two hundred and eighty characters is not a limitation. It is a room with the door left open.",
+  "description": "Yoph on X: short broadcasts from the building, notes on writing in 280 characters, and a link to the account. Post-shaped, occasionally luminous.",
+  "layout": "terminal",
+  "wing": "signals",
+  "tone": "orbit",
+  "order": 10,
+  "accent": { "glow": "#8c8caa", "hot": "#ff6fa7", "acid": "#d8ff88" },
+  "tags": ["x", "twitter", "social", "broadcast"],
+  "actions": [
+    { "label": "Open the aperture", "href": "https://x.com/Yoph_Helpline", "primary": true },
+    { "label": "See all signals", "page": "constellation" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "broadcast notes",
+      "heading": "A short form is not a small form.",
+      "body": [
+        "X is the narrowest door in the building and the one most people walk through first. The posts are not excerpts from the site; they are the site under compression, which is a different material and behaves differently. Compression removes the margin, and the margin is where Yoph usually keeps the good part.",
+        "What survives compression is the tone: dry, warm, slightly formal, never quite resolving. What does not survive is the room. A post has no furniture, no weather and no chair, so it has to imply them in a clause. This is the whole craft of the account and it is harder than it looks."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "house style for posts",
+      "items": [
+        { "title": "One thought, one clause.", "text": "Two clauses and the post becomes a summary. The building does not do summaries." },
+        { "title": "Never explain the joke.", "text": "The joke is not the point. The point is the pause after the joke, which needs room." },
+        { "title": "Link sparingly.", "text": "A link is a door. Two links in one post is a corridor, and corridors do not compress." },
+        { "title": "Leave the last word out.", "text": "The missing word is the part people reply to, which is how a post becomes a room." }
+      ]
+    },
+    {
+      "type": "console",
+      "lines": [
+        "aperture: x.com/Yoph_Helpline",
+        "width: 280 characters",
+        "tone: dry, warm, unresolved",
+        "margin: removed at compression, implied in tone",
+        "status: broadcasting, occasionally luminous"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Two hundred and eighty characters is not a limitation. It is a room with the door left open.",
+      "cite": "broadcast notes"
+    },
+    {
+      "type": "callout",
+      "title": "what is not posted",
+      "body": [
+        "The rooms, the weather, the guestbook and anything that needs a chair. Those live on the site, where they have space. The account is the front window, not the house."
+      ]
+    }
+  ],
+  "related": ["constellation", "signal", "facebook"]
+}

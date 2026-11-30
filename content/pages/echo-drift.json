@@ -1,0 +1,49 @@
+{
+  "slug": "echo-drift",
+  "path": "games/echo-drift.html",
+  "title": "Echo Drift",
+  "short": "Echo Drift",
+  "kicker": "playable fragment / 01",
+  "lede": "Move the small signal through the larger signal. Collect the quiet points. The room will respond, slowly, in its own time.",
+  "description": "Echo Drift: a playable fragment where you drift a small signal through a grid, collecting quiet points before the timer runs out.",
+  "layout": "terminal",
+  "wing": "games",
+  "tone": "orbit",
+  "order": 10,
+  "accent": { "glow": "#8d7aff", "hot": "#ff6eb4", "acid": "#b6ff78" },
+  "tags": ["game", "echo drift", "arcade", "canvas"],
+  "actions": [
+    { "label": "Another game", "page": "signal-sweep", "primary": true },
+    { "label": "Back to the threshold", "page": "index" }
+  ],
+  "blocks": [
+    {
+      "type": "raw",
+      "html": "<section class=\"section reveal\"><div class=\"game-shell\"><div><canvas data-drift width=\"720\" height=\"540\" style=\"width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#070811;touch-action:none\"></canvas><div class=\"actions\"><button class=\"btn primary\" type=\"button\" data-drift-start>begin drift</button><button class=\"btn\" type=\"button\" data-drift-sound>play a collected echo</button></div></div><aside class=\"panel\"><p class=\"eyebrow\">readout</p><h3>score <span data-drift-score>0</span></h3><p class=\"eyebrow\">best <span data-drift-best>0</span></p><p>Arrow keys or WASD move. On a touch screen, drag the signal. You have sixty seconds and no enemies, only distance.</p><p class=\"status\" data-drift-status>awaiting motion</p></aside></div></section>"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "how it works",
+      "heading": "The only antagonist is the size of the room.",
+      "body": [
+        "Echo Drift is a game about collecting quiet points in a grid that does not care whether you succeed. There is a sixty-second timer, a score, and a best score that is stored on this device. There are no enemies, no levels and no narrative. The room is the antagonist and it is a patient one.",
+        "The sound is an action, never a background. Pressing the sound button plays a collected echo. Nothing plays automatically, because a game that makes noise without being asked is a game that has misunderstood the room."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "controls",
+      "items": [
+        { "title": "Move.", "text": "Arrow keys or WASD. On touch, drag anywhere on the canvas." },
+        { "title": "Collect.", "text": "Touch the bright point. It moves somewhere else immediately, without ceremony." },
+        { "title": "Stop.", "text": "The game stops itself after sixty seconds. There is no pause, because a room does not pause." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The distinction between a game and a signal is provisional.",
+      "cite": "games wing, wall text"
+    }
+  ],
+  "script": "const canvas = document.querySelector('[data-drift]');\nconst ctx = canvas.getContext('2d');\nconst scoreEl = document.querySelector('[data-drift-score]');\nconst bestEl = document.querySelector('[data-drift-best]');\nconst statusEl = document.querySelector('[data-drift-status]');\nconst startBtn = document.querySelector('[data-drift-start]');\nconst soundBtn = document.querySelector('[data-drift-sound]');\nconst audio = new Audio('../assets/Music/9e51bd15-833e-4490-ae6f-adfabb02a505.mp3');\naudio.preload = 'auto';\nconst keys = {};\nlet player = { x: 360, y: 270 };\nlet orb = { x: 120, y: 120 };\nlet score = 0;\nlet running = false;\nlet endsAt = 0;\nlet best = Number(localStorage.getItem('yoph:drift:best') || 0);\nbestEl.textContent = best;\n\ndocument.addEventListener('keydown', (event) => { keys[event.key.toLowerCase()] = true; });\ndocument.addEventListener('keyup', (event) => { keys[event.key.toLowerCase()] = false; });\n\nfunction point(event) {\n  const box = canvas.getBoundingClientRect();\n  return { x: (event.clientX - box.left) * (canvas.width / box.width), y: (event.clientY - box.top) * (canvas.height / box.height) };\n}\nlet drag = false;\ncanvas.addEventListener('pointerdown', (event) => { drag = true; const p = point(event); player.x = p.x; player.y = p.y; });\ncanvas.addEventListener('pointermove', (event) => { if (!drag) return; const p = point(event); player.x = p.x; player.y = p.y; });\n['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => canvas.addEventListener(t, () => { drag = false; }));\n\nfunction reset() {\n  score = 0;\n  scoreEl.textContent = '0';\n  player = { x: 360, y: 270 };\n  orb = { x: 100 + Math.random() * 520, y: 80 + Math.random() * 380 };\n  endsAt = performance.now() + 60000;\n  running = true;\n  statusEl.textContent = 'drifting';\n  loop();\n}\n\nfunction loop() {\n  if (!running) return;\n  const left = Math.max(0, (endsAt - performance.now()) / 1000);\n  const dx = (keys.arrowright || keys.d ? 4 : 0) - (keys.arrowleft || keys.a ? 4 : 0);\n  const dy = (keys.arrowdown || keys.s ? 4 : 0) - (keys.arrowup || keys.w ? 4 : 0);\n  player.x = Math.max(16, Math.min(canvas.width - 16, player.x + dx));\n  player.y = Math.max(16, Math.min(canvas.height - 16, player.y + dy));\n  if (Math.hypot(player.x - orb.x, player.y - orb.y) < 24) {\n    score += 1;\n    scoreEl.textContent = score;\n    orb = { x: 30 + Math.random() * (canvas.width - 60), y: 30 + Math.random() * (canvas.height - 60) };\n    statusEl.textContent = 'signal gathered';\n  }\n  ctx.fillStyle = '#070811';\n  ctx.fillRect(0, 0, canvas.width, canvas.height);\n  ctx.strokeStyle = 'rgba(141,122,255,.18)';\n  for (let i = 0; i < canvas.width; i += 40) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }\n  for (let i = 0; i < canvas.height; i += 40) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }\n  ctx.fillStyle = '#b6ff78';\n  ctx.shadowBlur = 24;\n  ctx.shadowColor = '#b6ff78';\n  ctx.beginPath(); ctx.arc(orb.x, orb.y, 8, 0, Math.PI * 2); ctx.fill();\n  ctx.fillStyle = '#ff6eb4';\n  ctx.shadowColor = '#ff6eb4';\n  ctx.beginPath(); ctx.arc(player.x, player.y, 13, 0, Math.PI * 2); ctx.fill();\n  ctx.shadowBlur = 0;\n  ctx.fillStyle = '#9aa3c9';\n  ctx.font = '15px ui-monospace, monospace';\n  ctx.fillText(Math.ceil(left) + 's', 16, 26);\n  if (left <= 0) {\n    running = false;\n    if (score > best) { best = score; localStorage.setItem('yoph:drift:best', String(best)); bestEl.textContent = best; }\n    statusEl.textContent = 'the room has stopped. score: ' + score + '. press begin to drift again.';\n    return;\n  }\n  requestAnimationFrame(loop);\n}\n\nstartBtn.addEventListener('click', reset);\nsoundBtn.addEventListener('click', () => { audio.currentTime = 0; audio.play().catch(() => {}); statusEl.textContent = 'echo released'; });\nctx.fillStyle = '#070811';\nctx.fillRect(0, 0, canvas.width, canvas.height);\nctx.fillStyle = '#9aa3c9';\nctx.font = '16px ui-monospace, monospace';\nctx.fillText('press begin drift', 24, 40);"
+}

@@ -1,0 +1,212 @@
+{
+  "slug": "index",
+  "path": "index.html",
+  "title": "Yoph is not a place. It is the place after the place.",
+  "short": "Threshold",
+  "kicker": "signal 00 / still forming",
+  "lede": "A shifting collection of rooms, tools, games, weather and other quiet evidence. Nothing is hidden. Everything is slightly elsewhere.",
+  "description": "Yoph is a luminous threshold for curious signals, soft systems and unfinished directions. Rooms, tools, games, weather and a library that keeps growing.",
+  "layout": "editorial",
+  "wing": "thresholds",
+  "tone": "orbit",
+  "order": 0,
+  "accent": {
+    "glow": "#8d7aff",
+    "hot": "#ff6eb4",
+    "acid": "#b6ff78"
+  },
+  "tags": [
+    "home",
+    "threshold",
+    "index"
+  ],
+  "actions": [
+    {
+      "label": "Enter the library",
+      "page": "library",
+      "primary": true
+    },
+    {
+      "label": "Follow an unmarked door",
+      "page": "portal"
+    }
+  ],
+  "feature": {
+    "src": "assets/Profile-Hero.png",
+    "caption": "profile / found surface",
+    "eyebrow": "the resident image",
+    "title": "A face that arrived before the room was finished",
+    "text": "This portrait has been on the wall longer than the wall. It does not represent anybody, and it is not a mascot. It is closer to a coat hook: something the building hangs its mood on when visitors are expected.",
+    "alt": "Yoph profile artwork"
+  },
+  "blocks": [
+    {
+      "type": "stats",
+      "items": [
+        {
+          "value": "{{pages}}",
+          "label": "pages and counting"
+        },
+        {
+          "value": "8",
+          "label": "wings of the building"
+        },
+        {
+          "value": "0",
+          "label": "things for sale"
+        },
+        {
+          "value": "∞",
+          "label": "doors marked “later”"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "orientation / read this first",
+      "heading": "The building is not finished, and that is the point.",
+      "body": [
+        "Yoph began as a single page with a paragraph on it. The paragraph did not explain anything, and the page did not apologise. Something about that combination proved durable, so the page grew a hallway, the hallway grew rooms, and the rooms started keeping notes about each other.",
+        "Today Yoph is a small building with eight wings: thresholds that admit you, six handmade rooms, a shelf of practices, a dictionary of its own vocabulary, a suite of instruments, a broadcast tower of social apertures, three playable fragments, and a window facing the weather. Each page is written by hand. None of them are placeholders. If a page looks empty, it is because emptiness has been arranged deliberately, and you should assume there is a note about it somewhere.",
+        "You are welcome to wander. Nothing here tracks you, nothing here asks for an account, and nothing here will sell you the thing it just described. The only cost of entry is attention, which is charged at a rate nobody has been able to measure."
+      ]
+    },
+    {
+      "type": "cards",
+      "eyebrow": "choose a wing",
+      "heading": "Eight directions, none of them correct",
+      "items": [
+        {
+          "eyebrow": "01 / thresholds",
+          "title": "Doors, hubs, indexes",
+          "text": "The portal refuses a map. The hub is not central, merely well lit. The library knows where everything is and refuses to rank it.",
+          "link": {
+            "page": "portal",
+            "label": "step through →"
+          }
+        },
+        {
+          "eyebrow": "02 / rooms",
+          "title": "Six handmade interiors",
+          "text": "A chair that thinks, a plant that listens, a shelf of books that have not been written. Each room holds one idea it will not put down.",
+          "link": {
+            "page": "room-00",
+            "label": "knock →"
+          }
+        },
+        {
+          "eyebrow": "03 / practices",
+          "title": "Rituals and notebooks",
+          "text": "Small procedures for large-ish feelings. Field notes, a logbook, a daybook of minor weather, and a timeline with the dates politely declined.",
+          "link": {
+            "page": "rituals",
+            "label": "begin a ritual →"
+          }
+        },
+        {
+          "eyebrow": "04 / language",
+          "title": "Words Yoph invented",
+          "text": "A non-manifesto, a vocabulary, a glossary of nearness, and a page of patterns that are visible whether or not you recognise them.",
+          "link": {
+            "page": "vocabulary",
+            "label": "learn a word →"
+          }
+        },
+        {
+          "eyebrow": "05 / instruments",
+          "title": "The suite",
+          "text": "A planner for unfixed things, a surface study, a word processor with opinions, and an AI lantern that answers in gradients.",
+          "link": {
+            "page": "suite",
+            "label": "open the bench →"
+          }
+        },
+        {
+          "eyebrow": "06 / signals",
+          "title": "Where the signal goes",
+          "text": "X, Facebook, Discord, YouTube, Suno. Five apertures in the wall, each with a different temperature and the same underlying hum.",
+          "link": {
+            "page": "constellation",
+            "label": "tune in →"
+          }
+        },
+        {
+          "eyebrow": "07 / games",
+          "title": "Playable fragments",
+          "text": "Echo Drift, Signal Sweep and Void Clicker. The distinction between a game and a signal is provisional and has never been tested.",
+          "link": {
+            "page": "echo-drift",
+            "label": "press a surface →"
+          }
+        },
+        {
+          "eyebrow": "08 / outside",
+          "title": "Weather and sky",
+          "text": "A live instrument pointed at the atmosphere, plus an observatory for stars that are mostly administrative.",
+          "link": {
+            "page": "weather",
+            "label": "measure the air →"
+          }
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "It is not x. It is the interval in which x becomes visible.",
+      "cite": "the margin, repeatedly"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "how to move through a building like this",
+      "heading": "Wander, do not tour.",
+      "body": [
+        "There is no recommended route. The footer offers a random door, and the search field — the small button in the corner, or ⌘K if you are the sort of person who reaches for it — will take you anywhere by name. Both methods are considered professional here.",
+        "If you would rather have a plan: start with the rooms, because they are the oldest part of the building and the least interested in being useful. Then read the non-manifesto, which explains nothing but sets a tone you can carry into the rest of the site. Finish at the library, which lists everything and judges none of it.",
+        "Pages are added regularly. When one appears, it is not announced. It is simply there, the way a chair is there, and you may sit in it or not."
+      ]
+    },
+    {
+      "type": "tiles",
+      "eyebrow": "three objects currently in the building",
+      "items": [
+        {
+          "title": "the transit object",
+          "text": "A bus that goes somewhere adjacent. Route unknown, view guaranteed.",
+          "image": "assets/YophGoogleBusImage.png"
+        },
+        {
+          "title": "the badge",
+          "text": "Wear it inwardly. Keep it near a decision.",
+          "image": "assets/Badge.png"
+        },
+        {
+          "title": "the afterimage",
+          "text": "What the first portrait remembers after the room changes colour.",
+          "image": "assets/Ai-Profile-Hero2.png",
+          "wide": true
+        }
+      ]
+    },
+    {
+      "type": "links",
+      "eyebrow": "if you only read three pages",
+      "items": [
+        {
+          "page": "manifesto",
+          "label": "The Yoph Non-Manifesto",
+          "note": "four paragraphs that decline to be a statement"
+        },
+        {
+          "page": "room-02",
+          "label": "Room 02",
+          "note": "there is a chair, but the chair is thinking"
+        },
+        {
+          "page": "library",
+          "label": "The Library",
+          "note": "every page in the building, listed without ranking"
+        }
+      ]
+    }
+  ]
+}

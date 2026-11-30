@@ -1,0 +1,62 @@
+{
+  "slug": "gallery",
+  "title": "Gallery Of Unfinished Light",
+  "short": "Gallery",
+  "kicker": "exhibit / unfinished",
+  "lede": "Every image here is a window that forgot its subject. The gallery has four walls, one resident portrait and a policy of not explaining the artwork.",
+  "description": "The Yoph gallery of unfinished light: the resident portraits, the moving study, and a wall of images that arrived before their rooms were finished.",
+  "layout": "gallery",
+  "wing": "thresholds",
+  "tone": "zigzag",
+  "order": 80,
+  "accent": { "glow": "#e581ff", "hot": "#6bcdff", "acid": "#e4ff91" },
+  "tags": ["gallery", "images", "portraits", "exhibit"],
+  "actions": [
+    { "label": "Meet the afterimage", "page": "afterimage", "primary": true },
+    { "label": "Paint your own", "page": "paint" }
+  ],
+  "feature": {
+    "src": "assets/Profile-Hero.png",
+    "caption": "portrait / found surface",
+    "eyebrow": "the resident portrait",
+    "title": "A face for the unfinished light",
+    "text": "This image was placed here because it looked like it had already visited three other pages. It declined to explain where it was going next. The gallery has stopped asking and has started leaving the light on for it.",
+    "alt": "Yoph profile portrait"
+  },
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "wall text",
+      "heading": "The gallery does not have a theme. It has a temperature.",
+      "body": [
+        "Four images, one of them moving, none of them captioned in the usual way. The captions describe what the image is doing rather than what it depicts, because what it depicts has never been entirely clear and the gallery has decided not to make a problem of it.",
+        "Visitors are welcome to stand in front of any of them for as long as they like. There is no audio guide. There is no gift shop, although the store is two doors down and will pretend not to be related."
+      ]
+    },
+    {
+      "type": "tiles",
+      "eyebrow": "the wall",
+      "heading": "Four windows, one of them breathing",
+      "items": [
+        { "title": "portrait / found surface", "text": "The resident image. Arrived before the wall.", "image": "assets/Profile-Hero.png" },
+        { "title": "afterimage / retained signal", "text": "What the first remembers after the colour changes.", "image": "assets/Ai-Profile-Hero2.png" },
+        { "title": "synthetic portrait / 01", "text": "The lantern, wearing a face for the day.", "image": "assets/Ai-Profile-Hero1.png" },
+        { "title": "moving study / colour behaving", "text": "A loop of a decision being made and regretted.", "image": "assets/yoph-ai-preview-image.gif" },
+        { "title": "official-ish mark / inventory", "text": "Not an artwork. Included because it insisted.", "image": "assets/Badge.png", "wide": true }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Every image is a window that forgot its subject.",
+      "cite": "gallery, wall text"
+    },
+    {
+      "type": "callout",
+      "title": "on looking longer",
+      "body": [
+        "The recommended viewing time is ninety seconds per image. Most visitors manage twelve. The difference between twelve and ninety is the entire exhibition, and the gallery has made peace with the fact that most people will not see it."
+      ]
+    }
+  ],
+  "related": ["afterimage", "paint", "store"]
+}

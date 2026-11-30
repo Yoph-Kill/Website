@@ -1,0 +1,54 @@
+{
+  "slug": "patterns",
+  "title": "Pattern Recognition",
+  "short": "Patterns",
+  "kicker": "patterns / visible, optional",
+  "lede": "The pattern is visible. Recognition is optional. This page lists the shapes that recur in the building, in the hope that naming them makes them easier to leave alone.",
+  "description": "Yoph pattern recognition: seven recurring shapes in the building, from the side entrance to the unfinished sentence, with notes on when each one is doing real work.",
+  "layout": "dossier",
+  "wing": "practices",
+  "tone": "sticker",
+  "order": 80,
+  "accent": { "glow": "#728bff", "hot": "#f07bd1", "acid": "#a4ffdb" },
+  "tags": ["patterns", "design", "recurrence", "structure"],
+  "actions": [
+    { "label": "Read the blueprint", "page": "blueprint", "primary": true },
+    { "label": "Check the vocabulary", "page": "vocabulary" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "seven shapes",
+      "heading": "A pattern is a promise the building keeps by accident.",
+      "body": [
+        "Every place has patterns it did not intend. Yoph’s are unusually consistent because the building was made by one hand and then maintained by a small number of people who kept agreeing with it. The seven below are the ones that appear often enough to be structural rather than stylistic.",
+        "None of them are rules. A rule is a pattern that has been given authority. These are just shapes that keep turning up, like a word you notice once and then cannot stop noticing."
+      ]
+    },
+    {
+      "type": "records",
+      "items": [
+        { "label": "pattern 01", "title": "The side entrance", "text": "Yoph prefers the entrance that looks like a mistake. Pages that begin with a detour feel more like the building than pages that begin at the beginning. When a page starts with a definition, it is usually about to become a manual." },
+        { "label": "pattern 02", "title": "The unfinished sentence", "text": "A sentence that declines to resolve keeps the reader in the room. Used once per page it is a doorway. Used four times it is a tic. The building is aware of the ratio and occasionally exceeds it." },
+        { "label": "pattern 03", "title": "The object with an opinion", "text": "Chairs, plants, shelves and lamps all have views. Furniture is the building’s preferred narrator because it cannot be wrong about anything." },
+        { "label": "pattern 04", "title": "The temperature change", "text": "Every long page changes temperature roughly two-thirds of the way down. The change is usually a shift from explanation to evidence. If a page never changes temperature, it is a list." },
+        { "label": "pattern 05", "title": "The refusal to sell", "text": "The store, the suite and the games all describe themselves as available and none of them take payment. This is not a comment on commerce. It is a way of keeping the shelves honest." },
+        { "label": "pattern 06", "title": "The margin", "text": "The most durable material sits beside the main text: notes, callouts, parentheticals. Yoph treats the margin as the load-bearing wall and the body text as the decoration." },
+        { "label": "pattern 07", "title": "The return", "text": "Every wing ends by sending you somewhere you have already been, slightly changed. The building does not believe in exits. It believes in revisions." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The pattern is visible. Recognition is optional.",
+      "cite": "wall text, near the archive"
+    },
+    {
+      "type": "callout",
+      "title": "using patterns without breaking them",
+      "body": [
+        "If you add a page, you will probably use two or three of these without meaning to. That is fine. The building asks only that you do not use all seven at once, because a page that does everything is a page that has stopped being a place and become a brochure."
+      ]
+    }
+  ],
+  "related": ["blueprint", "vocabulary", "glossary"]
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "field-notes",
+  "title": "Field Notes / Soft Evidence",
+  "short": "Field Notes",
+  "kicker": "notebook / evidence, soft",
+  "lede": "Observations from the edge of a thing that declines to be named. Collected in the building, transcribed badly, filed under conditions rather than subjects.",
+  "description": "Yoph field notes: timestamped observations of soft evidence, small instruments for distance, and the part of a page that would not archive.",
+  "layout": "notebook",
+  "wing": "practices",
+  "tone": "confetti",
+  "order": 40,
+  "accent": { "glow": "#54d5c2", "hot": "#ff906b", "acid": "#e9ff91" },
+  "tags": ["field notes", "observation", "evidence", "notebook"],
+  "actions": [
+    { "label": "Open the logbook", "page": "logbook", "primary": true },
+    { "label": "Compare the glossary", "page": "glossary" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "09:14 / first observation",
+      "heading": "The arrangement looked accidental.",
+      "body": [
+        "There was no central object, only a series of things refusing to be background. A word. A gap. A button with no appetite for being pressed. I wrote it down before the feeling could become useful, because usefulness arrives early and ruins the evidence.",
+        "The notes in this wing are not research. They are the residue of paying attention in a building that rewards it inconsistently. Each entry was made on site, in the room it describes, usually while standing up. The handwriting in the original is worse than the transcription."
+      ]
+    },
+    {
+      "type": "timeline",
+      "items": [
+        { "label": "13:02 / correction", "title": "Do not call it a system yet.", "text": "The page is not asking to be understood all at once. Let one sentence remain unresolved. The unresolved sentence is doing most of the work." },
+        { "label": "16:40 / instrument", "title": "A small instrument for distance.", "text": "Two links and a pause. Measured the gap between the store and the archive at three clicks and one hesitation. The hesitation is the load-bearing part." },
+        { "label": "19:15 / texture", "title": "The page changed temperature.", "text": "It happened when the footer came into view. The footer is where the building stops performing and starts tidying up. This is the most honest part of any page." },
+        { "label": "22:48 / final mark", "title": "Still here, changed slightly.", "text": "Yoph does not conclude. It leaves a mark in the margin and points toward weather, distance, or another room." }
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "method note",
+      "body": [
+        "Observations are recorded in the order they arrived, not the order they make sense in. If two notes contradict each other, both are kept. The contradiction is usually the finding."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The useful meaning is likely to appear beside the words, not inside them.",
+      "cite": "field note 04"
+    }
+  ],
+  "related": ["logbook", "daybook", "patterns"]
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "room-00",
+  "title": "The Room Before The Room",
+  "short": "Room 00",
+  "kicker": "handmade room / 00",
+  "lede": "An antechamber with a bench, a coat hook and a door that opens inward. Nothing happens here on purpose, which is why so much of it happens.",
+  "description": "Room 00 of Yoph: the antechamber before the building proper. A bench, a coat hook, a door that opens inward, and a small light you can switch on.",
+  "layout": "editorial",
+  "wing": "rooms",
+  "tone": "tape",
+  "order": 10,
+  "accent": { "glow": "#9c85ff", "hot": "#ff7f62", "acid": "#d5ff78" },
+  "tags": ["room", "antechamber", "bench", "door"],
+  "actions": [
+    { "label": "Sit on the bench", "page": "room-01", "primary": true },
+    { "label": "Read the building manual", "page": "manual" }
+  ],
+  "blocks": [
+    {
+      "type": "raw",
+      "html": "<div class=\"actions reveal\"><button class=\"btn primary\" type=\"button\" data-room-light>turn on the small light</button><a class=\"btn\" href=\"room-01.html\">go one room deeper</a></div><p class=\"status\" data-room-status data-on=\"the bench has remembered someone\" data-off=\"the lamp is considering it\">the lamp is considering it</p>"
+    },
+    {
+      "type": "room",
+      "scene": "door",
+      "label": "An antechamber with a bench, a coat hook and a door that opens inward",
+      "note": "the door says: keep your shoes on, the floor is only half finished"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "inventory",
+      "heading": "What is in the room before the room",
+      "body": [
+        "A bench with a slight dip in the middle, worn by nobody in particular. A coat hook shaped like a question mark, installed by someone who thought it was a comma. A door that opens inward, which is unusual for a door and inconvenient for a room, and which the building insists on because it prefers arrivals to feel like the room is letting you in rather than the world pushing you through.",
+        "There is also a small light. The light is not necessary. The ceiling has a perfectly good fixture and the window does its job between ten and four. The small light exists because a room with a switch is a room you can change, and a room you can change is a room you might stay in.",
+        "This is the first room of the handmade wing, which means it is the room that has to explain the wing without explaining anything. Its method is to be extremely ordinary for a while and then, without warning, be a place you remember."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "instructions for the antechamber",
+      "items": [
+        { "title": "Leave something at the door.", "text": "Not a bag. A thought you were carrying when you arrived. The bench will hold it. The bench has held worse." },
+        { "title": "Do not read the coat hook.", "text": "It is a hook. The shape is a coincidence. The coincidence has been investigated and the investigation has been discontinued." },
+        { "title": "Use the small light sparingly.", "text": "It is a mood switch, not a reading lamp. If you need to read, the room next door has a plant and better furniture." },
+        { "title": "Exit through the next room.", "text": "The door behind you has stopped being a door. This is normal. The building does this when it thinks you are ready to move on." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The room before the room is where the room decides whether to be a room.",
+      "cite": "handwritten, above the bench"
+    },
+    {
+      "type": "callout",
+      "title": "a note on the light",
+      "body": [
+        "Visitors who switch the light on and then switch it off again report the room feels slightly larger on the second visit. The building has measured this. The room is, in fact, exactly the same size. The feeling is accurate anyway."
+      ]
+    }
+  ],
+  "related": ["room-01", "portal", "rituals"]
+}

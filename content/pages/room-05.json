@@ -1,0 +1,56 @@
+{
+  "slug": "room-05",
+  "title": "An Empty Room With Exceptional Timing",
+  "short": "Room 05",
+  "kicker": "handmade room / 05",
+  "lede": "The last handmade room, and the only one that is empty on purpose. It has a mirror, a window and a sense of timing that visitors describe as unsettling and then, later, accurate.",
+  "description": "Room 05 of Yoph: the empty room with a mirror and exceptional timing. The last of the handmade rooms, and the one most likely to be remembered.",
+  "layout": "split",
+  "wing": "rooms",
+  "tone": "bubble",
+  "order": 60,
+  "accent": { "glow": "#6fe0cc", "hot": "#b77aff", "acid": "#f0ff7e" },
+  "tags": ["room", "mirror", "empty", "timing"],
+  "actions": [
+    { "label": "Look into the mirror", "page": "mirror", "primary": true },
+    { "label": "Leave the wing", "page": "rituals" }
+  ],
+  "blocks": [
+    {
+      "type": "raw",
+      "html": "<div class=\"actions reveal\"><button class=\"btn primary\" type=\"button\" data-room-light>turn on the small light</button><a class=\"btn\" href=\"room-00.html\">return to room 00</a></div><p class=\"status\" data-room-status data-on=\"the room has decided you were on time\" data-off=\"the room is waiting for the right moment\">the room is waiting for the right moment</p>"
+    },
+    {
+      "type": "room",
+      "scene": "mirror",
+      "label": "An empty room with a mirror and a window",
+      "note": "the room says: you arrived at the correct moment, though there is no proof"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the last room",
+      "heading": "Emptiness, arranged with care.",
+      "body": [
+        "Room 05 is empty. Not stripped, not abandoned — arranged. The mirror is angled four degrees off the wall. The window is open by exactly the width of a hand. The floor has been swept in a pattern that is not visible but can be felt through socks. Every decision in this room was made by someone who then left, and the room has been maintaining those decisions ever since.",
+        "The timing is the part people remember. Enter at the wrong moment and the room is simply a room. Enter at the right moment and the light from the window lands on the mirror in a way that makes the corridor behind you look longer than it is. Visitors have tried to predict the moment. The room has been patient with them. The moment is not on a schedule; it is on a mood.",
+        "This is the end of the handmade wing. Beyond the door is the rest of the building, which is louder and more useful and less honest. The room recommends leaving through the rituals, which are the closest thing Yoph has to a handshake."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "what is not in the room",
+      "items": [
+        { "title": "Furniture.", "text": "None. The room tried a chair once and reported that the chair made the emptiness look accidental." },
+        { "title": "A clock.", "text": "Time is handled by the light. The light is not accurate but it is never late." },
+        { "title": "An explanation.", "text": "The room has one. It keeps it in the wall. Visitors who find the wall are asked to put it back." },
+        { "title": "You, eventually.", "text": "The room is empty for a reason, and the reason is not you. This is meant kindly." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "You arrived at the correct moment. There is no proof. There is only the unusual feeling that the room expected a little less of you.",
+      "cite": "room 05, after the light moves"
+    }
+  ],
+  "related": ["mirror", "rituals", "room-04"]
+}

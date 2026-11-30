@@ -1,0 +1,48 @@
+{
+  "slug": "word",
+  "title": "Yoph Word",
+  "short": "Word",
+  "kicker": "instrument / text, unfurnished",
+  "lede": "A text editor with a word count and opinions about sentences. It will not autocomplete you, suggest a tone, or offer to rewrite anything. It will count, and it will remember, on this device only.",
+  "description": "Yoph Word: a local text editor with word, character and sentence counts, plus a single save slot on this device. No accounts, no autocomplete, no suggestions.",
+  "layout": "atelier",
+  "wing": "instruments",
+  "tone": "bubble",
+  "order": 50,
+  "accent": { "glow": "#789cff", "hot": "#ff8d73", "acid": "#ddff8e" },
+  "tags": ["word", "editor", "writing", "local"],
+  "actions": [
+    { "label": "Back to the bench", "page": "suite", "primary": true },
+    { "label": "Read the field notes", "page": "field-notes" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "editor notes",
+      "heading": "Words become stranger when they are given room.",
+      "body": [
+        "This editor exists because every other editor kept interrupting. A squiggle under a name. A suggestion in grey. A panel offering to improve the paragraph you had just decided to keep. Yoph Word does none of that. It gives you a page, a count and a save slot, and it waits.",
+        "The counts are deliberately blunt. Words, characters, sentences. No readability score, no tone analysis, no estimate of how long a reader will stay. A sentence count is useful because it tells you whether you are writing or listing. The other numbers are there to be ignored in a specific order."
+      ]
+    },
+    {
+      "type": "raw",
+      "html": "<section class=\"section reveal\"><div class=\"panel\" style=\"padding:16px\"><label for=\"word-editor\" style=\"margin-top:0\">the page</label><textarea id=\"word-editor\" data-word-text rows=\"12\" placeholder=\"Begin anywhere. The editor will not help.\" style=\"min-height:280px;line-height:1.7\"></textarea><div class=\"actions\"><button class=\"btn primary\" type=\"button\" data-word-save>save to this device</button><button class=\"btn\" type=\"button\" data-word-load>restore the save</button><button class=\"btn ghost\" type=\"button\" data-word-clear>blank the page</button></div><p class=\"status\" data-word-status>nothing has been written yet</p><p class=\"eyebrow\" data-word-counts>0 words · 0 characters · 0 sentences</p></div></section>"
+    },
+    {
+      "type": "list",
+      "eyebrow": "opinions about sentences",
+      "items": [
+        { "title": "One idea per sentence.", "text": "Not a rule. A way of keeping the sentence count honest. If the count climbs faster than the idea, you are listing." },
+        { "title": "Leave one sentence unfinished.", "text": "The editor will not mark it. The unfinished sentence is doing work that the finished ones cannot." },
+        { "title": "Read it aloud before saving.", "text": "If you would not say it to a person in a room, the page will not sound like a room either." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "It will count, and it will remember, on this device only.",
+      "cite": "editor notes"
+    }
+  ],
+  "script": "const editor = document.querySelector('[data-word-text]');\nconst counts = document.querySelector('[data-word-counts]');\nconst status = document.querySelector('[data-word-status]');\nconst KEY = 'word:draft';\n\nfunction count() {\n  const text = editor.value;\n  const words = text.trim() ? text.trim().split(/\\s+/).length : 0;\n  const chars = text.length;\n  const sentences = text.trim() ? (text.match(/[.!?]+(\\s|$)/g) || []).length : 0;\n  counts.textContent = words + ' words · ' + chars + ' characters · ' + sentences + ' sentences';\n}\n\neditor.addEventListener('input', count);\n\ndocument.querySelector('[data-word-save]').addEventListener('click', () => {\n  window.yoph.store.write(KEY, editor.value);\n  status.textContent = 'saved to this device at ' + new Date().toLocaleTimeString();\n});\n\ndocument.querySelector('[data-word-load]').addEventListener('click', () => {\n  const saved = window.yoph.store.read(KEY, null);\n  if (saved === null) { status.textContent = 'there is no save on this device'; return; }\n  editor.value = saved;\n  count();\n  status.textContent = 'restored';\n});\n\ndocument.querySelector('[data-word-clear]').addEventListener('click', () => {\n  editor.value = '';\n  count();\n  status.textContent = 'the page is blank, which it prefers';\n});\n\nconst saved = window.yoph.store.read(KEY, null);\nif (saved) { editor.value = saved; status.textContent = 'a draft was found on this device'; }\ncount();"
+}

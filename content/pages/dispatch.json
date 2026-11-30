@@ -1,0 +1,52 @@
+{
+  "slug": "dispatch",
+  "title": "Dispatch / No Destination",
+  "short": "Dispatch",
+  "kicker": "package / in transit",
+  "lede": "A package moves through a room you cannot enter. The dispatch desk tracks it anyway, because tracking is the only part of the process that anyone can do from here.",
+  "description": "The Yoph dispatch desk: a package with no destination, tracked through rooms you cannot enter, with a shipping log and a note about what is actually inside.",
+  "layout": "notebook",
+  "wing": "language",
+  "tone": "bubble",
+  "order": 60,
+  "accent": { "glow": "#ff6e6e", "hot": "#8f9bff", "acid": "#f3ed83" },
+  "tags": ["dispatch", "package", "transit", "tracking"],
+  "actions": [
+    { "label": "Trace it to the store", "page": "store", "primary": true },
+    { "label": "Check the timeline", "page": "timeline" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "09:14 / shipment opened",
+      "heading": "The package has no destination, which is not the same as being lost.",
+      "body": [
+        "Dispatch received the package on a Tuesday, from a courier who declined to give a name and asked, reasonably, whether the building had a back entrance. It did. It still does. The courier used it and has not been seen since, which the desk records as a successful delivery.",
+        "The package is small, light and addressed to nobody. It has been moving through the building ever since: room 01, then the corridor, then briefly the archive, then back. The desk tracks it with a pencil. The pencil is more reliable than the system, which is a sentence the desk has asked us to include verbatim."
+      ]
+    },
+    {
+      "type": "timeline",
+      "items": [
+        { "label": "tuesday", "title": "Received at the side entrance.", "text": "No name, no signature, no declared value. The courier said “adjacent” and left. The desk wrote it down and has been thinking about it since." },
+        { "label": "wednesday", "title": "Moved to room 01.", "text": "Placed on the clean table beside the arrangement. The plant leaned toward it. This has been logged as the first confirmed interaction." },
+        { "label": "thursday", "title": "Missing for four hours.", "text": "Found in the corridor, which is longer on the way out. The package had not aged. The pencil had." },
+        { "label": "friday", "title": "Briefly in the archive.", "text": "The archivist signed for it, then unsigned for it, then asked that the entry be removed. The desk kept the entry and the request." },
+        { "label": "saturday", "title": "Back at the desk.", "text": "Unopened. Still addressed to nobody. The desk has decided this is the correct state for a package in a building with no destination." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Tracking is the only part of the process that anyone can do from here.",
+      "cite": "dispatch desk, pencil note"
+    },
+    {
+      "type": "callout",
+      "title": "what is inside",
+      "body": [
+        "The desk has not opened the package. It has, however, weighed it against a similar box containing a single idea, and the weights were indistinguishable. This is offered as evidence, not as an answer."
+      ]
+    }
+  ],
+  "related": ["store", "timeline", "archive"]
+}

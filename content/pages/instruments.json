@@ -1,0 +1,58 @@
+{
+  "slug": "instruments",
+  "title": "Workbench Inventory",
+  "short": "Instruments",
+  "kicker": "inventory / hand tools",
+  "lede": "Everything on the bench, listed with an honest note about whether it is local, external or theoretical. The theoretical ones are the most popular and the least available.",
+  "description": "The Yoph workbench inventory: every instrument in the suite with its location, status and a note about what it is actually for.",
+  "layout": "atelier",
+  "wing": "instruments",
+  "tone": "confetti",
+  "order": 70,
+  "accent": { "glow": "#ffb35c", "hot": "#8f9bff", "acid": "#c9ff8c" },
+  "tags": ["instruments", "inventory", "tools", "bench"],
+  "actions": [
+    { "label": "Open the planner", "page": "planner", "primary": true },
+    { "label": "Read the blueprint", "page": "blueprint" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "bench note",
+      "heading": "A workbench is a shelf that has been asked to be useful.",
+      "body": [
+        "This inventory exists because the suite grew faster than its index. Tools were added, moved, renamed and occasionally retired to the archive, and at some point the bench needed a label on every drawer. The labels are below.",
+        "Local tools run entirely in your browser and store nothing anywhere else. External tools live in the original Google Sites suite and are maintained separately, which means they have their own weather. Theoretical tools have been designed, argued about and left on the bench as a shape, which is a valid state for an instrument."
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "inventory",
+      "head": ["Instrument", "Location", "Status", "Purpose"],
+      "rows": [
+        ["Planner for unfixed things", "local", "working", "separate a task from an intention"],
+        ["Paint / surface study", "local", "working", "make a mark without saving it"],
+        ["Yoph Word", "local", "working", "write and count, without autocomplete"],
+        ["The clock", "local", "working", "tell the time, twice"],
+        ["Yoph AI", "external", "working, elsewhere", "illuminate the next three feet"],
+        ["Suite home (original)", "external", "working, older", "the first workbench"],
+        ["Soft machine", "theoretical", "designed", "produce clarity per hour"],
+        ["Undo button", "missing", "on purpose", "not available"],
+        ["Scheduler for fixed things", "missing", "on purpose", "use a calendar"]
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Every bench has one tool that exists because it is beautiful and not because it works.",
+      "cite": "bench note"
+    },
+    {
+      "type": "callout",
+      "title": "missing tools",
+      "body": [
+        "There is no undo, no account, no sync and no export. These are not oversights. A tool that cannot undo is a tool you use carefully, and careful use is the only feature the bench has ever really offered."
+      ]
+    }
+  ],
+  "related": ["suite", "planner", "blueprint"]
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "manifesto",
+  "title": "The Yoph Non-Manifesto",
+  "short": "Non-Manifesto",
+  "kicker": "statement / declined",
+  "lede": "It is not a statement. It is the afterimage of a statement. Six positions that have been carefully arranged so that none of them can be used as a slogan.",
+  "description": "The Yoph non-manifesto: six positions on attention, usefulness and the interval, written to be read once and quoted badly.",
+  "layout": "editorial",
+  "wing": "language",
+  "tone": "sticker",
+  "order": 10,
+  "accent": { "glow": "#c27dff", "hot": "#6df1ff", "acid": "#e5ff83" },
+  "tags": ["manifesto", "statement", "principles", "tone"],
+  "actions": [
+    { "label": "Learn a word instead", "page": "vocabulary", "primary": true },
+    { "label": "See the patterns", "page": "patterns" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "preamble",
+      "heading": "A manifesto is a list that has stopped listening.",
+      "body": [
+        "Yoph has been asked for a manifesto eleven times. Each time the answer has been a longer sentence, which is a symptom. This page is the shortest version that still refuses to be a slogan: six positions, arranged in the order they were argued with.",
+        "Read them as opinions, not commitments. A commitment is something you can be held to. An opinion is something you can be seen holding, briefly, before you put it down and go and look at the weather."
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        { "title": "Attention is the only material.", "text": "Everything here is made of it. The pages, the rooms, the small lights. There is no other ingredient and there is no substitute. If a page cannot hold attention, it is a page that has not finished being built." },
+        { "title": "Usefulness is a side effect.", "text": "The tools in the suite are genuinely useful. That is not why they exist. They exist because a tool is a place to put a hand, and a hand is a way of being somewhere." },
+        { "title": "The interval is the subject.", "text": "Not x. The space in which x becomes visible. Yoph is not about things. It is about the moment before things, which is longer than most people expect and better lit." },
+        { "title": "Refuse the front door.", "text": "The side entrance is more honest. It admits that you were not expected and that the building is glad anyway. A front door is a performance of arrival. A side entrance is an arrival." },
+        { "title": "Keep the strange part unoptimised.", "text": "Every system has a part that exists because it is strange. Optimise it and the system becomes a product. The strange part is the part that remembers you." },
+        { "title": "Leave the ending open.", "text": "A page that concludes has decided what it is. A page that leaves a margin has left room for the next person, who may be you, arriving later and slightly different." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "It is not a statement. It is the afterimage of a statement.",
+      "cite": "the non-manifesto, title"
+    },
+    {
+      "type": "callout",
+      "title": "a note on quoting this page",
+      "body": [
+        "You may quote it. Please quote it badly. A badly quoted sentence travels further than a well-quoted one because it leaves room for the person quoting it to be wrong in their own voice, which is the most Yoph thing a sentence can do."
+      ]
+    },
+    {
+      "type": "links",
+      "eyebrow": "related positions",
+      "items": [
+        { "page": "vocabulary", "label": "The vocabulary", "note": "words for conditions that prefer not to be conditions" },
+        { "page": "glossary", "label": "Glossary of nearness", "note": "definitions as temporary architecture" },
+        { "page": "patterns", "label": "Pattern recognition", "note": "the shapes this manifesto keeps making" }
+      ]
+    }
+  ],
+  "related": ["vocabulary", "patterns", "quiet-mode"]
+}

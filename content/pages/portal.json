@@ -1,0 +1,94 @@
+{
+  "slug": "portal",
+  "title": "The Portal That Refuses A Map",
+  "short": "Portal",
+  "kicker": "doorway / no architectural obligation",
+  "lede": "A doorway with no architectural obligation. It opens toward more Yoph, which is to say it opens toward itself with better lighting.",
+  "description": "The Yoph portal: a door that declines to be mapped, with four doors currently in service and instructions for using something that does not want to be used.",
+  "layout": "editorial",
+  "wing": "thresholds",
+  "tone": "orbit",
+  "order": 10,
+  "accent": { "glow": "#8474ff", "hot": "#ff6ba6", "acid": "#b6ff78" },
+  "tags": ["door", "maps", "threshold", "navigation"],
+  "actions": [
+    { "label": "Walk through anyway", "page": "hub", "primary": true },
+    { "label": "Read the door’s terms", "page": "manual" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "survey / first attempt",
+      "heading": "We tried to draw a map. The door moved.",
+      "body": [
+        "Every building has a door that is technically a formality. This is not that door. This one was installed before the wall it sits in, and the wall has been catching up ever since. Cartographers have visited three times. Each returned with a different drawing and the same complaint: the corridor is longer on the way out than it was on the way in.",
+        "The portal does not lead anywhere in particular, which is its main feature. It leads to whatever Yoph was doing when you arrived. Walk through on a Tuesday and you will find the store. Walk through on a Sunday evening and you may find the night shift, still lit, still refusing to say who is on duty.",
+        "There is no correct way to use it. There is, however, a wrong way, which is to stand in front of it asking what it is for. The door interprets this as a request for a lecture and will provide one, at length, in a font nobody has agreed to."
+      ]
+    },
+    {
+      "type": "cards",
+      "eyebrow": "currently in service",
+      "heading": "Four doors, none of them the front one",
+      "items": [
+        {
+          "eyebrow": "01 / interior",
+          "title": "The handmade rooms",
+          "text": "Six interiors with one idea each. Enter without solving anything. The chair has already made arrangements for your uncertainty.",
+          "link": { "page": "room-00", "label": "knock →" }
+        },
+        {
+          "eyebrow": "02 / index",
+          "title": "The library",
+          "text": "Every page in the building, listed without ranking. It is the most honest door because it admits to being a list.",
+          "link": { "page": "library", "label": "browse →" }
+        },
+        {
+          "eyebrow": "03 / loop",
+          "title": "The endless page",
+          "text": "A corridor that continues as long as you keep reading. It has no exit, only a decreasing interest in arriving.",
+          "link": { "page": "endless", "label": "continue →" }
+        },
+        {
+          "eyebrow": "04 / after hours",
+          "title": "The night shift",
+          "text": "The building after the ordinary lights have finished their argument. Quieter, greener, slightly more honest.",
+          "link": { "page": "night-shift", "label": "clock in →" }
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A door is a wall that has agreed to a compromise.",
+      "cite": "plaque, unattributed, slightly dented"
+    },
+    {
+      "type": "steps",
+      "eyebrow": "procedure",
+      "heading": "How to use a door that does not want to be used",
+      "items": [
+        { "title": "Approach without a question.", "text": "Questions are processed at the reception desk, which is somewhere else. Bring a mood instead. Any mood will do; the door is not fussy, only proud." },
+        { "title": "Do not look for the handle.", "text": "There is a handle. It is decorative. The door opens when you stop checking whether it is locked, which is a metaphor, and also the actual mechanism." },
+        { "title": "Leave the map at the threshold.", "text": "Maps make the building nervous. Set yours down beside the umbrella stand, where the other maps are, and pick up whichever one you like on the way out." }
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "maintenance note",
+      "body": [
+        "The portal was repainted in 2026 with a colour that has not been named. Visitors describe it as “the one behind your eyes when you close them on a bright day.” The paint is holding up well. The description is not."
+      ]
+    },
+    {
+      "type": "links",
+      "eyebrow": "adjacent thresholds",
+      "items": [
+        { "page": "hub", "label": "The hub", "note": "not central, merely well lit" },
+        { "page": "map", "label": "The map", "note": "an atlas that admits its own inaccuracy" },
+        { "page": "index-of-elsewhere", "label": "Index of elsewhere", "note": "a list that points at its own margins" },
+        { "page": "contact", "label": "Contact", "note": "for people who prefer doors with addresses" }
+      ]
+    }
+  ],
+  "related": ["hub", "map", "room-00"]
+}

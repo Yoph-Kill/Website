@@ -1,0 +1,46 @@
+{
+  "slug": "loading",
+  "title": "Loading Yoph",
+  "short": "Loading",
+  "kicker": "please wait / approximately",
+  "lede": "Please wait while the unclear becomes available. The progress bar is honest about its uncertainty and dishonest about its speed.",
+  "description": "Loading Yoph: a progress bar that explains itself while it fills, with notes on what is being loaded and why it will never quite finish.",
+  "layout": "terminal",
+  "wing": "practices",
+  "tone": "confetti",
+  "order": 140,
+  "accent": { "glow": "#aa80ff", "hot": "#ff71a9", "acid": "#b4ffdb" },
+  "tags": ["loading", "progress", "waiting", "terminal"],
+  "actions": [
+    { "label": "Skip the wait", "page": "index", "primary": true },
+    { "label": "Read the manual", "page": "manual" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "status",
+      "heading": "Nothing is actually loading. The page is being honest about that.",
+      "body": [
+        "Yoph loads instantly because it is made of files, and files do not need to be persuaded. The bar below is therefore decorative, which is the most honest thing a progress bar can be. It fills at a rate that has been described as contemplative and, by one visitor, as an insult.",
+        "While it fills, the page will tell you what it would be loading if it were loading anything: the corridor, the light in room 04, the part of the sentence that has not been written yet. These are real things. They simply do not have a file size."
+      ]
+    },
+    {
+      "type": "raw",
+      "html": "<section class=\"section reveal\"><div class=\"console\" style=\"max-width:640px\"><p><span class=\"prompt\">$</span> <span data-load-text>initialising the unclear</span></p><div style=\"height:10px;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;margin:16px 0\"><div data-load-bar style=\"height:100%;width:0;background:linear-gradient(90deg,var(--hot),var(--glow),var(--acid));transition:width .6s ease\"></div></div><p><span data-load-percent>0</span>% complete / <span data-load-note>nothing has been promised</span></p><p><button class=\"btn\" type=\"button\" data-load-restart>start the wait again</button></p></div></section>"
+    },
+    {
+      "type": "callout",
+      "title": "why a loading page exists",
+      "body": [
+        "Because waiting is a room and rooms are what Yoph makes. The page is not a delay. It is a demonstration of the building’s attitude toward time, which is that time is a material and should be arranged rather than endured."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Please wait while the unclear becomes available.",
+      "cite": "system message"
+    }
+  ],
+  "script": "const bar = document.querySelector('[data-load-bar]');\nconst text = document.querySelector('[data-load-text]');\nconst pct = document.querySelector('[data-load-percent]');\nconst note = document.querySelector('[data-load-note]');\nconst restart = document.querySelector('[data-load-restart]');\nconst messages = [\n  ['arranging the corridor', 'corridor length: provisional'],\n  ['switching on the small lights', 'three rooms have declined'],\n  ['consulting the shelf', 'the shelf is not available'],\n  ['polishing the interval', 'the interval is load-bearing'],\n  ['convincing the bus', 'the bus is going somewhere adjacent'],\n  ['filing the afterimages', 'one image is still arriving'],\n  ['asking the chair', 'the chair is thinking'],\n  ['almost unclear', 'almost']\n];\nlet value = 0;\nlet timer = null;\nfunction step() {\n  const next = messages[Math.min(messages.length - 1, Math.floor(value / 13))];\n  text.textContent = next[0];\n  note.textContent = next[1];\n  value = Math.min(100, value + 4 + Math.random() * 7);\n  bar.style.width = value + '%';\n  pct.textContent = Math.round(value);\n  if (value >= 100) {\n    text.textContent = 'the unclear has become available (approximately)';\n    note.textContent = 'please proceed with curiosity';\n    clearInterval(timer);\n  }\n}\nfunction start() {\n  clearInterval(timer);\n  value = 0;\n  bar.style.width = '0%';\n  pct.textContent = '0';\n  timer = setInterval(step, 620);\n  step();\n}\nif (restart) restart.addEventListener('click', start);\nstart();"
+}

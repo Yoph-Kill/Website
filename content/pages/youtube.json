@@ -1,0 +1,55 @@
+{
+  "slug": "youtube",
+  "title": "Yoph On YouTube",
+  "short": "YouTube",
+  "kicker": "aperture / moving images",
+  "lede": "Moving images for still questions. The channel is the part of the building that has learned to keep going while you watch, which is either generous or unnerving.",
+  "description": "Yoph on YouTube: moving images for still questions, notes on duration and pacing, and a link to the channel.",
+  "layout": "gallery",
+  "wing": "signals",
+  "tone": "sticker",
+  "order": 40,
+  "accent": { "glow": "#ff5d70", "hot": "#a67cff", "acid": "#e8ff8a" },
+  "tags": ["youtube", "video", "channel", "moving images"],
+  "actions": [
+    { "label": "Open the channel", "href": "https://www.youtube.com/@YophFreeDownload", "primary": true },
+    { "label": "See all signals", "page": "constellation" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "channel notes",
+      "heading": "Duration is a form of patience.",
+      "body": [
+        "A page waits for you. A video does not; it proceeds at its own speed and takes your attention with it. That difference is why the channel exists: some things in the building can only be described by being shown at the pace they actually happen.",
+        "The videos are not trailers for the site. They are the site in a medium that cannot be skimmed, which makes them slower, warmer and occasionally harder to leave. The channel has no upload schedule. It uploads when something has finished happening."
+      ]
+    },
+    {
+      "type": "tiles",
+      "eyebrow": "the wall, current",
+      "heading": "What moving looks like here",
+      "items": [
+        { "title": "the moving study", "text": "Colour making a decision and regretting it, at speed.", "image": "assets/yoph-ai-preview-image.gif" },
+        { "title": "the transit object", "text": "A bus, going somewhere adjacent, filmed from a window.", "image": "assets/YophGoogleBusImage.png" },
+        { "title": "the portrait, twice", "text": "The first portrait and the second, in sequence.", "image": "assets/Ai-Profile-Hero2.png" },
+        { "title": "the room, empty", "text": "Room 05 with the light moving across the mirror.", "image": "assets/Profile-Hero.png", "wide": true }
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "pacing rules",
+      "items": [
+        { "title": "Nothing is sped up.", "text": "Not the light, not the bus, not the afterimage. Speed is a form of editing and editing is a form of lying." },
+        { "title": "Sound is optional.", "text": "Every video works muted. The hum is a bonus, not a requirement." },
+        { "title": "No thumbnails with faces.", "text": "The portraits are not faces and will not be made to behave like them." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Moving images for still questions.",
+      "cite": "channel description"
+    }
+  ],
+  "related": ["constellation", "suno", "gallery"]
+}

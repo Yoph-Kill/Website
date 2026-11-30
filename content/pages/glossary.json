@@ -1,0 +1,59 @@
+{
+  "slug": "glossary",
+  "title": "Glossary Of Nearness",
+  "short": "Glossary",
+  "kicker": "definitions / temporary architecture",
+  "lede": "Definitions are temporary architecture. These have been standing for a while, which means they are either well built or nobody has needed the space.",
+  "description": "The Yoph glossary of nearness: definitions of adjacent conditions, from almost to elsewhere, written as temporary architecture that has become permanent.",
+  "layout": "dossier",
+  "wing": "language",
+  "tone": "tape",
+  "order": 30,
+  "accent": { "glow": "#63d5b9", "hot": "#bd79ff", "acid": "#f3ff7e" },
+  "tags": ["glossary", "definitions", "nearness", "language"],
+  "actions": [
+    { "label": "Back to the vocabulary", "page": "vocabulary", "primary": true },
+    { "label": "Visit the index of elsewhere", "page": "index-of-elsewhere" }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "eyebrow": "preface",
+      "heading": "Nearness is not distance. It is the shape of the gap.",
+      "body": [
+        "This glossary does not define things. It defines the space next to things, which is where Yoph does most of its work. A definition of a door would be useless. A definition of the interval between a door and the decision to use it is the whole building.",
+        "Entries are alphabetical because alphabetical is the only ordering that makes no claims. The claims are all in the text."
+      ]
+    },
+    {
+      "type": "records",
+      "items": [
+        { "label": "A", "title": "Almost", "text": "The condition of having arrived at the approach. Almost is not a failure state; it is the state in which most useful things are actually seen. A page that is almost about something is usually more readable than a page that is exactly about it." },
+        { "label": "B", "title": "Beside", "text": "The preferred preposition. Things beside each other explain each other without arguing. The margin is beside the text. The plant is beside the table. The guestbook is beside the door." },
+        { "label": "C", "title": "Corridor", "text": "A room that has agreed to be a verb. Corridors do not hold anything; they hold the interval between holdings. The building has more corridors than its floor plan admits." },
+        { "label": "D", "title": "Delay", "text": "A deliberate gap between cause and effect, used as furniture. Not the same as a loading screen, which is a delay pretending to be work." },
+        { "label": "E", "title": "Elsewhere", "text": "The direction the index points. Elsewhere is not a place and cannot be visited; it can only be indicated. Every index is a small act of pointing at it." },
+        { "label": "F", "title": "Furniture", "text": "Any object that has been given an opinion. A chair without an opinion is a chair. A chair with an opinion is a character, and characters are cheaper to maintain than narrators." },
+        { "label": "L", "title": "Later", "text": "A time that has become a place. When a postponement is repeated enough, it acquires walls. The door marked later is the building’s most honest piece of architecture." },
+        { "label": "M", "title": "Margin", "text": "The load-bearing part of the page. Everything durable in Yoph is in the margin: notes, asides, doubts. The body text is the decoration that keeps the margin in place." },
+        { "label": "N", "title": "Nearness", "text": "The shape of a gap that is small enough to be interesting. Not proximity, which is measurable, and not intimacy, which is a claim. Nearness is the condition of being almost relevant, in a way that improves the room." },
+        { "label": "Q", "title": "Quiet", "text": "Not the absence of sound but the presence of a lower volume. Quiet is a material in this building, like glass or paper, and it is used structurally." },
+        { "label": "S", "title": "Soft evidence", "text": "An observation that would not hold up in an investigation but holds up in a room. Most of what Yoph knows is soft evidence." },
+        { "label": "U", "title": "Unfinished", "text": "A state that is not incomplete. An unfinished thing has a direction; an incomplete thing has a checklist. Yoph prefers the first and files the second under the suite." }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Definitions are temporary architecture.",
+      "cite": "glossary, title page"
+    },
+    {
+      "type": "callout",
+      "title": "on precision",
+      "body": [
+        "These definitions are deliberately not precise. Precision is a form of closing. If a definition needs to be exact, it is probably a rule, and rules live in the manual, which is three doors down and considerably less fun."
+      ]
+    }
+  ],
+  "related": ["vocabulary", "index-of-elsewhere", "manual"]
+}
