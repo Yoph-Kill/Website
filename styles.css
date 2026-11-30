@@ -425,14 +425,14 @@ tr:last-child td { border-bottom: 0; }
 
 /* editorial: serif display, drop cap, margin notes */
 .layout-editorial .hero h1 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -.045em; }
-.layout-editorial .hero { border-left: 1px solid var(--line-strong); padding-left: clamp(20px, 4vw, 46px); }
-.layout-editorial .prose > p:first-child::first-letter,
+.layout-editorial .hero { border-left: 1px solid var(--line-strong); padding-left: clamp(20px, 4vw, 46px); margin-bottom: clamp(30px, 5vw, 56px); }
+.layout-editorial .prose > p:first-child:not(.eyebrow)::first-letter,
 .layout-editorial .prose > h2 + p::first-letter {
   float: left;
   font-family: var(--font-serif);
-  font-size: 3.6em;
-  line-height: .82;
-  padding: 6px 10px 0 0;
+  font-size: 3em;
+  line-height: .8;
+  padding: 4px 10px 0 0;
   color: var(--hot);
 }
 .layout-editorial .callout { margin-left: auto; max-width: 44ch; }

@@ -9,11 +9,27 @@
   "wing": "outside",
   "tone": "tape",
   "order": 20,
-  "accent": { "glow": "#7fb2ff", "hot": "#ffb27d", "acid": "#d9ff9c" },
-  "tags": ["observatory", "stars", "sky", "naming"],
+  "accent": {
+    "glow": "#7fb2ff",
+    "hot": "#ffb27d",
+    "acid": "#d9ff9c"
+  },
+  "tags": [
+    "observatory",
+    "stars",
+    "sky",
+    "naming"
+  ],
   "actions": [
-    { "label": "Check the weather", "page": "weather", "primary": true },
-    { "label": "See the constellation", "page": "constellation" }
+    {
+      "label": "Check the weather",
+      "page": "weather",
+      "primary": true
+    },
+    {
+      "label": "See the constellation",
+      "page": "constellation"
+    }
   ],
   "blocks": [
     {
@@ -33,15 +49,59 @@
       "type": "list",
       "eyebrow": "what you may name",
       "items": [
-        { "title": "A star you can see.", "text": "If you cannot see it, it is not available. The sky has been checked and it agrees with this rule." },
-        { "title": "One name per star.", "text": "Renaming is permitted. The old name is not kept. The sky is not sentimental." },
-        { "title": "Any name you like.", "text": "Except your own. The observatory has a policy about this and the policy is: no." }
+        {
+          "title": "A star you can see.",
+          "text": "If you cannot see it, it is not available. The sky has been checked and it agrees with this rule."
+        },
+        {
+          "title": "One name per star.",
+          "text": "Renaming is permitted. The old name is not kept. The sky is not sentimental."
+        },
+        {
+          "title": "Any name you like.",
+          "text": "Except your own. The observatory has a policy about this and the policy is: no."
+        }
       ]
     },
     {
       "type": "quote",
       "text": "The stars are administrative because they do not do anything.",
       "cite": "night notes"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the dome",
+      "heading": "An observatory is a room built to be smaller than the sky.",
+      "body": [
+        "The dome on this page is not an instrument. It is a ceiling that has agreed to be a window, which is a different job. Instruments measure; ceilings permit. Everything below is a permission slip.",
+        "The readings are drawn from the same weather window as the rest of the building, arranged by height instead of by number. Cloud cover becomes how much of the dome you can see through. Wind becomes whether the dome is steady. Temperature becomes whether anyone would stay in it.",
+        "It has been used for three things in its life: watching, waiting and sheltering from a conversation. The first two are documented. The third is the reason it still has a roof."
+      ]
+    },
+    {
+      "type": "timeline",
+      "eyebrow": "the dome's uses",
+      "heading": "Three tenancies",
+      "items": [
+        {
+          "label": "first tenancy",
+          "title": "Watching",
+          "text": "The dome was built for the sky and spent its first years pointed at it. The records from this period are short and mostly about clouds.",
+          "tag": "watching"
+        },
+        {
+          "label": "second tenancy",
+          "title": "Waiting",
+          "text": "When the sky stopped being interesting, the dome became a place to wait for weather to change. This is the longest tenancy and the least documented.",
+          "tag": "waiting"
+        },
+        {
+          "label": "third tenancy",
+          "title": "Sheltering",
+          "text": "The dome now keeps people out of conversations they would rather not finish. It is not good at this, but it is quiet, and quiet is most of the job.",
+          "tag": "sheltering"
+        }
+      ]
     }
   ],
   "script": "const canvas = document.querySelector('[data-sky]');\nconst ctx = canvas.getContext('2d');\nconst status = document.querySelector('[data-sky-status]');\nconst log = document.querySelector('[data-sky-log]');\nconst KEY = 'observatory:names';\nlet names = window.yoph.store.read(KEY, {});\nconst stars = [];\nfor (let i = 0; i < 46; i += 1) {\n  stars.push({ id: i, x: 20 + Math.random() * (canvas.width - 40), y: 20 + Math.random() * (canvas.height - 40), r: 1.2 + Math.random() * 1.8 });\n}\n\nfunction draw() {\n  ctx.fillStyle = '#050912';\n  ctx.fillRect(0, 0, canvas.width, canvas.height);\n  ctx.strokeStyle = 'rgba(127,178,255,.06)';\n  for (let i = 0; i < canvas.width; i += 60) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }\n  for (let i = 0; i < canvas.height; i += 60) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }\n  stars.forEach((star) => {\n    const named = names[star.id];\n    ctx.beginPath();\n    ctx.arc(star.x, star.y, named ? star.r + 1.4 : star.r, 0, Math.PI * 2);\n    ctx.fillStyle = named ? '#ffb27d' : '#d9ff9c';\n    ctx.shadowBlur = named ? 18 : 8;\n    ctx.shadowColor = ctx.fillStyle;\n    ctx.fill();\n    ctx.shadowBlur = 0;\n    if (named) {\n      ctx.fillStyle = 'rgba(233,236,255,.72)';\n      ctx.font = '12px ui-monospace, monospace';\n      ctx.fillText(named, star.x + 10, star.y + 4);\n    }\n  });\n  const count = Object.keys(names).length;\n  log.textContent = count + ' star' + (count === 1 ? '' : 's') + ' named';\n}\n\ncanvas.addEventListener('click', (event) => {\n  const box = canvas.getBoundingClientRect();\n  const x = (event.clientX - box.left) * (canvas.width / box.width);\n  const y = (event.clientY - box.top) * (canvas.height / box.height);\n  let nearest = null;\n  let distance = 40;\n  stars.forEach((star) => {\n    const d = Math.hypot(star.x - x, star.y - y);\n    if (d < distance) { distance = d; nearest = star; }\n  });\n  if (!nearest) { status.textContent = 'no star there; the sky is mostly space'; return; }\n  const name = window.prompt('Name this star:', names[nearest.id] || '');\n  if (name === null) { status.textContent = 'the star remains unnamed'; return; }\n  const trimmed = name.trim().slice(0, 24);\n  if (!trimmed) { delete names[nearest.id]; status.textContent = 'the name was removed'; }\n  else { names[nearest.id] = trimmed; status.textContent = 'named: ' + trimmed; }\n  window.yoph.store.write(KEY, names);\n  draw();\n});\n\ndraw();"

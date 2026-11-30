@@ -11,9 +11,9 @@
   "tone": "orbit",
   "order": 0,
   "accent": {
-    "glow": "#8d7aff",
-    "hot": "#ff6eb4",
-    "acid": "#b6ff78"
+    "glow": "#b06bff",
+    "hot": "#ff7ad9",
+    "acid": "#c8ff8a"
   },
   "tags": [
     "home",

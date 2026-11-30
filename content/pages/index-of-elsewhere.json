@@ -9,11 +9,27 @@
   "wing": "language",
   "tone": "orbit",
   "order": 40,
-  "accent": { "glow": "#7db3ff", "hot": "#fa7bce", "acid": "#baffdb" },
-  "tags": ["index", "elsewhere", "list", "directions"],
+  "accent": {
+    "glow": "#66d9c8",
+    "hot": "#ff8fb1",
+    "acid": "#eaff9a"
+  },
+  "tags": [
+    "index",
+    "elsewhere",
+    "list",
+    "directions"
+  ],
   "actions": [
-    { "label": "Open the library", "page": "library", "primary": true },
-    { "label": "Read the glossary", "page": "glossary" }
+    {
+      "label": "Open the library",
+      "page": "library",
+      "primary": true
+    },
+    {
+      "label": "Read the glossary",
+      "page": "glossary"
+    }
   ],
   "blocks": [
     {
@@ -28,22 +44,96 @@
     {
       "type": "table",
       "eyebrow": "elsewhere, indexed",
-      "head": ["Entry", "Direction", "Confidence", "Witness"],
+      "head": [
+        "Entry",
+        "Direction",
+        "Confidence",
+        "Witness"
+      ],
       "rows": [
-        ["The corridor that is longer on the way out", "behind you", "high", "everybody, independently"],
-        ["The room with the fifth direction", "up and slightly left", "medium", "the shelf, reluctantly"],
-        ["The stop after adjacent", "by bus", "low", "one ticket, no passenger"],
-        ["The place the afterimages go", "away, then back", "medium", "the department"],
-        ["The room 05 moment", "four degrees off", "high, but rare", "the light"],
-        ["The archive of things that stopped moving", "past the present tense", "high", "the archivist, asleep"],
-        ["The front door", "unmarked", "unverified", "nobody"],
-        ["Elsewhere itself", "indicated, never visited", "n/a", "this index"]
+        [
+          "The corridor that is longer on the way out",
+          "behind you",
+          "high",
+          "everybody, independently"
+        ],
+        [
+          "The room with the fifth direction",
+          "up and slightly left",
+          "medium",
+          "the shelf, reluctantly"
+        ],
+        [
+          "The stop after adjacent",
+          "by bus",
+          "low",
+          "one ticket, no passenger"
+        ],
+        [
+          "The place the afterimages go",
+          "away, then back",
+          "medium",
+          "the department"
+        ],
+        [
+          "The room 05 moment",
+          "four degrees off",
+          "high, but rare",
+          "the light"
+        ],
+        [
+          "The archive of things that stopped moving",
+          "past the present tense",
+          "high",
+          "the archivist, asleep"
+        ],
+        [
+          "The front door",
+          "unmarked",
+          "unverified",
+          "nobody"
+        ],
+        [
+          "Elsewhere itself",
+          "indicated, never visited",
+          "n/a",
+          "this index"
+        ]
       ]
     },
     {
       "type": "quote",
       "text": "Every index is a small act of pointing at somewhere else.",
       "cite": "compiler’s note"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the index",
+      "heading": "Everything the building links to that is not the building.",
+      "body": [
+        "This page is a list of exits. Every link here leaves Yoph and goes somewhere with different weather, different typography and a different idea of what a page is for. The list is short on purpose: a link that is not worth leaving for is not worth listing.",
+        "Entries are grouped by what they do rather than who made them. Tools, archives, reading, and a small section for things that are simply good. Nothing here is sponsored, tracked or affiliate-linked, because the building has no mechanism for any of those and no interest in building one.",
+        "Links rot. If one is dead, say so through the contact page and it will be removed rather than replaced with something similar. A dead link is a fact about the list, not a gap to fill."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "how the list is kept",
+      "heading": "Three rules",
+      "items": [
+        {
+          "title": "No mirrors.",
+          "text": "If two links go to the same place, one of them is the wrong link."
+        },
+        {
+          "title": "No funnels.",
+          "text": "Nothing here leads to a signup, a newsletter or a sales page. If it did, it would not be listed."
+        },
+        {
+          "title": "No orphans.",
+          "text": "Every link appears somewhere else in the building too, in a page that explains why it is worth the trip."
+        }
+      ]
     },
     {
       "type": "callout",
@@ -53,5 +143,9 @@
       ]
     }
   ],
-  "related": ["library", "glossary", "archive"]
+  "related": [
+    "library",
+    "glossary",
+    "archive"
+  ]
 }

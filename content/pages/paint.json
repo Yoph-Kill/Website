@@ -9,11 +9,27 @@
   "wing": "instruments",
   "tone": "sticker",
   "order": 40,
-  "accent": { "glow": "#ff766e", "hot": "#bd7bff", "acid": "#baff88" },
-  "tags": ["paint", "canvas", "drawing", "local"],
+  "accent": {
+    "glow": "#ff766e",
+    "hot": "#bd7bff",
+    "acid": "#baff88"
+  },
+  "tags": [
+    "paint",
+    "canvas",
+    "drawing",
+    "local"
+  ],
   "actions": [
-    { "label": "Back to the bench", "page": "suite", "primary": true },
-    { "label": "See the gallery", "page": "gallery" }
+    {
+      "label": "Back to the bench",
+      "page": "suite",
+      "primary": true
+    },
+    {
+      "label": "See the gallery",
+      "page": "gallery"
+    }
   ],
   "feature": {
     "src": "assets/yoph-ai-preview-image.gif",
@@ -41,6 +57,35 @@
       "type": "quote",
       "text": "Colour is a door with no handle.",
       "cite": "surface study, title"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the surface",
+      "heading": "Four colours is a rule, not a limitation.",
+      "body": [
+        "The canvas gives you four colours, one brush and no undo. That last one is the design decision the whole page is built around. A surface with undo invites you to make things you do not mean and then quietly remove them; a surface without undo asks you to look before you press.",
+        "The colours were chosen to be slightly wrong together. They are close enough to mix visually and far enough apart to argue. Most drawings made here end up using two of them and letting the other two sit in the tray, which is fine and probably correct.",
+        "Nothing is uploaded. Strokes stay in the browser until you clear them or press the button that clears the surface. If you want to keep a drawing, take a screenshot; the page will not offer to save it for you, because a save button would make it a product."
+      ]
+    },
+    {
+      "type": "steps",
+      "eyebrow": "how to use it",
+      "heading": "Three habits",
+      "items": [
+        {
+          "title": "Start with the wrong colour.",
+          "text": "The first mark is always the most confident and least informed. Spend it on something you will paint over."
+        },
+        {
+          "title": "Leave the edges.",
+          "text": "Strokes that stop short of the border look deliberate. Strokes that run off the canvas look like an accident, which is sometimes better."
+        },
+        {
+          "title": "Stop before it is finished.",
+          "text": "The surface has no undo, so the last mark is permanent. Make the last mark one you would defend."
+        }
+      ]
     },
     {
       "type": "callout",

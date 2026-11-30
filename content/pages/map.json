@@ -9,11 +9,27 @@
   "wing": "thresholds",
   "tone": "zigzag",
   "order": 60,
-  "accent": { "glow": "#5d8fff", "hot": "#ff6f7a", "acid": "#dfff84" },
-  "tags": ["map", "atlas", "navigation", "index"],
+  "accent": {
+    "glow": "#4fb8ff",
+    "hot": "#ff9f6b",
+    "acid": "#d8ff7a"
+  },
+  "tags": [
+    "map",
+    "atlas",
+    "navigation",
+    "index"
+  ],
   "actions": [
-    { "label": "Pick a random door", "page": "portal", "primary": true },
-    { "label": "Read the library instead", "page": "library" }
+    {
+      "label": "Pick a random door",
+      "page": "portal",
+      "primary": true
+    },
+    {
+      "label": "Read the library instead",
+      "page": "library"
+    }
   ],
   "auto": "atlas",
   "blocks": [
@@ -38,7 +54,26 @@
       "type": "quote",
       "text": "A map is a promise about distance. This one promises nothing and is therefore trustworthy.",
       "cite": "the third cartographer"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the dots",
+      "heading": "Every dot is a page pretending to be a place.",
+      "body": [
+        "The map is drawn from the same content folder as the library, which means it is always current and never accurate. Dots are grouped by wing because grouping is the only ordering this building will tolerate. Within a wing, the dots are placed in the order the pages were written, which is not a geography.",
+        "Distances on this map are decorative. Two dots that sit close together may have nothing to do with each other; two dots at opposite edges may be the same idea twice. The map is honest about this in the legend and dishonest about it in the layout, which is how maps usually work.",
+        "Click a dot and you arrive at the page. There is no zoom, no pan and no scale bar, because a scale bar would imply that the distances meant something."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A map that admits it is approximate is more useful than one that pretends otherwise.",
+      "cite": "the third cartographer"
     }
   ],
-  "related": ["library", "constellation", "portal"]
+  "related": [
+    "library",
+    "constellation",
+    "portal"
+  ]
 }

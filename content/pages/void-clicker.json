@@ -10,11 +10,27 @@
   "wing": "games",
   "tone": "bubble",
   "order": 30,
-  "accent": { "glow": "#ff6e9d", "hot": "#9d7aff", "acid": "#d5ff78" },
-  "tags": ["game", "clicker", "void", "counter"],
+  "accent": {
+    "glow": "#ff6e9d",
+    "hot": "#9d7aff",
+    "acid": "#d5ff78"
+  },
+  "tags": [
+    "game",
+    "clicker",
+    "void",
+    "counter"
+  ],
   "actions": [
-    { "label": "Sweep instead", "page": "signal-sweep", "primary": true },
-    { "label": "Drift instead", "page": "echo-drift" }
+    {
+      "label": "Sweep instead",
+      "page": "signal-sweep",
+      "primary": true
+    },
+    {
+      "label": "Drift instead",
+      "page": "echo-drift"
+    }
   ],
   "blocks": [
     {
@@ -34,16 +50,43 @@
       "type": "list",
       "eyebrow": "milestones, unannounced",
       "items": [
-        { "title": "Seven.", "text": "The void notices. It does not say what it noticed, only that it did." },
-        { "title": "Forty-two.", "text": "A number the void has heard about. It is not impressed, but it is polite." },
-        { "title": "One hundred.", "text": "The surface reports that it has been pressed more than the door has been opened. The door has filed a complaint." },
-        { "title": "One thousand.", "text": "Nobody has reached this. The void is curious and slightly nervous." }
+        {
+          "title": "Seven.",
+          "text": "The void notices. It does not say what it noticed, only that it did."
+        },
+        {
+          "title": "Forty-two.",
+          "text": "A number the void has heard about. It is not impressed, but it is polite."
+        },
+        {
+          "title": "One hundred.",
+          "text": "The surface reports that it has been pressed more than the door has been opened. The door has filed a complaint."
+        },
+        {
+          "title": "One thousand.",
+          "text": "Nobody has reached this. The void is curious and slightly nervous."
+        }
       ]
     },
     {
       "type": "quote",
       "text": "Press it until the number becomes a different kind of number.",
       "cite": "games wing"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the counter",
+      "heading": "A number that goes up is the oldest joke in software.",
+      "body": [
+        "Void Clicker is a poster pretending to be a game. There is one button, one number and no way to lose. The number goes up when you press, faster when you have pressed enough, and it never asks you to spend it on anything.",
+        "The joke is not that clicking is pointless. The joke is that the number is the only thing that changes, and you will still feel a small, specific satisfaction when it crosses a round number. That feeling is real. The number is not.",
+        "Everything here is stored in your browser, including the total. If you clear your data, the void resets to zero and will not mention it. The void has no memory and no opinion about your progress."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The counter is honest. It counts exactly what you gave it and nothing else.",
+      "cite": "the poster, bottom margin"
     }
   ],
   "script": "const countEl = document.querySelector('[data-void-count]');\nconst messageEl = document.querySelector('[data-void-message]');\nconst tapBtn = document.querySelector('[data-void-tap]');\nconst soundBtn = document.querySelector('[data-void-sound]');\nconst audio = new Audio('../assets/Music/9f4128ac-3205-4709-9ec8-ecfceee3104a.mp3');\naudio.preload = 'auto';\nlet count = Number(localStorage.getItem('yoph:void:count') || 0);\ncountEl.textContent = count;\n\nconst notes = {\n  1: 'surface pressure registered',\n  7: 'the void noticed',\n  12: 'a small arrangement of nothing',\n  25: 'the surface is warm now, in a way that is not temperature',\n  42: 'the void has heard about this number',\n  50: 'half a hundred, which is not a thing',\n  100: 'the door has filed a complaint',\n  250: 'the void is considering a response',\n  500: 'the response is a longer pause',\n  1000: 'nobody has been here. the void is nervous.'\n};\n\ntapBtn.addEventListener('click', () => {\n  count += 1;\n  countEl.textContent = count;\n  localStorage.setItem('yoph:void:count', String(count));\n  messageEl.textContent = notes[count] || (count % 10 === 0 ? 'a round number, acknowledged' : 'surface pressure registered');\n  countEl.style.transform = 'scale(1.06)';\n  setTimeout(() => { countEl.style.transform = ''; }, 90);\n});\n\nsoundBtn.addEventListener('click', () => { audio.currentTime = 0; audio.play().catch(() => {}); messageEl.textContent = 'the void made a noise'; });"

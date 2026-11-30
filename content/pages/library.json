@@ -9,11 +9,26 @@
   "wing": "thresholds",
   "tone": "tape",
   "order": 50,
-  "accent": { "glow": "#7db3ff", "hot": "#fa7bce", "acid": "#baffdb" },
-  "tags": ["index", "library", "all pages", "directory"],
+  "accent": {
+    "glow": "#7db3ff",
+    "hot": "#fa7bce",
+    "acid": "#baffdb"
+  },
+  "tags": [
+    "index",
+    "library",
+    "all pages",
+    "directory"
+  ],
   "actions": [
-    { "label": "Search instead", "scroll": "top" },
-    { "label": "Open the map", "page": "map" }
+    {
+      "label": "Search instead",
+      "scroll": "top"
+    },
+    {
+      "label": "Open the map",
+      "page": "map"
+    }
   ],
   "auto": "library",
   "blocks": [
@@ -31,7 +46,20 @@
       "type": "quote",
       "text": "Everything is filed. Nothing is ranked. Please stop asking about the ranking.",
       "cite": "card catalogue, drawer 2"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the shelf that is not here",
+      "heading": "The library has no acquisitions policy and no closing time.",
+      "body": [
+        "Everything on the shelf above was written for this building. Nothing was imported, syndicated or scraped. That is why the descriptions are in the pages' own voices: each one was written by whoever made the page, at the moment they still remembered why.",
+        "The list is generated at build time from the content folder, so it cannot fall out of date and cannot be curated. If a page is added, it appears. If a page is removed, it disappears. The librarian has no discretion and finds this restful."
+      ]
     }
   ],
-  "related": ["map", "index", "vocabulary"]
+  "related": [
+    "map",
+    "index",
+    "vocabulary"
+  ]
 }

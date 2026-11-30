@@ -9,11 +9,27 @@
   "wing": "instruments",
   "tone": "tape",
   "order": 30,
-  "accent": { "glow": "#74e0bd", "hot": "#f878b0", "acid": "#f3ff89" },
-  "tags": ["planner", "tasks", "intentions", "local"],
+  "accent": {
+    "glow": "#74e0bd",
+    "hot": "#f878b0",
+    "acid": "#f3ff89"
+  },
+  "tags": [
+    "planner",
+    "tasks",
+    "intentions",
+    "local"
+  ],
   "actions": [
-    { "label": "Back to the bench", "page": "suite", "primary": true },
-    { "label": "Open the word processor", "page": "word" }
+    {
+      "label": "Back to the bench",
+      "page": "suite",
+      "primary": true
+    },
+    {
+      "label": "Open the word processor",
+      "page": "word"
+    }
   ],
   "blocks": [
     {
@@ -40,6 +56,35 @@
       "type": "quote",
       "text": "Schedule the moment before the moment.",
       "cite": "planner, header"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the third list",
+      "heading": "There is a list the planner refuses to keep.",
+      "body": [
+        "Most planners have two states: done and not done. This one has three, and the third is the one that matters. Things can be released. Releasing is not deleting, because deleting pretends the thing never existed; releasing admits it existed and decides it does not need to follow you.",
+        "The right column is where releases go. An intention that has been sitting for a month is not late, it is evidence. Read it once, decide whether it is still true, and either move it left where it can be finished or let it go and let the count go down. The number on the left is the only number that should ever make you feel anything.",
+        "Do this on a fixed day, at a fixed hour, with the window open if the weather allows. A review that happens whenever you feel like it is not a review, it is a mood."
+      ]
+    },
+    {
+      "type": "faq",
+      "eyebrow": "asked at the bench",
+      "heading": "Two questions and a warning",
+      "items": [
+        {
+          "q": "Does the planner sync between devices?",
+          "a": "No. Everything lives in this browser. Two devices are two planners, and the honest way to reconcile them is to read both and choose."
+        },
+        {
+          "q": "What is the difference between done and released?",
+          "a": "Done means the thing happened. Released means it did not happen and will not, and you have stopped paying interest on it. Both are legitimate endings."
+        },
+        {
+          "q": "Can I export the list?",
+          "a": "Not from this page. If the list matters, retype the part that matters somewhere durable. Retyping is a filter."
+        }
+      ]
     }
   ],
   "script": "const store = window.yoph.store;\nconst taskForm = document.querySelector('[data-plan-form]');\nconst taskInput = document.querySelector('[data-plan-input]');\nconst taskList = document.querySelector('[data-plan-list]');\nconst taskCount = document.querySelector('[data-plan-count]');\nconst wishForm = document.querySelector('[data-wish-form]');\nconst wishInput = document.querySelector('[data-wish-input]');\nconst wishList = document.querySelector('[data-wish-list]');\nconst wishCount = document.querySelector('[data-wish-count]');\n\nfunction row(text, done, onToggle, onRemove) {\n  const li = document.createElement('li');\n  li.style.display = 'flex';\n  li.style.gap = '10px';\n  li.style.alignItems = 'center';\n  li.innerHTML = '<span style=\"flex:1' + (done ? ';text-decoration:line-through;opacity:.55' : '') + '\">' + text.replace(/[<>&]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])) + '</span>';\n  const tick = document.createElement('button');\n  tick.className = 'btn ghost';\n  tick.type = 'button';\n  tick.textContent = done ? 'undo' : 'done';\n  tick.addEventListener('click', onToggle);\n  const kill = document.createElement('button');\n  kill.className = 'btn ghost';\n  kill.type = 'button';\n  kill.textContent = 'x';\n  kill.setAttribute('aria-label', 'remove');\n  kill.addEventListener('click', onRemove);\n  li.append(tick, kill);\n  return li;\n}\n\nfunction render() {\n  const tasks = store.read('planner:tasks', []);\n  const wishes = store.read('planner:wishes', []);\n  taskList.innerHTML = '';\n  tasks.forEach((task, i) => taskList.appendChild(row(task.text, task.done, () => {\n    tasks[i].done = !tasks[i].done;\n    store.write('planner:tasks', tasks);\n    render();\n  }, () => {\n    tasks.splice(i, 1);\n    store.write('planner:tasks', tasks);\n    render();\n  })));\n  wishList.innerHTML = '';\n  wishes.forEach((wish, i) => wishList.appendChild(row(wish, false, () => {\n    wishes.splice(i, 1);\n    store.write('planner:wishes', wishes);\n    render();\n  }, () => {\n    wishes.splice(i, 1);\n    store.write('planner:wishes', wishes);\n    render();\n  })));\n  const open = tasks.filter((task) => !task.done).length;\n  taskCount.textContent = open + ' open task' + (open === 1 ? '' : 's');\n  wishCount.textContent = wishes.length + ' intention' + (wishes.length === 1 ? '' : 's') + ' held';\n}\n\ntaskForm.addEventListener('submit', (event) => {\n  event.preventDefault();\n  const text = taskInput.value.trim();\n  if (!text) return;\n  const tasks = store.read('planner:tasks', []);\n  tasks.push({ text: text, done: false });\n  store.write('planner:tasks', tasks);\n  taskInput.value = '';\n  render();\n});\n\nwishForm.addEventListener('submit', (event) => {\n  event.preventDefault();\n  const text = wishInput.value.trim();\n  if (!text) return;\n  const wishes = store.read('planner:wishes', []);\n  wishes.push(text);\n  store.write('planner:wishes', wishes);\n  wishInput.value = '';\n  render();\n});\n\ndocument.querySelector('[data-plan-clear]').addEventListener('click', () => { store.write('planner:tasks', []); render(); });\ndocument.querySelector('[data-wish-clear]').addEventListener('click', () => { store.write('planner:wishes', []); render(); });\nrender();"

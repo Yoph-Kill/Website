@@ -9,11 +9,27 @@
   "wing": "signals",
   "tone": "confetti",
   "order": 30,
-  "accent": { "glow": "#7a7aff", "hot": "#ff79b5", "acid": "#bbff9d" },
-  "tags": ["discord", "server", "chat", "community"],
+  "accent": {
+    "glow": "#7a7aff",
+    "hot": "#ff79b5",
+    "acid": "#bbff9d"
+  },
+  "tags": [
+    "discord",
+    "server",
+    "chat",
+    "community"
+  ],
   "actions": [
-    { "label": "Join the room", "href": "https://discord.gg/3URND7Yw6", "primary": true },
-    { "label": "See all signals", "page": "constellation" }
+    {
+      "label": "Join the room",
+      "href": "https://discord.gg/3URND7Yw6",
+      "primary": true
+    },
+    {
+      "label": "See all signals",
+      "page": "constellation"
+    }
   ],
   "blocks": [
     {
@@ -29,11 +45,26 @@
       "type": "list",
       "eyebrow": "channels, as rooms",
       "items": [
-        { "title": "#threshold", "text": "Arrivals. Say something, or do not. The bot will not greet you; the bot has been asked to stop." },
-        { "title": "#the-rooms", "text": "Where people describe which room they are in. Usually room 02. Occasionally the corridor, which is not a room." },
-        { "title": "#signals", "text": "Links out. Posts, videos, sounds. The aperture wall of the server." },
-        { "title": "#weather", "text": "Actual weather, indoor weather, and the occasional photograph of a sky." },
-        { "title": "#the-margin", "text": "Off-topic, which in this building means on-topic but quieter." }
+        {
+          "title": "#threshold",
+          "text": "Arrivals. Say something, or do not. The bot will not greet you; the bot has been asked to stop."
+        },
+        {
+          "title": "#the-rooms",
+          "text": "Where people describe which room they are in. Usually room 02. Occasionally the corridor, which is not a room."
+        },
+        {
+          "title": "#signals",
+          "text": "Links out. Posts, videos, sounds. The aperture wall of the server."
+        },
+        {
+          "title": "#weather",
+          "text": "Actual weather, indoor weather, and the occasional photograph of a sky."
+        },
+        {
+          "title": "#the-margin",
+          "text": "Off-topic, which in this building means on-topic but quieter."
+        }
       ]
     },
     {
@@ -47,7 +78,44 @@
       "type": "quote",
       "text": "The room is open. The room is already speaking.",
       "cite": "server description"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the server",
+      "heading": "A room with a door that is always slightly ajar.",
+      "body": [
+        "The Discord is the least formal part of the building and the part most likely to be awake. It exists because some conversations do not fit on a page: half-finished ideas, links that will be dead in a week, and the specific pleasure of watching someone else type.",
+        "Channels are organised by wing, which means the server has the same shape as the site and the same problem: everything is adjacent to everything else. There is no general channel, because a general channel becomes the only channel.",
+        "Nobody is expected to introduce themselves. If you arrive, read for a while, and leave, that is a complete visit. The server will not notice and will not mind."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "house rules",
+      "heading": "Four short ones",
+      "items": [
+        {
+          "title": "Bring the thing.",
+          "text": "Links, screenshots, half-built pages. The server is better at reacting than at brainstorming from nothing."
+        },
+        {
+          "title": "No recruitment.",
+          "text": "For projects, servers or ideologies. This is a room, not a market."
+        },
+        {
+          "title": "Leave threads tidy.",
+          "text": "If a conversation moves, say where it moved to. Future readers are the majority of the audience."
+        },
+        {
+          "title": "Silence is allowed.",
+          "text": "You do not have to answer. Nobody is keeping score."
+        }
+      ]
     }
   ],
-  "related": ["constellation", "facebook", "guestbook"]
+  "related": [
+    "constellation",
+    "facebook",
+    "guestbook"
+  ]
 }

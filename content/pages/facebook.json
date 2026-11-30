@@ -9,11 +9,27 @@
   "wing": "signals",
   "tone": "bubble",
   "order": 20,
-  "accent": { "glow": "#6789ff", "hot": "#70dcff", "acid": "#d9ff87" },
-  "tags": ["facebook", "social", "page", "window"],
+  "accent": {
+    "glow": "#6789ff",
+    "hot": "#70dcff",
+    "acid": "#d9ff87"
+  },
+  "tags": [
+    "facebook",
+    "social",
+    "page",
+    "window"
+  ],
   "actions": [
-    { "label": "Open the window", "href": "https://www.facebook.com/profile.php?id=61595692817775", "primary": true },
-    { "label": "See all signals", "page": "constellation" }
+    {
+      "label": "Open the window",
+      "href": "https://www.facebook.com/profile.php?id=61595692817775",
+      "primary": true
+    },
+    {
+      "label": "See all signals",
+      "page": "constellation"
+    }
   ],
   "blocks": [
     {
@@ -29,15 +45,54 @@
       "type": "cards",
       "eyebrow": "what the window shows",
       "items": [
-        { "eyebrow": "images", "title": "The portraits", "text": "The two resident portraits and the moving study, posted at a size where they can be looked at properly.", "link": { "page": "gallery", "label": "see the originals →" } },
-        { "eyebrow": "notes", "title": "Longer thoughts", "text": "The posts that did not fit in 280 characters and were not improved by being cut.", "link": { "page": "manifesto", "label": "read one →" } },
-        { "eyebrow": "objects", "title": "The store, occasionally", "text": "Badges, buses and other available things, described in a room that expects a caption.", "link": { "page": "store", "label": "visit →" } }
+        {
+          "eyebrow": "images",
+          "title": "The portraits",
+          "text": "The two resident portraits and the moving study, posted at a size where they can be looked at properly.",
+          "link": {
+            "page": "gallery",
+            "label": "see the originals →"
+          }
+        },
+        {
+          "eyebrow": "notes",
+          "title": "Longer thoughts",
+          "text": "The posts that did not fit in 280 characters and were not improved by being cut.",
+          "link": {
+            "page": "manifesto",
+            "label": "read one →"
+          }
+        },
+        {
+          "eyebrow": "objects",
+          "title": "The store, occasionally",
+          "text": "Badges, buses and other available things, described in a room that expects a caption.",
+          "link": {
+            "page": "store",
+            "label": "visit →"
+          }
+        }
       ]
     },
     {
       "type": "quote",
       "text": "A front room is not a lesser room. It is simply a room with more chairs.",
       "cite": "window notes"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the page",
+      "heading": "The building keeps a page on a platform it does not trust.",
+      "body": [
+        "The Facebook page exists for the same reason a shop keeps a listing in a directory: people look there first, and being absent is a statement the building is not prepared to make. It is a noticeboard, not a home.",
+        "Posts are infrequent and mostly announcements of new rooms. Comments are read and rarely answered, not out of rudeness but because the page is a sign, and signs do not argue. Anything that needs a reply belongs in the guestbook or the contact form, where it will reach a person.",
+        "The page will never ask you to like, share or tag. If it did, it would be a different page, and this building would not link to it."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A noticeboard is a wall that has agreed to hold paper for strangers.",
+      "cite": "the outside wing"
     },
     {
       "type": "callout",
@@ -47,5 +102,9 @@
       ]
     }
   ],
-  "related": ["constellation", "discord", "store"]
+  "related": [
+    "constellation",
+    "discord",
+    "store"
+  ]
 }

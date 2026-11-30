@@ -9,11 +9,27 @@
   "wing": "outside",
   "tone": "orbit",
   "order": 60,
-  "accent": { "glow": "#a0e8c0", "hot": "#ffa0c8", "acid": "#f0ffa0" },
-  "tags": ["guestbook", "visitors", "local", "notes"],
+  "accent": {
+    "glow": "#a0e8c0",
+    "hot": "#ffa0c8",
+    "acid": "#f0ffa0"
+  },
+  "tags": [
+    "guestbook",
+    "visitors",
+    "local",
+    "notes"
+  ],
   "actions": [
-    { "label": "Read the letters", "page": "letters", "primary": true },
-    { "label": "Back to the hub", "page": "hub" }
+    {
+      "label": "Read the letters",
+      "page": "letters",
+      "primary": true
+    },
+    {
+      "label": "Back to the hub",
+      "page": "hub"
+    }
   ],
   "blocks": [
     {
@@ -40,6 +56,35 @@
       "type": "quote",
       "text": "A guestbook with one reader is still a guestbook.",
       "cite": "inside cover"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the book / rules of signing",
+      "heading": "A guestbook is a room that remembers who stood in it.",
+      "body": [
+        "This book has no server behind it, so it cannot remember anyone. Entries are written to your browser and stay there until you clear them. That is not a limitation we are apologising for; it is the only honest version of a guestbook on a site with no accounts.",
+        "Sign it the way you would sign a real one: a name you are willing to see again, and a line that would still be true if a stranger read it over your shoulder. The book does not want a review. It wants evidence that someone stood here.",
+        "The entries are kept in the order you wrote them and are never sorted, ranked or moderated. If you write the same thing twice, the book will show it twice, and that is a fair record of what happened."
+      ]
+    },
+    {
+      "type": "faq",
+      "eyebrow": "questions the book receives",
+      "heading": "Asked at the desk",
+      "items": [
+        {
+          "q": "Why can I not see other people's entries?",
+          "a": "Because there is nowhere to store them. A shared book would need a server, an account and a policy for removing things. This book has none of those and is better behaved for it."
+        },
+        {
+          "q": "What happens if I clear my browser data?",
+          "a": "The book empties. Nothing is recoverable and nothing is lost that was ever anywhere else. The same applies to the planner, the field notes and the logbook."
+        },
+        {
+          "q": "Can I sign more than once?",
+          "a": "Yes. The book keeps every entry in order and does not count them. Repetition is a form of emphasis, and the book is not in the business of editing emphasis."
+        }
+      ]
     }
   ],
   "script": "const form = document.querySelector('[data-guest-form]');\nconst nameInput = document.querySelector('[data-guest-name]');\nconst noteInput = document.querySelector('[data-guest-note]');\nconst status = document.querySelector('[data-guest-status]');\nconst list = document.querySelector('[data-guest-list]');\nconst KEY = 'guestbook:entries';\n\nfunction escape(text) {\n  return text.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));\n}\n\nfunction render() {\n  const entries = window.yoph.store.read(KEY, []);\n  list.innerHTML = entries.length\n    ? entries.map((entry, i) => '<article class=\"note\" style=\"border-top:1px solid var(--line);padding:14px 0\"><p class=\"eyebrow\">' + escape(entry.date) + ' / ' + escape(entry.name) + '</p><p style=\"margin:0 0 8px\">' + escape(entry.note) + '</p><button class=\"btn ghost\" type=\"button\" data-guest-remove=\"' + i + '\">remove</button></article>').join('')\n    : '<p class=\"eyebrow\">no entries yet / the book is very clean</p>';\n  status.textContent = entries.length + ' entr' + (entries.length === 1 ? 'y' : 'ies') + ' in the book';\n  list.querySelectorAll('[data-guest-remove]').forEach((btn) => btn.addEventListener('click', () => {\n    const entries = window.yoph.store.read(KEY, []);\n    entries.splice(Number(btn.dataset.guestRemove), 1);\n    window.yoph.store.write(KEY, entries);\n    render();\n  }));\n}\n\nform.addEventListener('submit', (event) => {\n  event.preventDefault();\n  const note = noteInput.value.trim();\n  if (!note) { status.textContent = 'a note is required; the book is not a signature sheet'; return; }\n  const entries = window.yoph.store.read(KEY, []);\n  entries.unshift({\n    name: nameInput.value.trim() || 'anonymous',\n    note: note.slice(0, 400),\n    date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })\n  });\n  window.yoph.store.write(KEY, entries);\n  noteInput.value = '';\n  render();\n});\n\ndocument.querySelector('[data-guest-clear]').addEventListener('click', () => {\n  window.yoph.store.write(KEY, []);\n  render();\n  status.textContent = 'the book is empty, and slightly lighter';\n});\n\nrender();"

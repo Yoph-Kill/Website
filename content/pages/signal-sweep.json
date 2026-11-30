@@ -10,11 +10,27 @@
   "wing": "games",
   "tone": "confetti",
   "order": 20,
-  "accent": { "glow": "#59dfff", "hot": "#ffab69", "acid": "#e1ff79" },
-  "tags": ["game", "signal sweep", "target", "canvas"],
+  "accent": {
+    "glow": "#59dfff",
+    "hot": "#ffab69",
+    "acid": "#e1ff79"
+  },
+  "tags": [
+    "game",
+    "signal sweep",
+    "target",
+    "canvas"
+  ],
   "actions": [
-    { "label": "Drift instead", "page": "echo-drift", "primary": true },
-    { "label": "Press the void", "page": "void-clicker" }
+    {
+      "label": "Drift instead",
+      "page": "echo-drift",
+      "primary": true
+    },
+    {
+      "label": "Press the void",
+      "page": "void-clicker"
+    }
   ],
   "blocks": [
     {
@@ -34,15 +50,53 @@
       "type": "list",
       "eyebrow": "notes",
       "items": [
-        { "title": "Click, do not chase.", "text": "Chasing the point means predicting it. Predicting it means you have started playing the game rather than the room." },
-        { "title": "Misses are information.", "text": "Every miss is a small measurement of the gap between intention and arrival. The gap is the subject of the wing." },
-        { "title": "The timer is generous.", "text": "Thirty seconds is enough to warm up and not enough to get comfortable, which is the correct duration for most things." }
+        {
+          "title": "Click, do not chase.",
+          "text": "Chasing the point means predicting it. Predicting it means you have started playing the game rather than the room."
+        },
+        {
+          "title": "Misses are information.",
+          "text": "Every miss is a small measurement of the gap between intention and arrival. The gap is the subject of the wing."
+        },
+        {
+          "title": "The timer is generous.",
+          "text": "Thirty seconds is enough to warm up and not enough to get comfortable, which is the correct duration for most things."
+        }
       ]
     },
     {
       "type": "quote",
       "text": "Every successful sweep changes the geometry.",
       "cite": "games wing"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the sweep",
+      "heading": "You are not looking for a signal. You are learning its shape.",
+      "body": [
+        "Signal Sweep gives you a field of noise and one true signal somewhere in it. The signal does not move. Your cursor does, and every pass across the field teaches you something about where the quiet is.",
+        "The sweep is the only mechanic. There is no timer counting down at you, no lives, no failure state beyond the mild embarrassment of sweeping the same empty corner twice. When you find the signal, the field goes quiet for a moment and then resets with a new one.",
+        "The best runs are slow. People who sweep fast find the signal by accident and cannot say where it was. People who sweep slowly find it and remember the shape, which is the only skill the game has."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "field notes",
+      "heading": "What the noise does",
+      "items": [
+        {
+          "title": "It clusters.",
+          "text": "Noise is not uniform. Dense patches are usually empty; the signal prefers thin air, because thin air is easier to hear through."
+        },
+        {
+          "title": "It repeats.",
+          "text": "The same pattern of noise appears twice per field. The signal never does."
+        },
+        {
+          "title": "It waits.",
+          "text": "Nothing in the field moves on its own. Every change is something you did, which makes the sweep a record of your attention."
+        }
+      ]
     }
   ],
   "script": "const canvas = document.querySelector('[data-sweep]');\nconst ctx = canvas.getContext('2d');\nconst scoreEl = document.querySelector('[data-sweep-score]');\nconst bestEl = document.querySelector('[data-sweep-best]');\nconst statusEl = document.querySelector('[data-sweep-status]');\nconst startBtn = document.querySelector('[data-sweep-start]');\nconst soundBtn = document.querySelector('[data-sweep-sound]');\nconst audio = new Audio('../assets/Music/c49712a6-eb8d-4ee0-87fa-8fc807ae936e.mp3');\naudio.preload = 'auto';\nlet target = { x: 120, y: 140, r: 14 };\nlet score = 0;\nlet running = false;\nlet endsAt = 0;\nlet best = Number(localStorage.getItem('yoph:sweep:best') || 0);\nbestEl.textContent = best;\n\nfunction draw() {\n  const left = running ? Math.max(0, (endsAt - performance.now()) / 1000) : 0;\n  ctx.fillStyle = '#080914';\n  ctx.fillRect(0, 0, canvas.width, canvas.height);\n  ctx.strokeStyle = 'rgba(89,223,255,.12)';\n  for (let i = 0; i < canvas.width; i += 50) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }\n  for (let i = 0; i < canvas.height; i += 50) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }\n  ctx.fillStyle = '#e1ff79';\n  ctx.shadowBlur = 30;\n  ctx.shadowColor = '#e1ff79';\n  ctx.beginPath(); ctx.arc(target.x, target.y, target.r, 0, Math.PI * 2); ctx.fill();\n  ctx.shadowBlur = 0;\n  ctx.fillStyle = '#9aa3c9';\n  ctx.font = '15px ui-monospace, monospace';\n  ctx.fillText('sweeps ' + score + (running ? '   ' + Math.ceil(left) + 's' : ''), 18, 28);\n  if (running) requestAnimationFrame(draw);\n}\n\nfunction start() {\n  score = 0;\n  scoreEl.textContent = '0';\n  target = { x: 120, y: 140, r: 14 };\n  endsAt = performance.now() + 30000;\n  running = true;\n  statusEl.textContent = 'sweeping';\n  draw();\n  setTimeout(() => {\n    running = false;\n    if (score > best) { best = score; localStorage.setItem('yoph:sweep:best', String(best)); bestEl.textContent = best; }\n    statusEl.textContent = 'the room has taken the point back. sweeps: ' + score + '.';\n    draw();\n  }, 30000);\n}\n\ncanvas.addEventListener('click', (event) => {\n  if (!running) { statusEl.textContent = 'press begin sweep'; return; }\n  const box = canvas.getBoundingClientRect();\n  const x = (event.clientX - box.left) * (canvas.width / box.width);\n  const y = (event.clientY - box.top) * (canvas.height / box.height);\n  if (Math.hypot(x - target.x, y - target.y) < 34) {\n    score += 1;\n    scoreEl.textContent = score;\n    const speed = Math.min(70, 30 + score * 4);\n    target = { x: 40 + Math.random() * (canvas.width - 80), y: 50 + Math.random() * (canvas.height - 90), r: Math.max(8, 14 - score * 0.2) };\n    statusEl.textContent = 'signal gathered / continue';\n    ctx.fillStyle = 'rgba(225,255,121,.06)';\n    ctx.fillRect(0, 0, canvas.width, canvas.height);\n  } else {\n    statusEl.textContent = 'nearby, but not it';\n  }\n  draw();\n});\n\nstartBtn.addEventListener('click', start);\nsoundBtn.addEventListener('click', () => { audio.currentTime = 0; audio.play().catch(() => {}); statusEl.textContent = 'the sweep made a sound'; });\ndraw();"

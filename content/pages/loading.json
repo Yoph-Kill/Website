@@ -9,11 +9,27 @@
   "wing": "practices",
   "tone": "confetti",
   "order": 140,
-  "accent": { "glow": "#aa80ff", "hot": "#ff71a9", "acid": "#b4ffdb" },
-  "tags": ["loading", "progress", "waiting", "terminal"],
+  "accent": {
+    "glow": "#aa80ff",
+    "hot": "#ff71a9",
+    "acid": "#b4ffdb"
+  },
+  "tags": [
+    "loading",
+    "progress",
+    "waiting",
+    "terminal"
+  ],
   "actions": [
-    { "label": "Skip the wait", "page": "index", "primary": true },
-    { "label": "Read the manual", "page": "manual" }
+    {
+      "label": "Skip the wait",
+      "page": "index",
+      "primary": true
+    },
+    {
+      "label": "Read the manual",
+      "page": "manual"
+    }
   ],
   "blocks": [
     {
@@ -40,6 +56,35 @@
       "type": "quote",
       "text": "Please wait while the unclear becomes available.",
       "cite": "system message"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the bar / in detail",
+      "heading": "A progress bar is a promise made in public.",
+      "body": [
+        "The bar on this page is honest in the only way a progress bar can be: it moves at roughly the speed of the thing it describes, and the thing it describes is nothing. It is a rehearsal for the real bars you never see.",
+        "Real loading happens in three places in this building. The library index is fetched once and kept for the rest of the visit. The weather window asks a stranger for the sky and waits, sometimes visibly. The games draw frames as fast as the screen allows and never admit they are working. Each of those is short enough that you never get a bar, which is exactly why this page exists: to give the bar somewhere to live.",
+        "If you leave it running, it will finish and then tell you the same sentence it always tells you. If you refresh, it starts from a different number, because the number was never real. The sentence underneath it is real, and it has never changed."
+      ]
+    },
+    {
+      "type": "steps",
+      "eyebrow": "what is actually loading",
+      "heading": "Three waits, none of them long",
+      "items": [
+        {
+          "title": "the index",
+          "text": "One small JSON file listing every page. Fetched once, cached by the browser, used by the palette when you press the search key."
+        },
+        {
+          "title": "the sky",
+          "text": "A single request to Open-Meteo, only after you name a place. If it fails, the page says the outside has not answered, which is also true."
+        },
+        {
+          "title": "the frames",
+          "text": "The games redraw sixty times a second and never show a spinner. A canvas that is drawing looks identical to a canvas that is idle, which is the point."
+        }
+      ]
     }
   ],
   "script": "const bar = document.querySelector('[data-load-bar]');\nconst text = document.querySelector('[data-load-text]');\nconst pct = document.querySelector('[data-load-percent]');\nconst note = document.querySelector('[data-load-note]');\nconst restart = document.querySelector('[data-load-restart]');\nconst messages = [\n  ['arranging the corridor', 'corridor length: provisional'],\n  ['switching on the small lights', 'three rooms have declined'],\n  ['consulting the shelf', 'the shelf is not available'],\n  ['polishing the interval', 'the interval is load-bearing'],\n  ['convincing the bus', 'the bus is going somewhere adjacent'],\n  ['filing the afterimages', 'one image is still arriving'],\n  ['asking the chair', 'the chair is thinking'],\n  ['almost unclear', 'almost']\n];\nlet value = 0;\nlet timer = null;\nfunction step() {\n  const next = messages[Math.min(messages.length - 1, Math.floor(value / 13))];\n  text.textContent = next[0];\n  note.textContent = next[1];\n  value = Math.min(100, value + 4 + Math.random() * 7);\n  bar.style.width = value + '%';\n  pct.textContent = Math.round(value);\n  if (value >= 100) {\n    text.textContent = 'the unclear has become available (approximately)';\n    note.textContent = 'please proceed with curiosity';\n    clearInterval(timer);\n  }\n}\nfunction start() {\n  clearInterval(timer);\n  value = 0;\n  bar.style.width = '0%';\n  pct.textContent = '0';\n  timer = setInterval(step, 620);\n  step();\n}\nif (restart) restart.addEventListener('click', start);\nstart();"

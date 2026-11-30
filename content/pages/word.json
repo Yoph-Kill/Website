@@ -9,11 +9,27 @@
   "wing": "instruments",
   "tone": "bubble",
   "order": 50,
-  "accent": { "glow": "#789cff", "hot": "#ff8d73", "acid": "#ddff8e" },
-  "tags": ["word", "editor", "writing", "local"],
+  "accent": {
+    "glow": "#789cff",
+    "hot": "#ff8d73",
+    "acid": "#ddff8e"
+  },
+  "tags": [
+    "word",
+    "editor",
+    "writing",
+    "local"
+  ],
   "actions": [
-    { "label": "Back to the bench", "page": "suite", "primary": true },
-    { "label": "Read the field notes", "page": "field-notes" }
+    {
+      "label": "Back to the bench",
+      "page": "suite",
+      "primary": true
+    },
+    {
+      "label": "Read the field notes",
+      "page": "field-notes"
+    }
   ],
   "blocks": [
     {
@@ -33,15 +49,49 @@
       "type": "list",
       "eyebrow": "opinions about sentences",
       "items": [
-        { "title": "One idea per sentence.", "text": "Not a rule. A way of keeping the sentence count honest. If the count climbs faster than the idea, you are listing." },
-        { "title": "Leave one sentence unfinished.", "text": "The editor will not mark it. The unfinished sentence is doing work that the finished ones cannot." },
-        { "title": "Read it aloud before saving.", "text": "If you would not say it to a person in a room, the page will not sound like a room either." }
+        {
+          "title": "One idea per sentence.",
+          "text": "Not a rule. A way of keeping the sentence count honest. If the count climbs faster than the idea, you are listing."
+        },
+        {
+          "title": "Leave one sentence unfinished.",
+          "text": "The editor will not mark it. The unfinished sentence is doing work that the finished ones cannot."
+        },
+        {
+          "title": "Read it aloud before saving.",
+          "text": "If you would not say it to a person in a room, the page will not sound like a room either."
+        }
       ]
     },
     {
       "type": "quote",
       "text": "It will count, and it will remember, on this device only.",
       "cite": "editor notes"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the page",
+      "heading": "A word processor that counts and does not suggest.",
+      "body": [
+        "This page will tell you how many words you have written and roughly how long they would take to read aloud. It will not complete your sentences, correct your spelling or offer a better adjective. Those features exist elsewhere and are better there.",
+        "The count updates as you type and resets when you clear the page. Drafts are kept in your browser so a refresh does not lose them, which is the only convenience the page allows itself. There is no title field, because a title is a decision you can make later, elsewhere, in a different room.",
+        "The reading estimate assumes a slow, deliberate pace. If you write the way this building talks, the estimate will be slightly generous, and that is the intended error."
+      ]
+    },
+    {
+      "type": "faq",
+      "eyebrow": "questions",
+      "heading": "Two things writers ask",
+      "items": [
+        {
+          "q": "Where does my draft go when I close the tab?",
+          "a": "It stays in this browser until you clear the page or your site data. Nothing is transmitted. The page has no idea who you are and no way to find out."
+        },
+        {
+          "q": "Why no word goal?",
+          "a": "Because goals turn writing into a quota, and a quota is the fastest way to make a page feel like work. The count is information, not a target."
+        }
+      ]
     }
   ],
   "script": "const editor = document.querySelector('[data-word-text]');\nconst counts = document.querySelector('[data-word-counts]');\nconst status = document.querySelector('[data-word-status]');\nconst KEY = 'word:draft';\n\nfunction count() {\n  const text = editor.value;\n  const words = text.trim() ? text.trim().split(/\\s+/).length : 0;\n  const chars = text.length;\n  const sentences = text.trim() ? (text.match(/[.!?]+(\\s|$)/g) || []).length : 0;\n  counts.textContent = words + ' words · ' + chars + ' characters · ' + sentences + ' sentences';\n}\n\neditor.addEventListener('input', count);\n\ndocument.querySelector('[data-word-save]').addEventListener('click', () => {\n  window.yoph.store.write(KEY, editor.value);\n  status.textContent = 'saved to this device at ' + new Date().toLocaleTimeString();\n});\n\ndocument.querySelector('[data-word-load]').addEventListener('click', () => {\n  const saved = window.yoph.store.read(KEY, null);\n  if (saved === null) { status.textContent = 'there is no save on this device'; return; }\n  editor.value = saved;\n  count();\n  status.textContent = 'restored';\n});\n\ndocument.querySelector('[data-word-clear]').addEventListener('click', () => {\n  editor.value = '';\n  count();\n  status.textContent = 'the page is blank, which it prefers';\n});\n\nconst saved = window.yoph.store.read(KEY, null);\nif (saved) { editor.value = saved; status.textContent = 'a draft was found on this device'; }\ncount();"

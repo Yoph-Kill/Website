@@ -9,11 +9,26 @@
   "layout": "editorial",
   "tone": "zigzag",
   "order": 999,
-  "accent": { "glow": "#ff7a7a", "hot": "#8f9bff", "acid": "#e8ff8a" },
-  "tags": ["404", "error", "missing page"],
+  "accent": {
+    "glow": "#ff7a7a",
+    "hot": "#8f9bff",
+    "acid": "#e8ff8a"
+  },
+  "tags": [
+    "404",
+    "error",
+    "missing page"
+  ],
   "actions": [
-    { "label": "Open the library", "page": "library", "primary": true },
-    { "label": "Try the map", "page": "map" }
+    {
+      "label": "Open the library",
+      "page": "library",
+      "primary": true
+    },
+    {
+      "label": "Try the map",
+      "page": "map"
+    }
   ],
   "blocks": [
     {
@@ -29,16 +44,81 @@
       "type": "cards",
       "eyebrow": "three good doors",
       "items": [
-        { "eyebrow": "01", "title": "The library", "text": "Every page, unranked, with descriptions. The most reliable room in the building.", "link": { "page": "library", "label": "browse →" } },
-        { "eyebrow": "02", "title": "The map", "text": "One dot per door. No distances, no promises, no wrong turns that matter.", "link": { "page": "map", "label": "look →" } },
-        { "eyebrow": "03", "title": "The portal", "text": "A door with no architectural obligation. It will open onto something.", "link": { "page": "portal", "label": "step through →" } }
+        {
+          "eyebrow": "01",
+          "title": "The library",
+          "text": "Every page, unranked, with descriptions. The most reliable room in the building.",
+          "link": {
+            "page": "library",
+            "label": "browse →"
+          }
+        },
+        {
+          "eyebrow": "02",
+          "title": "The map",
+          "text": "One dot per door. No distances, no promises, no wrong turns that matter.",
+          "link": {
+            "page": "map",
+            "label": "look →"
+          }
+        },
+        {
+          "eyebrow": "03",
+          "title": "The portal",
+          "text": "A door with no architectural obligation. It will open onto something.",
+          "link": {
+            "page": "portal",
+            "label": "step through →"
+          }
+        }
       ]
     },
     {
       "type": "quote",
       "text": "The page you wanted is the page you just left.",
       "cite": "logbook, entry 019"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "the room you asked for",
+      "heading": "The page you wanted was never built, or was built and then moved.",
+      "body": [
+        "A 404 is the only page on a site that is guaranteed to be visited by accident. It has one job: to be a better room than the corridor you came from, without pretending the door you tried was real.",
+        "Nothing here is broken. Addresses in this building change when pages are rewritten, and a few of them changed recently when the site was rebuilt from a single generator. The old addresses still point at the same ideas, just not at the same files.",
+        "If you arrived from a link inside the site, the link is wrong and should be reported through the contact page. If you arrived from somewhere else, the address was probably typed, remembered or guessed, and all three are reasonable ways to get lost."
+      ]
+    },
+    {
+      "type": "links",
+      "eyebrow": "four ways back",
+      "heading": "Doors that are definitely open",
+      "items": [
+        {
+          "label": "The library",
+          "page": "library",
+          "note": "every page, listed without ranking"
+        },
+        {
+          "label": "The map",
+          "page": "map",
+          "note": "the same pages, arranged as dots"
+        },
+        {
+          "label": "The threshold",
+          "href": "index.html",
+          "note": "the front of the building"
+        },
+        {
+          "label": "The guestbook",
+          "page": "guestbook",
+          "note": "sign it and leave by a different door"
+        }
+      ]
     }
   ],
-  "related": ["library", "map", "portal"]
+  "related": [
+    "library",
+    "map",
+    "portal"
+  ]
 }
